@@ -126,7 +126,7 @@ Fontes novas:
 - cerca de 90% dos adubos importados e 98% do potássio (Insper Agro);
 - 345 usinas e 750 mil empregos diretos (UNICA, 2026);
 - 33,8 milhões de t de açúcar exportadas em 2025 (Secex, via Band);
-- E30 desde agosto de 2025 (Agência Gov);
+- E30 desde agosto de 2025 (Agência Gov), substituído pelo E32 em 1º/8/2026 (corrigido em 03/12/2026);
 - 10 a 15 L de vinhaça por litro de etanol (Boletim Energético FGV).
 
 Ficaram sem número os elos de fábricas, crédito e treinamento, tratos e rebrota, por falta de dado aberto e confiável.

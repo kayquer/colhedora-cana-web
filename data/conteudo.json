@@ -795,8 +795,8 @@
    "url": "https://www.band.com.br/agro/noticias/exportacao-de-acucar-em-2025-e-a-2-maior-da-historia-202601151621"
   },
   {
-   "titulo": "Agência Gov: E30 e B15 entram em vigor (agosto de 2025)",
-   "url": "https://agenciagov.ebc.com.br/noticias/202508/e30-e-b15-entram-em-vigor-em-todo-o-brasil"
+   "titulo": "Agência Gov: gasolina com 32% de etanol (E32) vale desde 1º de agosto de 2026",
+   "url": "https://agenciagov.ebc.com.br/noticias/202607/resolucao-que-institui-o-e32-e-publicada-e-nova-mistura-passa-a-valer-neste-sabado"
   },
   {
    "titulo": "Boletim Energético FGV: vinhaça por litro de etanol",
@@ -983,7 +983,7 @@
      "id": "etanol",
      "nome": "Etanol",
      "texto": "Leveduras fermentam o caldo e formam um vinho que é destilado. Dele sai o etanol que abastece os carros flex e que é misturado na gasolina.",
-     "mais": "As leveduras comem o açúcar do caldo e soltam álcool e gás carbônico, como acontece no pão. O vinho que sai da fermentação vai para colunas de destilação, que separam o etanol da água. Desde agosto de 2025, a gasolina vendida no Brasil tem 30% de etanol.",
+     "mais": "As leveduras comem o açúcar do caldo e soltam álcool e gás carbônico, como acontece no pão. O vinho que sai da fermentação vai para colunas de destilação, que separam o etanol da água. Desde 1º de agosto de 2026, a gasolina vendida no Brasil tem 32% de etanol.",
      "quem": [
       "Operador de destilaria",
       "Químico",

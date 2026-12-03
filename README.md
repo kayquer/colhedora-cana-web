@@ -79,7 +79,7 @@ Os números abaixo aparecem na página e vêm de fontes públicas.
 | 345 | usinas em atividade; 750 mil empregos formais diretos | [UNICA, setor em números (2026)](https://unicadata.com.br/arquivos/pdfs/2026/06/04814737154479f3137799c9e85fcb85.pdf) |
 | 33,8 milhões de t | de açúcar exportadas em 2025, a segunda maior marca da história | [Secex, via Band Agro (jan. 2026)](https://www.band.com.br/agro/noticias/exportacao-de-acucar-em-2025-e-a-2-maior-da-historia-202601151621) |
 | 72,4% | da bioeletricidade entregue à rede em 2025 veio do bagaço e da palha da cana | [UNICA, boletim de bioeletricidade (2026)](https://unicadata.com.br/arquivos/pdfs/2026/06/2506fc226ce6aa875596e62ab14ff8ee.pdf) |
-| 30% | de etanol na gasolina vendida no Brasil desde agosto de 2025 (E30) | [Agência Gov (2025)](https://agenciagov.ebc.com.br/noticias/202508/e30-e-b15-entram-em-vigor-em-todo-o-brasil) |
+| 32% | de etanol na gasolina vendida no Brasil desde 1º de agosto de 2026 (E32); antes era 30% | [Agência Gov (jul. 2026)](https://agenciagov.ebc.com.br/noticias/202607/resolucao-que-institui-o-e32-e-publicada-e-nova-mistura-passa-a-valer-neste-sabado) |
 
 ## Perguntas frequentes
 
