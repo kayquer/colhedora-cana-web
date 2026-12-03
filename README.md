@@ -2,18 +2,24 @@
 
 **Modelo 3D interativo de uma colhedora de cana-de-açúcar para ensinar, a estudantes de 10 a 16 anos, como a máquina funciona, como é a cadeia produtiva da cana e o que são os segmentos do agronegócio antes, dentro e depois da porteira.**
 
-**Jogue no navegador, de graça:** https://kkyqr.itch.io/colhedora-cana
+**Jogue no navegador, de graça:** https://kkyqr.itch.io/colhedora-cana · **Código:** https://github.com/kayquer/colhedora-cana-web · **Atualizado em:** 3 de dezembro de 2026
 
-A página mostra uma colhedora genérica, sem marca. O aluno gira, desmonta e dirige a máquina e acompanha a cana do pé até o caminhão que leva à usina. Depois vê onde a colhedora entra na cadeia produtiva, do laboratório que cria a variedade de cana até o açúcar, o etanol e a energia que chegam à casa dele.
+A **Colhedora de cana em 3D** mostra uma colhedora genérica, sem marca. O aluno gira, desmonta e dirige a máquina e acompanha a cana do pé até o caminhão que leva à usina. Depois vê onde a colhedora entra na cadeia produtiva, do laboratório que cria a variedade de cana até o açúcar, o etanol e a energia que chegam à casa dele.
 
-## Para que serve
+## Para que serve a colhedora de cana em 3D?
+
+A Colhedora de cana em 3D serve para aulas e estudo individual sobre mecanização agrícola e agronegócio. Ela ensina quatro coisas:
+
 
 - **Entender a colhedora de cana por dentro:** 17 componentes, cada um com ficha, e o caminho da cana em 10 etapas. A máquina corta a cana rente ao chão, pica em toletes, tira a palha com os extratores e entrega a cana ao transbordo.
 - **Entender a cadeia produtiva da cana-de-açúcar:** 13 elos ilustrados, cada um com o que faz, um número com fonte e as profissões envolvidas.
 - **Aprender os termos do agronegócio brasileiro:** antes da porteira (insumos e serviços), dentro da porteira (produção no campo) e depois da porteira (usina, logística, comércio e consumidor).
 - **Praticar a decisão de quem opera:** no modo Dirigir, devagar demais rende poucas toneladas por hora, e rápido demais aumenta as perdas.
 
-## Antes, dentro e depois da porteira: de onde vêm os termos
+## Quem criou os termos antes, dentro e depois da porteira?
+
+O conceito de agronegócio (*agribusiness*) e a divisão em três setores foram criados por **John H. Davis e Ray A. Goldberg**, da Universidade Harvard, em 1957. No Brasil, a metáfora da **porteira** foi difundida por José Luiz Tejon e aparece nos livros de Mário Otávio Batalha (1997) e Massilon J. Araújo (2018).
+
 
 | Autor | Contribuição |
 |---|---|
@@ -24,7 +30,10 @@ A página mostra uma colhedora genérica, sem marca. O aluno gira, desmonta e di
 
 Davis e Goldberg definem agronegócio como “a soma total de todas as operações envolvidas na fabricação e distribuição de suprimentos agrícolas, nas operações de produção na fazenda e no armazenamento, processamento e distribuição dos produtos agrícolas e dos itens feitos a partir deles” (DAVIS; GOLDBERG, 1957, tradução livre).
 
-## O que tem na página
+## O que tem na página da colhedora em 3D?
+
+A página tem um modelo 3D com quatro modos, um modo de direção com painel de cabine, o caminho da cana em 10 etapas, a cadeia produtiva em 13 elos, um passeio narrado e um quiz.
+
 
 - **Modelo 3D** em quatro modos:
   - Trabalhando;
@@ -46,6 +55,21 @@ Davis e Goldberg definem agronegócio como “a soma total de todas as operaçõ
   - os cartões “Cana não espera”, “Uma tonelada de cana vira…”, “Safra e entressafra” e “Máquina ou facão?”.
 - **Quiz** com 15 perguntas e medalhas, glossário com 25 termos, fatos e fontes.
 
+## Números da cana-de-açúcar no Brasil
+
+Os números abaixo aparecem na página e vêm de fontes públicas.
+
+| Número | O que significa | Fonte |
+|---|---|---|
+| 705,2 milhões de t | produção de cana prevista para a safra 2026/27 | [Conab, 2º levantamento (ago. 2026)](https://agenciagov.ebc.com.br/noticias/202608/nova-estimativa-de-cana-de-acucar-traz-producao-de-705-2-milhoes-de-toneladas-na-safra-2026-27) |
+| 77,9 t/ha | produtividade média prevista para 2026/27 | Conab, 2º levantamento (2026) |
+| 92,4% | da cana colhida por máquinas em 2024/25; 98,6% no Centro-Sul | [Conab, via Movimento Econômico (2025)](https://movimentoeconomico.com.br/agronegocio/2025/04/19/safra-de-cana-recua-no-ne-mas-setor-avanca-em-mecanizacao-e-cooperativas/) |
+| 54% | da cana colhida em 2024/25 é de variedades da rede de universidades Ridesa | [Revista Cultivar](https://revistacultivar.com.br/noticias/ufscar-apresenta-variedades-de-cana-com-foco-sustentavel) |
+| 345 | usinas em atividade; 750 mil empregos formais diretos | [UNICA, setor em números (2026)](https://unicadata.com.br/arquivos/pdfs/2026/06/04814737154479f3137799c9e85fcb85.pdf) |
+| 33,8 milhões de t | de açúcar exportadas em 2025, a segunda maior marca da história | [Secex, via Band Agro (jan. 2026)](https://www.band.com.br/agro/noticias/exportacao-de-acucar-em-2025-e-a-2-maior-da-historia-202601151621) |
+| 72,4% | da bioeletricidade entregue à rede em 2025 veio do bagaço e da palha da cana | [UNICA, boletim de bioeletricidade (2026)](https://unicadata.com.br/arquivos/pdfs/2026/06/2506fc226ce6aa875596e62ab14ff8ee.pdf) |
+| 30% | de etanol na gasolina vendida no Brasil desde agosto de 2025 (E30) | [Agência Gov (2025)](https://agenciagov.ebc.com.br/noticias/202508/e30-e-b15-entram-em-vigor-em-todo-o-brasil) |
+
 ## Perguntas frequentes
 
 **Como funciona uma colhedora de cana?**
@@ -56,6 +80,9 @@ São os três segmentos do agronegócio. Antes da porteira ficam os insumos e se
 
 **Qual é a cadeia produtiva da cana-de-açúcar?**
 Ela começa na pesquisa de variedades, nas mudas, nas máquinas e no crédito (antes da porteira). Segue para o plantio, os tratos e a colheita no canavial (dentro). Termina na usina, que mói a cana e faz açúcar, etanol e bioeletricidade, e no transporte, na exportação e no consumidor (depois). Bagaço, vinhaça e torta de filtro voltam para o campo como adubo ou energia.
+
+**A Colhedora de cana em 3D é gratuita? Precisa instalar?**
+É gratuita e roda no navegador, no computador e no celular, sem instalar nada. No itch há doação opcional.
 
 **Para que idade e disciplinas serve?**
 Para estudantes de 10 a 16 anos, do ensino fundamental II ao ensino médio, em geografia, ciências, tecnologia e projetos sobre agronegócio. Funciona no computador e no celular, sem instalar nada.
@@ -117,6 +144,12 @@ O modelo de perdas e de diesel do modo Dirigir é simplificado e serve para ensi
 
 As ilustrações, os efeitos sonoros e a narração foram gerados com IA e revisados um a um. Texto e código foram escritos com um assistente de IA e revisados pelo autor. Os modelos 3D foram construídos por script.
 
+## Como citar
+
+ROTONDO, Kayque. *Colhedora de cana em 3D*: como funciona e a cadeia produtiva da cana-de-açúcar (antes, dentro e depois da porteira). 2026. Disponível em: https://kkyqr.itch.io/colhedora-cana. Acesso em: [data].
+
+O arquivo `CITATION.cff` traz os mesmos dados para o botão "Cite this repository" do GitHub.
+
 ## Autor
 
-Kayque Rotondo.
+Kayque Rotondo: [GitHub](https://github.com/kayquer) · [itch](https://kkyqr.itch.io).

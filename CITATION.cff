@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Se usar este material, cite-o assim."
+title: "Colhedora de cana em 3D: como funciona e a cadeia produtiva da cana-de-açúcar (antes, dentro e depois da porteira)"
+type: software
+authors:
+  - family-names: Rotondo
+    given-names: Kayque
+date-released: 2026-12-02
+url: "https://kkyqr.itch.io/colhedora-cana"
+repository-code: "https://github.com/kayquer/colhedora-cana-web"
+abstract: "Modelo 3D interativo de uma colhedora de cana-de-açúcar para estudantes de 10 a 16 anos: como a máquina funciona, a cadeia produtiva da cana e os segmentos do agronegócio antes, dentro e depois da porteira (Davis e Goldberg, 1957; Batalha, 1997; Araújo, 2018)."
+keywords:
+  - colhedora de cana
+  - cana-de-açúcar
+  - cadeia produtiva
+  - agronegócio
+  - antes da porteira
+  - dentro da porteira
+  - depois da porteira
+  - educação
+  - modelo 3D
