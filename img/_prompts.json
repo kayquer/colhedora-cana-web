@@ -1,0 +1,172 @@
+[
+ {
+  "arquivo": "img/boas_vindas.webp",
+  "modelo": "imagem por texto",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm golden late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, inviting educational style for students aged 10 to 16. One continuous wide landscape scene that fills the entire frame edge to edge: a big pale sky with a few soft clouds over the whole width, a horizon of tall green sugarcane fields, and red soil in the foreground. Placed in the right third: a generic tracked sugarcane harvester painted solid ochre-orange harvests a row of cane, its inclined elevator pouring cut cane into an open grey trailer pulled by a blue tractor alongside; beige straw on the harvested ground; long soft shadows. The left two thirds show only sky, distant fields and open ground, uncluttered. No panels, no borders, no frames, no text, no letters, no numbers, no logos, no watermark."
+ },
+ {
+  "arquivo": "img/cad_antes.webp",
+  "modelo": "imagem por texto (wan2.7-image)",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Wide scene, composition centered, everything that supplies a sugarcane farm before the farm gate: on the left a small plant nursery greenhouse with rows of young sugarcane seedlings; in the center a simple factory building with a generic orange harvester and a blue tractor parked outside; on the right a farm supply shed with stacked bags of fertilizer and lime and a fuel tank; a person in a work vest teaching two young operators beside a machine. A dirt road leads from all of them to a wooden farm gate on the far right. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/cad_dentro.webp",
+  "modelo": "imagem por texto (wan2.7-image)",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Wide panoramic scene, all important content in the middle horizontal band, a sugarcane farm inside the farm gate: on the left a small blue tractor opening straight furrows in red soil; in the center rows of tall green sugarcane with a farm worker in a hat checking the leaves; on the right a generic ochre-orange sugarcane harvester on dark grey crawler tracks, with a cab at the front and a long inclined elevator at its back pouring short cane billets into a grey trailer pulled by a blue tractor; beige straw and small green shoots on the harvested ground in front. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/cad_depois.webp",
+  "modelo": "imagem por texto (wan2.7-image)",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Wide scene, composition centered, after the farm gate: a simple sugar and ethanol mill with tall chimneys releasing white steam, a truck full of cut cane arriving; from the mill, a bag of white sugar, a small tank of ethanol next to a car at a fuel pump, and electric power lines carrying electricity to a small town with lit house windows; a family in a kitchen with a cake in the foreground right. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/comp_equipe.webp",
+  "modelo": "imagem por texto",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Simple icon-like spot illustration on a plain light background: teamwork in the field, a small generic ochre-orange tracked sugarcane harvester, a blue tractor with an open trailer full of cut cane driving beside it, and a grey truck waiting at the edge of the field; dotted orange arrows connect the three machines in a loop. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/comp_observar.webp",
+  "modelo": "imagem por texto",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Simple icon-like spot illustration on a plain light background: a large magnifying glass held over orange machine gears and a finned roller, with a sugarcane leaf nearby; curiosity and careful observation of machines. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/comp_processos.webp",
+  "modelo": "imagem por texto",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Simple icon-like spot illustration on a plain light background, purely pictorial with no captions or labels under the pictures: three round icons arranged in a circle and connected by bold curved orange arrows forming a cycle: a whole green sugarcane stalk, a pile of short cut cane pieces, and a small open trailer full of cut cane; understanding a process step by step. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/comp_solo.webp",
+  "modelo": "imagem por texto",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Simple icon-like spot illustration on a plain light background: a cross-section of red soil covered on top by a thick layer of beige dry sugarcane straw protecting it from sun and rain drops; below, a happy earthworm and small plant roots in moist soil; a sugarcane stump sprouting new green shoots. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/elo_acucar.webp",
+  "modelo": "imagem por texto (wan2.7-image)",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Main subject centered in the frame. Sugar making: tall steel crystallizing pans in a mill, and a chute pouring a stream of golden raw sugar crystals into big white bulk bags; through a wide window, a cargo ship waits at a port. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/elo_colheita.webp",
+  "modelo": "imagem por texto (wan2.7-image)",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Main subject centered in the frame. A generic ochre-orange sugarcane harvester on dark grey crawler tracks cutting a row of tall green cane; from its rear, a long inclined elevator pours short cane billets into a grey trailer pulled by a blue tractor driving alongside; a red truck waits at the edge of the field; beige straw on the ground. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/elo_consumo.webp",
+  "modelo": "imagem por texto (wan2.7-image)",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Main subject centered in the frame. A cozy family kitchen at dusk: a kid and a grandmother baking a cake with a bowl of sugar, the kitchen light just switched on; through the window, a small family car parked outside next to a sugarcane field in the distance. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/elo_energia.webp",
+  "modelo": "imagem por texto (wan2.7-image)",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Main subject centered in the frame. Electricity from sugarcane: a conveyor carries a pile of pale fibrous bagasse into a mill boiler house with a tall chimney releasing white steam, a generator building next to it, and high-voltage power lines running to a small town on the horizon. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/elo_etanol.webp",
+  "modelo": "imagem por texto (wan2.7-image)",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Main subject centered in the frame. Ethanol production at a sugarcane mill: big round fermentation tanks and a tall slim distillation column, a tanker truck being filled with ethanol, and in the foreground a small car at a fuel pump. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/elo_fabricas.webp",
+  "modelo": "imagem por texto (wan2.7-image)",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Main subject centered in the frame. Inside a clean bright machine factory hall: workers in helmets assembling a generic ochre-orange sugarcane harvester on dark grey crawler tracks, an overhead crane lifting a steel part, shelves of spare steel cutting blades in the foreground. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/elo_insumos.webp",
+  "modelo": "imagem por texto (wan2.7-image)",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Main subject centered in the frame. A farm technician kneeling in a red soil field, taking a soil sample with a hand auger into a small bag; behind her a truck spreading white limestone powder over the field, stacked fertilizer bags and a diesel fuel tank at the field edge. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/elo_moenda.webp",
+  "modelo": "imagem por texto (wan2.7-image)",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Main subject centered in the frame. Inside a sugarcane mill: a truck tipping chopped sugarcane onto a wide conveyor that feeds a row of huge heavy steel crushing rollers; golden sweet juice flows into a trough below the rollers and pale fibrous bagasse comes out the other side. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/elo_pesquisa.webp",
+  "modelo": "imagem por texto (wan2.7-image)",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Main subject centered in the frame. A plant research station: a young scientist in a lab coat examining small sugarcane seedlings in pots on a bench inside a bright greenhouse, with a magnifying glass and a notebook; outside the glass, small test plots of different sugarcane varieties in neat squares. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/elo_plantio.webp",
+  "modelo": "imagem por texto (wan2.7-image)",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Main subject centered in the frame. Planting sugarcane: a blue tractor with a planter opening long straight parallel furrows in red soil, two workers laying pieces of sugarcane stalks (seed cane) along the bottom of the furrows, evenly spaced rows reaching to the horizon. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/elo_rebrota.webp",
+  "modelo": "imagem por texto (wan2.7-image)",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Main subject centered in the frame. Low close view at ground level of a harvested sugarcane field after the machine passed: short cut stumps only a few centimeters tall in a straight row, and from each stump small young bright green leaf shoots, knee high at most, sprouting again; the ground between them is covered by a thick layer of beige dry straw; no tall stalks, no bamboo, wide open sky with a distant line of standing cane on the horizon. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/elo_servicos.webp",
+  "modelo": "imagem por texto (wan2.7-image)",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Main subject centered in the frame. A training yard of a farm technical school: an instructor explaining the controls inside an open harvester cab to three teenage apprentices wearing safety vests, next to a generic ochre-orange tracked sugarcane harvester; a small rural bank building with a clock in the background. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/elo_tratos.webp",
+  "modelo": "imagem por texto (wan2.7-image)",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Main subject centered in the frame. A young green sugarcane field a few months old in straight rows: a farm worker walking between the rows checking the leaves for pests, a small tractor applying fertilizer between rows in the distance, a ladybug on a leaf in the foreground. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/etapa_01.webp",
+  "modelo": "imagem por texto",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Close-up side view of the topping unit of a generic ochre-orange sugarcane harvester: an arm reaching forward high above the cane field holds two vertical gathering drums with fins and a spinning horizontal disc with blades that slices off the leafy green tops of tall sugarcane stalks; the cut leafy tops fly to the side and fall onto the ground as mulch, while the tall stalks below stay standing. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/etapa_02.webp",
+  "modelo": "imagem por texto",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Front three-quarter close-up of the front of a generic ochre-orange sugarcane harvester entering a cane row: two tall inclined conical crop dividers, each wrapped by a large spiral screw flight, lift fallen tangled sugarcane stalks upright and separate the row being harvested from the neighbouring rows; small vertical serrated side knives at the base of each divider cut tangled leaves between rows. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/etapa_03.webp",
+  "modelo": "imagem por texto",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Side view diagram-like scene. On the left, the front of a generic ochre-orange sugarcane harvester with a horizontal finned roller mounted on its front at waist height. On the right, a row of sugarcane stalks: the stalks nearest to the roller are strongly tilted, leaning away from the machine at a 45 degree angle, pushed by the roller; the stalks farther to the right gradually become upright. The tilt is the main subject and must be obvious. Curved arrows show the roller spinning. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/etapa_04.webp",
+  "modelo": "imagem por texto",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Top-down bird's-eye view of the ground: two flat circular steel cutting discs lie parallel to the red soil, side by side, seen from above as two full circles, each with five small knives bolted around the rim pointing outward; curved arrows show they spin in opposite directions. Sugarcane stalks lying on the ground are being cut at their base by the discs, and small round cut stumps remain in the soil in a row. The orange front frame of a harvester is visible only at the top edge of the picture. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/etapa_05.webp",
+  "modelo": "imagem por texto",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Cutaway side view inside the lower front of a generic orange sugarcane harvester: right behind the base cutting discs, a finned lifting roller close to the ground turns and raises the freshly cut whole sugarcane stalks upward and backward, handing them to the entrance of an inclined tunnel of feed rollers. The machine body is drawn as a cutaway so the inside is visible. Curved arrows show the stalks moving up. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/etapa_06.webp",
+  "modelo": "imagem por texto (wan2.7-image)",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Cutaway side view inside the body of a generic ochre-orange sugarcane harvester: a straight inclined feed tunnel rising from the lower left (front of the machine) to the upper right (back). Inside the tunnel, a row of steel rollers at the bottom and a row of steel rollers at the top, each roller with straight ribs running along its length (not screw threads), grip several long whole sugarcane stalks lying lengthwise along the tunnel and pull them up toward the upper right. Small curved arrows beside each roller show it turning, and one large orange arrow along the tunnel points up and to the right. A few small clumps of red soil fall down through the gaps between the bottom rollers. The tunnel side walls are orange metal, cut open so we can see inside. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/etapa_07.webp",
+  "modelo": "imagem por texto",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Technical cutaway seen from the side: inside a dark orange metal box, two steel rotor drums, one above the other, shown as circles; each drum has four long straight knife blades radiating outward like the spokes of a paddle wheel, and the blade tips of the upper and lower drum almost touch in the narrow gap between them. A long green-yellow sugarcane stalk enters the gap from the left, and on the right side a stream of short equal cut cane pieces flies out. Two curved arrows show the drums rotating in opposite directions. No scissors, no wheels, no text, no letters, no numbers, no logos, no watermark."
+ },
+ {
+  "arquivo": "img/etapa_08.webp",
+  "modelo": "imagem por texto",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Technical cutaway seen from the side of an orange machine: at the bottom, a chamber where short yellow-green sugarcane billets fall straight down and pile up; above the chamber a tall round orange chimney with a horizontal four-blade fan inside, seen from the side; the fan pulls air upward, carrying light thin green leaves and dry beige straw up the chimney and out of a curved hood at the top that bends sideways, blowing the leaves out into the air. Upward blue airflow lines inside the chimney. The heavy billets stay at the bottom. No text, no letters, no numbers, no logos, no watermark."
+ },
+ {
+  "arquivo": "img/etapa_09.webp",
+  "modelo": "imagem por texto (wan2.7-image)",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Side view of the rear of a generic sugarcane harvester whose body is painted solid ochre-orange and that moves on dark grey crawler tracks (no wheels, no tires). From the back of the machine a long straight inclined elevator conveyor, also orange, rises to the right, its top end higher than twice the height of a person. Its side wall is drawn open: a chain with flat metal paddles carries short sugarcane billets from the bottom up to the top; orange arrows along the chain point upward. Cane field and clear sky behind, red soil in front. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/etapa_10.webp",
+  "modelo": "imagem por texto (wan2.7-image)",
+  "prompt": "Editorial flat illustration with soft shading and clean lines, warm late-afternoon light, palette of sugarcane green (#2c8a3c), red-brown soil (#9a431a), pale clear sky and machine orange (#f08c00) as accent, educational style for students aged 10 to 16. Side view in a harvested sugarcane field. On the left, a generic tracked sugarcane harvester painted solid ochre-orange with dark grey crawler tracks and a glass cab, facing LEFT: its cutting front with crop dividers is at the far left edge of the picture, moving into standing green cane. From the REAR of the harvester (its right side) a long inclined orange elevator rises toward the right and reaches out over an open grey trailer pulled by a blue farm tractor driving alongside, also facing left. At the top end of the elevator a small round orange fan housing blows a few green leaves up into the air, while clean short sugarcane billets pour down from the elevator tip into the trailer, forming a pile. Beige straw covers the harvested ground. No stripes, no white paint on the harvester. No text, no letters, no numbers, no logos, no brand marks, no watermark."
+ },
+ {
+  "arquivo": "img/medalha_bronze.webp",
+  "modelo": "imagem por texto",
+  "prompt": "Flat vector illustration of a round game achievement badge, a warm bronze medal with a ribbon in green and earthy red, showing a young green sugarcane sprout with two leaves growing from red soil in the center, clean bold shapes, soft shading, thick outline, centered on a plain pure white background, no text, no letters, no numbers, no logo."
+ },
+ {
+  "arquivo": "img/medalha_ouro.webp",
+  "modelo": "imagem por texto",
+  "prompt": "Flat vector illustration of a round game achievement badge, a glowing gold medal with a ribbon in green and orange, showing a sugarcane stalk with leaves crossed in front of a mechanical gear in the center, small sparkles around, clean bold shapes, soft shading, thick outline, centered on a plain pure white background, no text, no letters, no numbers, no logo."
+ },
+ {
+  "arquivo": "img/medalha_prata.webp",
+  "modelo": "imagem por texto",
+  "prompt": "Flat vector illustration of a round game achievement badge, a shiny silver medal with a ribbon in green and orange, showing a machine operator's steering wheel next to a small joystick lever in the center, clean bold shapes, soft shading, thick outline, centered on a plain pure white background, no text, no letters, no numbers, no logo."
+ }
+]

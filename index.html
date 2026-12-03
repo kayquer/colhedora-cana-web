@@ -1,0 +1,1098 @@
+<title>Colhedora de cana por dentro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, aprendizado para 10 a 16 anos: curioso, direto, sem infantilizar
+   IDEA a colhedora no canavial em plena safra; a página age como um "raio-x" de oficina que desmonta a máquina peça por peça
+   PICTURE o modelo 3D trabalhando no canavial (cana entrando, toletes subindo, palha voando), que explode e corta ao meio
+   COLOUR fundo branco, tinta verde-escura, verde-cana dominante, terra roxa de apoio, laranja de máquina como destaque
+   TYPE Fredoka (títulos) + Nunito (texto)
+   LAYOUT laptop: título curto no topo, 3D grande à esquerda e ficha do componente à direita; celular: título, 3D, controles, ficha */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1810);--ink:light-dark(#13241a,#e6f0e7);--mute:light-dark(#4d6253,#a9bcae);--cana:light-dark(#2c8a3c,#5cc46e);--cana2:light-dark(#e5f3e3,#163221);--terra:light-dark(#9a431a,#e08a5a);--lar:#f08c00;--painel:light-dark(#f4f8f2,#13221a);--linha:light-dark(#d3e1d0,#284032)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--lar);outline-offset:2px}
+.btn-tour.pulsa{animation:pulsa 1.6s ease-in-out 4}
+@keyframes pulsa{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--lar) 35%,transparent)}}
+@media(prefers-reduced-motion:reduce){.btn-tour.pulsa{animation:none}}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:700}
+h2{font-size:clamp(26px,3.2vw,38px);font-weight:600}
+h3{font-size:22px;font-weight:600}
+.band{padding-block:clamp(24px,3.5vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto}
+.topo{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;padding-bottom:16px}
+.topo p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.versao{display:flex;gap:6px;background:var(--painel);border:1px solid var(--linha);border-radius:999px;padding:4px}
+.versao button,.modos button{font:700 15px Nunito,sans-serif;border:0;border-radius:999px;padding:10px 16px;min-height:44px;background:transparent;color:var(--ink);cursor:pointer}
+.versao button[aria-pressed=true],.modos button[aria-pressed=true]{background:var(--cana);color:#fff}
+.versao button:disabled{opacity:.45;cursor:not-allowed}
+.palco{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:stretch}
+.vis{position:relative;border-radius:22px;overflow:hidden;background:#cfe6f6;min-height:min(72svh,700px);border:1px solid var(--linha)}
+.vis canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;filter:saturate(1.16) contrast(1.05)}
+.rotulos,.barra,.dica,.carga{z-index:2}
+.vis::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 45%,transparent 58%,rgba(10,20,15,.22) 100%)}
+.carga{position:absolute;inset:0;display:grid;place-items:center;font:600 18px Fredoka,sans-serif;color:#13241a;background:linear-gradient(#bfe0f6,#eaf5fb)}
+.carga span{display:block;width:220px;height:10px;border-radius:9px;background:#fff;margin-top:10px;overflow:hidden}
+.carga i{display:block;height:100%;width:0;background:var(--lar);transition:width .2s}
+.rotulos{position:absolute;inset:0;pointer-events:none}
+.rot{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;font:700 13px Nunito,sans-serif;background:rgba(255,255,255,.92);color:#13241a;border:2px solid #13241a;border-radius:999px;padding:4px 10px;white-space:nowrap;cursor:pointer}
+.rot.on{background:var(--lar);border-color:var(--lar);color:#fff}
+.barra{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+.modos{display:flex;gap:4px;background:rgba(255,255,255,.94);border-radius:999px;padding:4px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.modos button{color:#13241a}
+.ctl{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);color:#13241a;border-radius:999px;padding:6px 14px;min-height:44px;font:700 14px Nunito,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.ctl input[type=range]{width:110px;accent-color:var(--lar)}
+.icone{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#13241a;font:700 18px Nunito;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.hud{position:absolute;inset:0;z-index:2;pointer-events:none;color:#13241a;font-family:Nunito,sans-serif}
+.hud-painel{position:absolute;left:12px;top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;width:min(310px,calc(100% - 24px));background:rgba(255,255,255,.93);border-radius:16px;padding:10px 14px;box-shadow:0 2px 10px rgba(0,0,0,.15);pointer-events:auto}
+.hud-painel small{display:block;font:700 12px Nunito,sans-serif;color:#4b5a50}
+.hud-painel b{font:600 19px Fredoka,sans-serif;font-variant-numeric:tabular-nums}
+.hud-tb,.hud-ajuda,.hud-painel .btn{grid-column:1/-1}
+.tb{display:block;height:10px;border-radius:9px;background:#e3e7e4;overflow:hidden;margin:3px 0}.tb i{display:block;height:100%;width:0;background:#2c8a3c;transition:width .2s}
+.hud-ajuda{margin:0;font:600 12px Nunito,sans-serif;color:#4b5a50}
+.hud-painel .btn{min-height:36px;padding:6px 12px;font-size:14px}
+.hud-alinha{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.93);border-radius:12px;padding:6px 12px;text-align:center;font:700 12px Nunito,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.hud-alinha span{display:block;position:relative;width:150px;height:12px;margin-top:4px;border-radius:9px;background:linear-gradient(90deg,#f0b9a6,#fff 38%,#a9dba0 44% 56%,#fff 62%,#f0b9a6)}
+.hud-alinha i{position:absolute;top:-3px;left:50%;width:6px;height:18px;margin-left:-3px;border-radius:3px;background:#2c8a3c;border:2px solid #13241a}
+.hud-vel{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);width:min(340px,calc(100% - 24px));text-align:center;background:rgba(255,255,255,.93);border-radius:18px;padding:8px 16px 10px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.vel-num{font:700 15px Nunito,sans-serif}.vel-num b{font:600 40px/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums}
+.faixa{position:relative;height:12px;margin:8px 0 6px;border-radius:9px;background:linear-gradient(90deg,#f1c232 0 37.5%,#2f9e52 37.5% 54.2%,#dd4f35 54.2%)}
+.faixa .agulha{position:absolute;top:-6px;left:0;width:8px;height:24px;margin-left:-4px;border-radius:4px;background:#13241a;border:2px solid #fff;transition:left .1s linear}
+.faixa .alvo{position:absolute;top:-3px;left:0;width:3px;height:18px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px #13241a}
+.hud-vel p{margin:0;font:700 13px/1.3 Nunito,sans-serif;min-height:2.6em}
+.hud-pad{position:absolute;right:12px;bottom:72px;display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:6px;pointer-events:auto}
+.hud-pad button{border:0;border-radius:14px;background:rgba(255,255,255,.93);color:#13241a;font:700 18px Nunito,sans-serif;cursor:pointer;touch-action:none;user-select:none;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.hud-pad button.on{background:#f08c00;color:#fff}
+.hud-pad [data-k=up]{grid-area:1/2}.hud-pad [data-k=left]{grid-area:2/1}.hud-pad [data-k=down]{grid-area:2/2}.hud-pad [data-k=right]{grid-area:2/3}
+.dirigindo #ctlVel,.dirigindo #play,.dirigindo .dica{display:none}
+@media(max-width:760px){.hud-painel{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;padding:8px 10px}.hud-painel b{font-size:15px}.hud-ajuda{display:none}
+ .hud-vel{left:12px;right:168px;width:auto;transform:none;padding:6px 10px}.vel-num b{font-size:28px}.hud-vel p{font-size:12px}
+ .hud-vel{bottom:116px}.hud-pad{bottom:116px;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px)}.hud-alinha{top:auto;bottom:222px;left:12px;transform:none}
+ .hud-painel .btn{min-height:32px;font-size:13px}
+ .vis.dirigindo{min-height:86svh}.modos button{padding:8px 9px;font-size:14px;white-space:nowrap}}
+.dica{position:absolute;left:12px;top:12px;background:rgba(19,36,26,.82);color:#fff;font:600 14px Nunito;border-radius:12px;padding:8px 12px;max-width:min(420px,80%)}
+.ficha{background:var(--painel);border:1px solid var(--linha);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;overflow:auto;max-height:min(72svh,700px)}
+.ficha .etq{display:inline-block;align-self:flex-start;background:var(--cana2);color:var(--cana);font:800 13px Nunito;border-radius:999px;padding:4px 10px}
+.ficha p{margin:0}
+.ficha h4{margin:4px 0 0;font:700 15px Nunito;color:var(--terra)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px}
+.nums div{background:var(--bg);border:1px solid var(--linha);border-radius:14px;padding:8px 10px}
+.nums b{display:block;font:600 20px Fredoka,sans-serif;color:var(--ink)}
+.nums small{color:var(--mute);font-size:13px}
+.curio{background:color-mix(in srgb,var(--lar) 14%,var(--bg));border-radius:14px;padding:10px 12px}
+.nav{display:flex;gap:8px;margin-top:auto}
+.nav button,.btn{font:700 15px Nunito;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.nav button:hover,.btn:hover{background:var(--cana2)}
+.lista{display:flex;flex-wrap:wrap;gap:6px}
+.lista button{font:700 13px Nunito;border:1px solid var(--linha);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 10px;min-height:36px;cursor:pointer}
+.lista button.on{background:var(--lar);border-color:var(--lar);color:#fff}
+.caminho{background:var(--cana2)}
+.cam-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:18px}
+.esq{background:var(--bg);border-radius:22px;border:1px solid var(--linha);padding:12px;position:sticky;top:12px}
+.esq svg{width:100%;height:auto;display:block}
+.esq .leg{font-size:14px;color:var(--mute);margin:6px 4px 0}
+.etapas{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.etapas li button{width:100%;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--bg);border:2px solid transparent;border-radius:18px;padding:12px;cursor:pointer;color:var(--ink);font:inherit}
+.etapas li button:hover{border-color:var(--linha)}
+.etapas li button[aria-current=true]{border-color:var(--lar)}
+.etapas .n{width:44px;height:44px;border-radius:50%;background:var(--cana);color:#fff;display:grid;place-items:center;font:700 20px Fredoka}
+.etapas img{width:96px;height:96px;border-radius:14px;object-fit:cover}
+@media(max-width:520px){.etapas img{width:72px;height:72px}}
+.etapas b{font:600 19px Fredoka,sans-serif;display:block}
+.etapas span{color:var(--mute);font-size:15px}
+.quiz-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
+.q{background:var(--painel);border:1px solid var(--linha);border-radius:22px;padding:20px}
+.q .pg{font:600 22px Fredoka,sans-serif;margin:6px 0 14px}
+.ops{display:grid;gap:8px}
+.ops button{text-align:left;font:600 16px Nunito;border:2px solid var(--linha);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 14px;min-height:48px;cursor:pointer}
+.ops button.certa{border-color:var(--cana);background:var(--cana2)}
+.ops button.errada{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 12%,var(--bg))}
+.fb{margin:12px 0 0;min-height:3em}
+.medalha{display:flex;gap:14px;align-items:center}
+.medalha img{width:120px;height:120px;object-fit:contain}
+.placar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.placar i{width:22px;height:22px;border-radius:50%;background:var(--linha);display:inline-block}
+.placar i.ok{background:var(--cana)}.placar i.x{background:var(--terra)}
+.fatos{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.fatos li{background:var(--painel);border-left:6px solid var(--lar);border-radius:12px;padding:12px 14px}
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:18px}
+.comp-grid>div{background:var(--painel);border:1px solid var(--linha);border-radius:22px;padding:16px}
+.comp-grid img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;margin-bottom:10px}
+.comp-grid p{margin:6px 0 0;color:var(--mute)}
+.glos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:18px}
+.glos div{border:1px solid var(--linha);border-radius:16px;padding:12px 14px}
+.glos b{font:600 18px Fredoka,sans-serif;color:var(--cana)}
+.glos p{margin:4px 0 0}
+footer{border-top:1px solid var(--linha)}
+footer ul{padding-left:18px;columns:2 280px;margin:10px 0 0}
+footer li{margin-bottom:6px;overflow-wrap:anywhere}
+footer a{color:var(--cana)}
+.peq{color:var(--mute);font-size:14px}
+.cad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.seg{border-radius:22px;padding:14px;border:1px solid var(--linha);background:var(--painel);display:flex;flex-direction:column;gap:8px}
+.seg.dentro{background:var(--cana2);border-color:color-mix(in srgb,var(--cana) 40%,var(--linha))}
+.seg img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:14px;display:block}
+.seg h3{font-size:20px}.seg h3 small{display:block;font:700 13px Nunito;color:var(--mute);letter-spacing:0;margin-top:2px}
+.seg button{text-align:left;font:700 15px Nunito;border:2px solid var(--linha);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 12px;min-height:44px;cursor:pointer}
+.seg button:hover{border-color:var(--cana)}
+.seg button[aria-pressed=true]{border-color:var(--lar);background:color-mix(in srgb,var(--lar) 12%,var(--bg))}
+.seg button .aqui{display:inline-block;margin-left:6px;background:var(--lar);color:#fff;font:800 11px Nunito;border-radius:999px;padding:2px 8px;vertical-align:middle}
+.fluxos{display:grid;gap:6px;margin-top:12px;font:700 14px Nunito}
+.fluxos span{border-radius:999px;padding:6px 14px}
+.fluxos .ida{background:color-mix(in srgb,var(--lar) 16%,var(--bg));justify-self:start}
+.fluxos .vem{background:color-mix(in srgb,var(--cana) 16%,var(--bg));justify-self:end;text-align:right}
+.cad-info{margin-top:12px;min-height:3.2em;border-left:6px solid var(--lar);background:var(--painel);border-radius:12px;padding:14px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px;align-items:start}
+.cad-info>img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;display:block}
+.cad-info h4{margin:12px 0 6px;font:700 15px Nunito;color:var(--terra)}
+.cad-num{display:flex;gap:12px;align-items:center;margin-top:12px;background:var(--bg);border:1px solid var(--linha);border-radius:14px;padding:10px 12px}
+.cad-num b{font:600 24px Fredoka,sans-serif;color:var(--ink);white-space:nowrap}.cad-num span{font-size:14px;color:var(--mute)}
+.quem{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.quem li{background:var(--cana2);color:var(--cana);font:800 13px Nunito;border-radius:999px;padding:4px 10px}
+@media(max-width:700px){.cad-info{grid-template-columns:1fr}}
+.cad-info p{margin:4px 0 0}
+.volta{margin-top:18px}
+.volta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:10px}
+.volta-grid div{border:1px dashed var(--cana);border-radius:16px;padding:10px 14px}
+.volta-grid b{font:600 18px Fredoka,sans-serif;color:var(--cana)}.volta-grid p{margin:4px 0 0}
+.cad-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.cad-cards article{background:var(--painel);border:1px solid var(--linha);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.cad-cards article p{margin:0}
+.cad-cards .etq{align-self:flex-start;background:var(--cana2);color:var(--cana);font:800 13px Nunito;border-radius:999px;padding:4px 10px}
+.relogio{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--lar);display:grid;gap:10px}
+.relogio li{position:relative}.relogio li::before{content:"";position:absolute;left:-26px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--lar)}
+.relogio b{display:block;font:600 17px Fredoka,sans-serif}
+.mix{display:grid;gap:6px;font-weight:700}.mix input{width:100%;accent-color:var(--lar)}.mix output{color:var(--lar)}
+.barras{display:grid;gap:8px}
+.barras div{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:8px;align-items:center;font-weight:700}
+.barras i{height:14px;border-radius:9px;background:var(--linha);overflow:hidden}
+.barras em{display:block;height:100%;border-radius:9px;transition:width .25s}
+.barras b{font:600 17px Fredoka,sans-serif;min-width:5.5em;text-align:right}
+#bA{background:var(--lar)}#bE{background:var(--cana)}
+.cal{display:grid;grid-template-columns:78px repeat(12,minmax(0,1fr));gap:3px;align-items:center;font-size:13px}
+.cal b{text-align:center;color:var(--mute)}.cal span{font-weight:700}
+.cal i,.cal-leg{display:block;height:18px;border-radius:5px;background:var(--linha)}
+.cal i.s,.cal-leg{background:var(--cana)}
+.cal-leg{display:inline-block;width:18px;vertical-align:-3px}
+@media(max-width:820px){.cad{grid-template-columns:minmax(0,1fr)}.fluxos .vem{justify-self:start;text-align:left}}
+@media(max-width:1020px){.palco{grid-template-columns:minmax(0,1fr)}.ficha{max-height:none}.cam-grid,.quiz-grid{grid-template-columns:minmax(0,1fr)}.esq{position:static}}
+@media(max-width:600px){.vis{min-height:62svh}.ctl input[type=range]{width:80px}.modos button{padding:10px 11px}.dica{display:none}}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn-tour{font:800 15px Nunito,sans-serif;border:0;border-radius:999px;padding:12px 18px;min-height:44px;background:var(--lar);color:#1a1205;cursor:pointer}
+.btn-tour:hover{filter:brightness(1.08)}
+.icone.som{background:var(--painel);color:var(--ink);border:1px solid var(--linha);box-shadow:none}
+.tour{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:min(560px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:2px solid var(--lar);border-radius:22px;padding:16px;display:grid;gap:10px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.tour img{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:14px}
+.tour h3{margin:2px 0 4px}.tour p{margin:0}
+.tour-nav{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.btn.prim{background:var(--lar);border-color:var(--lar);color:#1a1205}
+.tour-alvo{position:relative;z-index:50;box-shadow:0 0 0 4px var(--lar),0 0 0 9999px rgba(5,12,8,.55)!important;border-radius:22px}
+@media(prefers-reduced-motion:reduce){.esq .fluxo{animation:none!important}}
+</style>
+
+<header class="band" style="padding-bottom:0">
+ <div class="wrap topo">
+  <div>
+   <h1>Colhedora de cana por dentro</h1>
+   <p>Gire e desmonte uma colhedora de cana em 3D. A cana entra inteira pela frente e sai picada no alto do elevador.</p>
+  </div>
+  <div class="acoes">
+   <button class="btn-tour" id="tourBtn">▶ Passeio com o narrador</button>
+   <button class="icone som" id="somBtn" aria-pressed="true" aria-label="Som ligado">🔊</button>
+   <div class="versao" role="group" aria-label="Versão da máquina">
+    <button id="v1" aria-pressed="true">1 linha</button>
+    <button id="v2" aria-pressed="false">2 linhas</button>
+   </div>
+  </div>
+ </div>
+</header>
+<div class="tour" id="tour" hidden role="dialog" aria-live="polite" aria-label="Passeio guiado">
+ <img id="tourImg" alt="" hidden>
+ <div class="tour-txt"><span class="peq" id="tourN"></span><h3 id="tourT"></h3><p id="tourP"></p></div>
+ <div class="tour-nav"><button class="btn" id="tourSair">Sair</button><button class="btn" id="tourVolta">Voltar</button><button class="btn prim" id="tourProx">Próximo</button></div>
+</div>
+
+<section class="band" style="padding-top:8px">
+ <div class="wrap palco">
+  <div class="vis" id="vis">
+   <canvas id="cv" role="img" aria-label="Modelo 3D da colhedora de cana. Use a lista de peças ao lado para escolher uma peça pelo teclado."></canvas>
+   <div class="rotulos" id="rotulos"></div>
+   <div class="dica" id="dica">Arraste para girar, use a roda ou dois dedos para aproximar. Toque numa peça para saber o que ela faz.</div>
+   <div class="barra">
+    <div class="modos" role="group" aria-label="Modo de visualização">
+     <button id="mTrab" aria-pressed="true">Trabalhando</button>
+     <button id="mExp" aria-pressed="false">Explodir</button>
+     <button id="mRx" aria-pressed="false">Raio-X</button>
+     <button id="mDir" aria-pressed="false">Dirigir</button>
+    </div>
+    <label class="ctl" id="ctlExp" hidden>Separar <input id="exp" type="range" min="0" max="1.4" step="0.01" value="1"></label>
+    <label class="ctl" id="ctlVel">Velocidade <input id="vel" type="range" min="0" max="2" step="0.05" value="1"></label>
+    <button class="icone" id="play" aria-label="Pausar">❚❚</button>
+    <button class="icone" id="reset" aria-label="Voltar a câmera">⟲</button>
+   </div>
+   <div class="hud" id="hud" hidden>
+    <div class="hud-painel" role="group" aria-label="Produção da colheita">
+     <div><small>Cana colhida</small><b id="hC">0,0 t</b></div>
+     <div><small>Ritmo</small><b id="hR">0 t/h</b></div>
+     <div><small>Perdas</small><b id="hP">0,0%</b></div>
+     <div><small>Diesel por tonelada</small><b id="hD">–</b></div>
+     <div class="hud-tb"><small>Transbordo <span id="hV"></span></small><span class="tb"><i id="hTb"></i></span><b id="hT">0,0 de 10 t</b></div>
+     <p class="hud-ajuda">W ou ↑ acelera, S ou ↓ reduz, A/D ou ←/→ vira, espaço para. Arraste para olhar em volta.</p>
+     <button class="btn" id="hRec">Recomeçar o talhão</button>
+    </div>
+    <div class="hud-alinha" id="hAl" hidden><small>Fileira de cana</small><span><i id="hAlM"></i></span></div>
+    <div class="hud-vel"><div class="vel-num"><b id="hK">0,0</b> km/h</div><div class="faixa" aria-hidden="true"><i class="alvo" id="hAlvo"></i><i class="agulha" id="hAg"></i></div><p id="hMsg" role="status"></p></div>
+    <div class="hud-pad"><button data-k="up" aria-label="Acelerar">▲</button><button data-k="left" aria-label="Virar à esquerda">◀</button><button data-k="down" aria-label="Reduzir">▼</button><button data-k="right" aria-label="Virar à direita">▶</button></div>
+   </div>
+   <div class="carga" id="carga"><div>Montando a colhedora…<span><i id="barraCarga"></i></span></div></div>
+  </div>
+  <aside class="ficha" id="ficha" aria-live="polite">
+   <span class="etq">Ficha da peça</span>
+   <h3>Escolha uma peça</h3>
+   <p>Toque em qualquer parte da máquina ou num nome abaixo. No modo Explodir, cada componente se afasta para você ver um por um.</p>
+   <div class="lista" id="lista"></div>
+  </aside>
+ </div>
+</section>
+
+<section class="band caminho" id="caminho">
+ <div class="wrap">
+  <h2>O caminho da cana, do pé ao caminhão</h2>
+  <p class="peq" style="margin:8px 0 0;max-width:70ch">Cada etapa acende as peças no modelo 3D acima. O esquema mostra a máquina de lado, com a rota que a cana percorre.</p>
+  <div class="cam-grid">
+   <div class="esq"><svg id="esquema" viewBox="0 0 800 360" role="img" aria-label="Esquema lateral da colhedora com o caminho da cana"></svg><p class="leg">Desenhado a partir das medidas do próprio modelo. Laranja: caminho da cana. Verde: palha e folhas que saem pelos extratores.</p></div>
+   <ol class="etapas" id="etapas"></ol>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="cadeia">
+ <div class="wrap">
+  <h2>A colhedora num time maior</h2>
+  <p class="peq" style="margin:8px 0 0;max-width:72ch">A colhedora é um elo de uma corrente que começa antes do canavial e termina na sua casa. Quem estuda agronegócio divide essa corrente em três partes, separadas pela porteira da fazenda. Toque num elo para saber o que ele faz.</p>
+  <div class="cad" id="cad"></div>
+  <div class="fluxos"><span class="ida">Cana e produtos vão para a frente →</span><span class="vem">← Dinheiro e informação voltam: quanto o mercado paga e o que ele quer</span></div>
+  <div class="cad-info" id="cadInfo" aria-live="polite"></div>
+  <div class="volta"><h3>O que volta para o campo</h3><p class="peq" style="margin:4px 0 0">Sobras da colheita e da usina viram adubo no canavial. É uma forma de baixar custo aproveitando o que seria lixo.</p><div class="volta-grid" id="volta"></div></div>
+  <div class="cad-cards">
+   <article>
+    <span class="etq">Corrida contra o relógio</span>
+    <h3>Cana não espera</h3>
+    <ol class="relogio">
+     <li><b>Corte</b>A cana cortada continua viva por dentro e começa a gastar o próprio açúcar. Micróbios entram pelos cortes e ajudam a estragar o caldo.</li>
+     <li><b>Até 8 horas</b>É o tempo ideal para a cana picada chegar à moenda.</li>
+     <li><b>24 horas</b>Até aqui a qualidade do açúcar se mantém. Depois, a quebra acelera, e a cana já pode ter perdido quase 10% da massa.</li>
+    </ol>
+    <p>Cana não se guarda em silo como grão. Por isso colhedora, transbordo e caminhão trabalham no mesmo ritmo, de dia e de noite, e a usina mói sem parar durante a safra.</p>
+    <p class="peq">Pesquisa da Fatec de Jaboticabal divulgada pela Agência FAPESP (2025).</p>
+   </article>
+   <article>
+    <span class="etq">Faça a conta</span>
+    <h3>Uma tonelada de cana vira…</h3>
+    <label class="mix"><span>Quanto do açúcar da cana vai para o <b>açúcar</b>: <output id="mixPct">50%</output></span><input id="mix" type="range" min="0" max="100" step="5" value="50"></label>
+    <div class="barras" aria-live="polite">
+     <div><span>Açúcar</span><i><em id="bA"></em></i><b id="nA"></b></div>
+     <div><span>Etanol</span><i><em id="bE"></em></i><b id="nE"></b></div>
+     <div><span>Bagaço</span><i><em style="width:100%;background:var(--terra)"></em></i><b>240 a 280 kg</b></div>
+    </div>
+    <p>A usina decide a divisão conforme o preço. Na safra 2026/27, as usinas paulistas estão fazendo mais etanol e menos açúcar.</p>
+    <p class="peq">Conta aproximada: cerca de 134 kg de açúcares aproveitáveis (ATR) por tonelada, estimativa para São Paulo em 2026/27, convertidos com os fatores do Consecana. Bagaço: Novacana.</p>
+   </article>
+   <article>
+    <span class="etq">Calendário</span>
+    <h3>Safra e entressafra</h3>
+    <div class="cal" role="img" aria-label="Calendário: no Centro-Sul a colheita vai de abril a novembro; em boa parte do Nordeste, de setembro a março.">
+     <span></span><b>J</b><b>F</b><b>M</b><b>A</b><b>M</b><b>J</b><b>J</b><b>A</b><b>S</b><b>O</b><b>N</b><b>D</b>
+     <span>Centro-Sul</span><i></i><i></i><i></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i></i>
+     <span>Nordeste</span><i class="s"></i><i class="s"></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i>
+    </div>
+    <p class="peq" style="margin-top:6px"><i class="cal-leg"></i> colheita e moagem · cinza: entressafra. No Nordeste as datas variam de estado para estado.</p>
+    <p>Na entressafra a usina para a moenda. É hora de revisar colhedoras e transbordos, trocar facas e replantar os canaviais velhos. A receita entra quase toda durante a safra, então o dinheiro precisa durar o ano inteiro.</p>
+   </article>
+   <article>
+    <span class="etq">Escolher a tecnologia</span>
+    <h3>Máquina ou facão?</h3>
+    <div class="nums"><div><b>92,4%</b><small>da cana do Brasil colhida por máquinas em 2024/25</small></div><div><b>98,6%</b><small>no Centro-Sul</small></div></div>
+    <p>Uma colhedora faz o trabalho de cerca de 80 cortadores. Mas ela só se paga em área grande e plana, com as linhas no espaçamento certo e gente treinada para operar e consertar. Na Zona da Mata de Pernambuco, os morros têm de 8% a 45% de inclinação, e muita cana ainda é cortada à mão.</p>
+    <p>A colhedora de duas linhas colhe mais por hora, mas pede áreas ainda maiores, planas e plantadas no espaçamento dela. A máquina mais nova nem sempre é a melhor para cada fazenda.</p>
+    <button class="btn" id="verV2">Comparar com a de 2 linhas</button>
+    <p class="peq">Conab, via Movimento Econômico (2025); Araújo, Fundamentos de agronegócios (2018).</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="competencias">
+ <div class="wrap">
+  <h2>O que você treina aqui</h2>
+  <div class="comp-grid">
+   <div><img src="img/comp_observar.webp" alt="" loading="lazy" width="160" height="160" onerror="this.remove()"><h3>Observar máquinas</h3><p>Reconhecer cada peça pela forma e pelo trabalho que ela faz, como um mecânico olha um motor.</p></div>
+   <div><img src="img/comp_processos.webp" alt="" loading="lazy" width="160" height="160" onerror="this.remove()"><h3>Entender processos</h3><p>Seguir a cana etapa por etapa e explicar o que muda nela em cada parte da máquina.</p></div>
+   <div><img src="img/comp_solo.webp" alt="" loading="lazy" width="160" height="160" onerror="this.remove()"><h3>Cuidar do solo</h3><p>Ver por que a palha que fica no chão e o corte rente protegem a terra e a próxima safra.</p></div>
+   <div><img src="img/comp_equipe.webp" alt="" loading="lazy" width="160" height="160" onerror="this.remove()"><h3>Pensar em cadeia</h3><p>Perceber como quem fornece, quem colhe e quem transforma dependem uns dos outros, do canavial até a sua casa.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Teste o que você aprendeu</h2>
+  <div class="quiz-grid">
+   <div class="q" id="qbox" aria-live="polite"></div>
+   <div>
+    <h3>Você sabia?</h3>
+    <ul class="fatos" id="fatos" style="margin-top:12px"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--painel)">
+ <div class="wrap">
+  <h2>Palavras do canavial</h2>
+  <div class="glos" id="glos"></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <h3>De onde vêm as informações</h3>
+  <p class="peq" style="margin:6px 0 0">Modelo 3D genérico, sem marca, com medidas típicas de folhetos técnicos de colhedoras de 1 e 2 linhas vendidas no Brasil e de materiais de pesquisa e imprensa do setor. Os números são aproximados e mudam de máquina para máquina.</p>
+  <ul id="fontes"></ul>
+ </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);document.documentElement.lang='pt-BR';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MODELOS={1:'models/colhedora_1linha.json',2:'models/colhedora_2linhas.json'};
+const ORDEM=['despontador','divisores','facas_laterais','rolo_tombador','corte_base','rolo_levantador','rolos_alimentadores','picador','extrator_primario','elevador','extrator_secundario','cabine','motor','tanques','esteiras','chassi','acesso'];
+const INTERNOS=new Set(['rolo_levantador','rolos_alimentadores','picador','corte_base']);
+const CASCA=new Set(['Pintura_Carroceria','Chassi_Grafite','Vidro','Tela_Radiador']);
+const EIXO={X:new THREE.Vector3(1,0,0),Y:new THREE.Vector3(0,0,-1),Z:new THREE.Vector3(0,1,0)};
+const B=(x,y,z)=>new THREE.Vector3(x,z,-y); // Blender -> three
+const EXPL={despontador:[3.2,0,3.3],divisores:[5.4,0,0.4],facas_laterais:[1.1,0,-0.4],rolo_tombador:[3.6,0,3.0],corte_base:[3.8,0,-1.5],rolo_levantador:[2.4,0,-2.6],
+ rolos_alimentadores:[1.0,-3.4,-0.4],picador:[0.2,-3.6,2.0],extrator_primario:[-0.9,0,3.8],elevador:[-3.6,0,0.8],extrator_secundario:[-1.2,0,2.8],
+ cabine:[1.4,0,4.4],motor:[0.3,3.4,2.6],tanques:[-0.7,0,-1.8],esteiras:[0,0,-3.0],chassi:[0,0,0],acesso:[0.9,3.8,0.0]};
+let C={componentes:{},caminho:[],quiz:[],glossario:[],fatos:[],fontes:[]};
+const nomeDe=id=>C.componentes[id]?.nome||id.replace(/_/g,' ');
+
+// ---------- cena ----------
+const cv=$('#cv'),vis=$('#vis');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+const CEL=matchMedia('(max-width:700px),(pointer:coarse)').matches;
+R.setPixelRatio(Math.min(devicePixelRatio,CEL?1.5:2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.08;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.localClippingEnabled=true;
+const S=new THREE.Scene();
+const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+// céu em cúpula com degradê e nuvens lentas (receita do jogo de rally)
+const ceuMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,fog:false,
+ uniforms:{horizonte:{value:lin(0xdcebf5)},zenite:{value:lin(0x4f93d6)},tempo:{value:0},corNuvem:{value:lin(0xf4f6f8)}},
+ vertexShader:'varying vec3 vDir;void main(){vDir=normalize(position);vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=p.xyww;}',
+ fragmentShader:`uniform vec3 horizonte,zenite,corNuvem;uniform float tempo;varying vec3 vDir;
+ float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float ruido(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+ void main(){vec3 d=normalize(vDir);float h=clamp(d.y,0.,1.);vec3 c=mix(horizonte,zenite,smoothstep(0.,.45,h));
+ vec2 uv=d.xz/(d.y+.18)*1.6+vec2(tempo*.004,0.);float n=.6*ruido(uv)+.3*ruido(uv*2.3)+.1*ruido(uv*5.1);
+ c=mix(c,corNuvem,smoothstep(.5,.72,n)*smoothstep(.02,.3,h)*.85);gl_FragColor=vec4(c,1.);
+ #include <encodings_fragment>
+ }`});
+// fundo de estúdio do modo Explodir: faixas de luz lentas e vinheta
+const estudioMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,fog:false,
+ uniforms:{uT:{value:0},uTopo:{value:lin(0x9fb0b8)},uMeio:{value:lin(0xeef1f2)},uBaixo:{value:lin(0xd9dfe2)},uLuz:{value:lin(0xffffff)},uBrilho:{value:lin(0xf08c00)}},
+ vertexShader:'varying vec3 vDir;void main(){vDir=normalize(position);vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=p.xyww;}',
+ fragmentShader:`uniform float uT;uniform vec3 uTopo,uMeio,uBaixo,uLuz,uBrilho;varying vec3 vDir;void main(){float y=vDir.y;
+ vec3 c=mix(uMeio,uTopo,smoothstep(0.,.42,y));c=mix(c,uBaixo,smoothstep(0.,-.25,y));float ang=atan(vDir.x,vDir.z);
+ c+=uBrilho*.18*exp(-abs(y)*6.)*(.55+.45*cos(ang+.6));c*=.86+.14*smoothstep(-1.,.6,cos(ang+.8));
+ float s=ang*1.4+y*3.-uT*.05;float f=pow(.5+.5*sin(s*5.),6.)*.5+pow(.5+.5*sin(s*2.3+1.7),12.)*.5;
+ c+=uLuz*.4*f*smoothstep(.02,.16,y)*(1.-smoothstep(.7,1.,y));gl_FragColor=vec4(c,1.);
+ #include <encodings_fragment>
+ }`});
+// fundo de planta técnica do Raio-X
+const rxFundoMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,fog:false,uniforms:{a:{value:lin(0x04101f)},b:{value:lin(0x0d2c4f)}},
+ vertexShader:'varying vec3 vDir;void main(){vDir=normalize(position);vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=p.xyww;}',
+ fragmentShader:`uniform vec3 a,b;varying vec3 vDir;void main(){vec3 c=mix(b,a,smoothstep(-.2,.6,vDir.y));gl_FragColor=vec4(c,1.);
+ #include <encodings_fragment>
+ }`});
+const cupula=new THREE.Mesh(new THREE.SphereGeometry(300,32,16),ceuMat);cupula.renderOrder=-1000;cupula.frustumCulled=false;
+cupula.onBeforeRender=(r,s,c)=>{cupula.position.copy(c.position);cupula.updateMatrixWorld();};S.add(cupula);
+const nevoa=new THREE.Fog(0xdcebf5,40,110);S.fog=nevoa;
+const cam=new THREE.PerspectiveCamera(38,1,0.1,400);
+const OC=new THREE.OrbitControls(cam,cv);OC.enableDamping=true;OC.maxPolarAngle=Math.PI*0.495;OC.minDistance=3;OC.maxDistance=70;
+// luz de dia (cidade da carreira do rally, ajustada para MeshStandard + ACES)
+const hemi=new THREE.HemisphereLight(new THREE.Color(0.85,0.9,1),new THREE.Color(0.42,0.38,0.3),1.05);S.add(hemi);
+const sol=new THREE.DirectionalLight(new THREE.Color(1,0.9,0.75),1.75);sol.position.set(14,22,10);sol.castShadow=true;sol.shadow.mapSize.set(CEL?1024:2048,CEL?1024:2048);
+Object.assign(sol.shadow.camera,{left:-15,right:13,top:12,bottom:-12,near:1,far:70});sol.shadow.bias=-0.0004;sol.shadow.normalBias=0.02;S.add(sol);
+// palco do modo Explodir: sempre na cena, só a intensidade muda (trocar luzes recompila tudo)
+const palco={canhao:new THREE.SpotLight(0xfff0d8,0,80,0.6,0.6,0),contra:new THREE.DirectionalLight(0x7fa8ff,0),lado:new THREE.DirectionalLight(0xffb070,0)};
+palco.canhao.position.set(4,26,14);palco.contra.position.set(-14,9,-15);palco.lado.position.set(15,6,6);Object.values(palco).forEach(l=>S.add(l));S.add(palco.canhao.target);
+function ambiente(m){const e=m==='exp',x=m==='rx';cupula.material=e?estudioMat:x?rxFundoMat:ceuMat;S.fog=e?null:x?rxNevoa:nevoa;
+ R.toneMappingExposure=e?0.92:x?1.1:1.0;palco.canhao.intensity=e?2.2:0;palco.contra.intensity=e?0.9:x?0.6:0;palco.lado.intensity=e?0.5:0;hemi.intensity=e?0.95:x?0.55:1.05;sol.intensity=e?1.1:x?0.9:1.75;sol.castShadow=!e&&!x;}
+const rxNevoa=new THREE.Fog(0x0a2340,45,120);
+// chão com sulcos (textura que corre = máquina andando)
+const chaoTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#8a5a36';g.fillRect(0,0,256,256);let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ for(let i=0;i<1600;i++){g.fillStyle=`rgba(${60+rnd()*60|0},${35+rnd()*30|0},${20+rnd()*15|0},${.25+rnd()*.35})`;g.fillRect(rnd()*256,rnd()*256,2+rnd()*5,1+rnd()*3);}
+ for(let i=0;i<4;i++){g.fillStyle='rgba(60,36,20,.35)';g.fillRect(0,i*64+28,256,8);}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(30,30);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t;})();
+const chao=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({map:chaoTex,roughness:1}));chao.rotation.x=-Math.PI/2;chao.receiveShadow=true;S.add(chao);
+
+// ---------- estado ----------
+const st={modo:'trab',exp:1,expAt:0,vel:1,play:true,versao:1,sel:null,t:0,rx:false};
+const cache={};let M=null; // modelo atual: {root, comps, giros, correntes, osc, ...}
+const plano=new THREE.Plane(new THREE.Vector3(0,0,-1),0);
+
+function preparar(gltf){
+ const root=gltf.scene;const comps={},giros=[],correntes=[],osc=[],raizes=[];
+ root.traverse(o=>{const u=o.userData||{};
+  if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}
+  if(u.componente){(comps[u.componente]??=[]).push(o);raizes.push(o);}
+  if(u.giro_eixo)giros.push({o,q0:o.quaternion.clone(),ax:EIXO[u.giro_eixo],v:u.giro_vel,a:0});
+  if(u.oscila_eixo)osc.push({o,q0:o.quaternion.clone(),ax:EIXO[u.oscila_eixo],amp:THREE.MathUtils.degToRad(u.oscila_amp),per:u.oscila_periodo,nome:o.name});
+ });
+ root.traverse(o=>{const v=o.userData?.corrente_vel;if(!v)return;
+  const ch=[...o.children].sort((a,b)=>a.name<b.name?-1:1);const P=ch.map(c=>c.position.clone());const n=P.length;const L=[0];
+  for(let i=0;i<n;i++)L.push(L[i]+P[i].distanceTo(P[(i+1)%n]));
+  const tan=i=>P[(i+1)%n].clone().sub(P[i]).normalize();
+  correntes.push({o,ch,P,L,tot:L[n],q0:ch.map(c=>c.quaternion.clone()),t0:ch.map((c,i)=>tan(i)),v:o.name.startsWith('Esteira')?-v:v,off:0,tan});
+ });
+ // materiais por componente (para destacar, apagar e cortar)
+ const mats={},meshes={};
+ for(const id in comps)for(const r of comps[id]){mats[id]??=[];
+  const visit=o=>{if(o!==r&&o.userData?.componente)return;if(o.isMesh){(meshes[id]??=[]).push(o);const m=o.material.clone();m.userData.casca=CASCA.has(m.name);if(m.userData.casca)m.side=THREE.DoubleSide;o.material=m;o.userData.comp=id;mats[id].push(m);}o.children.forEach(visit);};visit(r);}
+ // centros e direções para explodir
+ root.updateMatrixWorld(true);const caixa=new THREE.Box3().setFromObject(root);const centro=caixa.getCenter(new THREE.Vector3());
+ // explosão desenhada (metros, eixos do Blender: x frente, y esquerda, z cima)
+ const exp=raizes.map(r=>{const id=r.userData.componente;const o=EXPL[id]||[0,0,1.5];const v=B(o[0],o[1],o[2]);const b=new THREE.Box3().setFromObject(r);
+  return{r,comp:id,p0:r.position.clone(),dir:v.clone().normalize(),m:v.length(),c:b.getCenter(new THREE.Vector3())};}).filter(e=>e.m>0.01);
+ // peças pares se abrem para os lados (esteiras, tanques, divisores)
+ root.traverse(o=>{if(!/^(Esteira_[A-Z]+|Tanque_(Combustivel|Oleo)\w*|Divisor_Linha_[A-Z]+)$/.test(o.name))return;
+  let p=o,id=null;while(p&&!id){id=p.userData?.componente;p=p.parent;}if(!id)return;
+  const c=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());if(Math.abs(c.z)<0.3)return;
+  exp.push({r:o,comp:id,p0:o.position.clone(),dir:new THREE.Vector3(0,0,Math.sign(c.z)),m:1.3,c,lateral:true});});
+ const nomes={};root.traverse(o=>{nomes[o.name]=o;});const no=n=>nomes[n];
+ const inf=Object.values(nomes).filter(o=>/^Rolo_Inferior_.*\d$/.test(o.name));
+ const cc={};for(const id in comps){const b=new THREE.Box3();comps[id].forEach(o=>b.expandByObject(o));cc[id]={c:b.getCenter(new THREE.Vector3()),b,exp:exp.filter(e=>e.comp===id&&!e.lateral)};}
+ for(const id in cc)cc[id].off0=cc[id].c.clone().sub(comps[id][0].getWorldPosition(new THREE.Vector3())); // rótulo segue o nó
+ // caixa da máquina explodida (para enquadrar a câmera)
+ const caixaExp=new THREE.Box3();for(const id in cc){const off=new THREE.Vector3();cc[id].exp.forEach(e=>off.addScaledVector(e.dir,e.m));let p=comps[id][0].parent,pid=null;while(p&&!pid){pid=p.userData?.componente;p=p.parent;}if(pid&&cc[pid])cc[pid].exp.forEach(e=>off.addScaledVector(e.dir,e.m));caixaExp.union(cc[id].b.clone().translate(off));}
+ return{root,comps,giros,correntes,osc,mats,meshes,exp,centro,caixa,caixaExp,no,inf,cc};
+}
+
+function carregar(v){
+ if(cache[v])return Promise.resolve(cache[v]);
+ return new Promise((ok,erro)=>new THREE.GLTFLoader().load(MODELOS[v],g=>{cache[v]=preparar(g);ok(cache[v]);},e=>{if(e.total)$('#barraCarga').style.width=(100*e.loaded/e.total)+'%';},erro));
+}
+
+async function usarVersao(v){
+ $('#carga').hidden=false;
+ try{const m=await carregar(v);if(M){S.remove(M.root);M.root.position.set(0,0,0);M.root.rotation.set(0,0,0);}M=m;st.versao=v;S.add(M.root);R.compile(S,cam);montarCampo();montarRotulos();aplicarModo();montarEsquema();selecionar(st.sel&&M.comps[st.sel]?st.sel:null,false);if(st.modo==='dir')Dir.entrar();
+  $('#v1').setAttribute('aria-pressed',v===1);$('#v2').setAttribute('aria-pressed',v===2);}
+ catch(e){console.error(e);if(v===2){$('#v2').disabled=true;if(!M)usarVersao(1);}else $('#carga').firstChild.textContent='Não foi possível carregar o modelo 3D.';}
+ $('#carga').hidden=!!M;
+}
+
+// ---------- canavial (instâncias) ----------
+let campo=null;
+const CORTE_X=3.6, TOMB_X=5.6, CAMPO=22, NFOL=2;
+function montarCampo(){
+ if(campo){S.remove(campo.g);}
+ const g=new THREE.Group();S.add(g);
+ const linhasAlvo=st.versao===2?[-0.75,0.75]:[0];
+ const larg=st.versao===2?3.0:1.5;
+ const rows=[];
+ linhasAlvo.forEach(y=>rows.push({y,tipo:'alvo'}));
+ const ymax=Math.max(...linhasAlvo),ymin=Math.min(...linhasAlvo);
+ for(let k=1;k<=4;k++){rows.push({y:ymax+1.5*k,tipo:'colhida'});rows.push({y:ymin-1.5*k,tipo:'empe'});}
+ let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ const itens=[];
+ rows.forEach(r=>{for(let x=-CAMPO;x<CAMPO;x+=0.17+rnd()*0.08)itens.push({x,y:r.y+(rnd()-.5)*0.18,h:2.6+rnd()*0.9,tilt:(rnd()-.5)*0.2,rot:rnd()*6.28,tipo:r.tipo,row:r,em:r.tipo!=='colhida',cor:rnd()});});
+ const nColmo=itens.length;
+ const gC=new THREE.CylinderGeometry(0.016,0.021,1,5);gC.translate(0,0.5,0);
+ const gF=new THREE.PlaneGeometry(1,0.07);gF.translate(0.5,0,0);
+ const gT=new THREE.CylinderGeometry(0.024,0.026,0.1,5);gT.translate(0,0.05,0);
+ const mC=new THREE.MeshStandardMaterial({color:0xb7b36a,roughness:.7});
+ const mF=new THREE.MeshStandardMaterial({color:0x4f8a2c,roughness:.8,side:THREE.DoubleSide});
+ const iC=new THREE.InstancedMesh(gC,mC,nColmo),iF=new THREE.InstancedMesh(gF,mF,nColmo*NFOL),iT=new THREE.InstancedMesh(gT,mC,nColmo);
+ iC.castShadow=true;[iC,iF].forEach(m=>m.instanceMatrix.setUsage(THREE.DynamicDrawUsage));iT.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+ g.add(iC,iF,iT);
+ // palha no chão das linhas colhidas
+ const nP=900,iP=new THREE.InstancedMesh(new THREE.PlaneGeometry(0.5,0.05),new THREE.MeshStandardMaterial({color:0xa99b55,side:THREE.DoubleSide}),nP);iP.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+ const palha=[];for(let i=0;i<nP;i++)palha.push({x:-CAMPO+rnd()*2*CAMPO,y:ymin-larg/2+rnd()*(4*1.5+ (ymax-ymin)+larg),r:rnd()*6.28});
+ g.add(iP);
+ campo={g,itens,iC,iF,iT,iP,palha,emit:0};
+}
+const _p=new THREE.Vector3(),_q2=new THREE.Quaternion(),_m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_v=new THREE.Vector3(),_s=new THREE.Vector3(),_up=new THREE.Vector3(0,1,0);
+function atualizarCampo(dt,vel){
+ const {itens,iC,iF,iT,iP,palha}=campo;const dx=vel*dt;let cortes=0;
+ itens.forEach((it,i)=>{it.x-=dx;if(it.x<-CAMPO){it.x+=2*CAMPO;it.em=it.tipo!=='colhida';}
+  if(it.tipo==='alvo'&&it.em&&it.x<CORTE_X){it.em=false;cortes++;}
+  const p=_p.set(it.x,0,-it.y);
+  if(it.em&&!(st.rx&&it.tipo==='empe')){
+   let lx=it.tilt,lz=0;
+   if(it.tipo==='alvo'&&it.x<TOMB_X)lz=-((TOMB_X-it.x)/(TOMB_X-CORTE_X))*0.9; // o rolo tombador deita a cana para a frente
+   if(it.tipo==='empe'){const perto=Math.abs(it.y)<3.2&&it.x>-9.5&&it.x<5.4;if(perto)lx+=0.35;} // a vizinha é afastada
+   _e.set(lx,it.rot,lz,'XZY');_q.setFromEuler(_e);_s.set(1,it.h,1);_m.compose(p,_q,_s);iC.setMatrixAt(i,_m);
+   for(let k=0;k<NFOL;k++){_v.set(0,it.h*(0.74+0.14*k),0).applyQuaternion(_q).add(p);_e.set(-0.5+k*0.3,it.rot+k*2.6,0.5+0.3*k,'YXZ');_q2.setFromEuler(_e);_s.set(0.9+0.2*k,1,1);_m.compose(_v,_q2,_s);iF.setMatrixAt(i*NFOL+k,_m);}
+   _m.makeScale(0,0,0);iT.setMatrixAt(i,_m);
+  }else{
+   _m.makeScale(0,0,0);iC.setMatrixAt(i,_m);for(let k=0;k<NFOL;k++)iF.setMatrixAt(i*NFOL+k,_m);
+   if(it.tipo==='empe'){iT.setMatrixAt(i,_m);}else{_m.makeTranslation(p.x,0,p.z);iT.setMatrixAt(i,_m);}
+  }
+ });
+ palha.forEach((p,i)=>{p.x-=dx;if(p.x<-CAMPO)p.x+=2*CAMPO;const vis=p.x<CORTE_X-0.5;_e.set(-Math.PI/2,0,p.r);_q.setFromEuler(_e);_s.setScalar(vis?1:0);_m.compose(_p.set(p.x,0.012,-p.y),_q,_s);iP.setMatrixAt(i,_m);});
+ iC.instanceMatrix.needsUpdate=iF.instanceMatrix.needsUpdate=iT.instanceMatrix.needsUpdate=iP.instanceMatrix.needsUpdate=true;
+ chaoTex.offset.x+=dx/4;
+ return cortes;
+}
+
+// ---------- fluxo da cana: colmos -> toletes; palha nos extratores ----------
+const NF=220,fGeo=new THREE.CylinderGeometry(0.03,0.03,1,6);fGeo.rotateZ(Math.PI/2);
+const fluxo=new THREE.InstancedMesh(fGeo,new THREE.MeshStandardMaterial({color:0xd9c46a,roughness:.6,emissive:0x2a2200}),NF);fluxo.instanceMatrix.setUsage(THREE.DynamicDrawUsage);fluxo.frustumCulled=false;S.add(fluxo);
+const parts=[];for(let i=0;i<NF;i++)parts.push({vivo:false});
+const NL=260,lGeo=new THREE.PlaneGeometry(0.22,0.06);
+const folhas=new THREE.InstancedMesh(lGeo,new THREE.MeshStandardMaterial({color:0x6fa338,side:THREE.DoubleSide}),NL);folhas.instanceMatrix.setUsage(THREE.DynamicDrawUsage);folhas.frustumCulled=false;S.add(folhas);
+const lfs=[];for(let i=0;i<NL;i++)lfs.push({vivo:false});
+let carga=0,transb=null;
+function caminhos(esquema){ // rota de cada linha colhida, em coordenadas do mundo
+ const no=M.no,w=n=>{const o=no(n);return o?o.getWorldPosition(new THREE.Vector3()):null;};
+ const lin=st.versao===2?[-0.75,0.75]:[0];
+ const inf=M.inf.map(o=>o.getWorldPosition(new THREE.Vector3()));
+ const trans=w('Rolo_Transicao');const pic=w('Picador_Tambor_Superior'),pic2=w('Picador_Tambor_Inferior');const pc=pic&&pic2?pic.clone().add(pic2).multiplyScalar(.5):B(0.35,0,1.5);
+ const lev=w('Rolo_Levantador')||B(2.95,0,0.36);
+ const el=no('Elevador'),eb=w('Elevador_EixoInferior'),et=w('Elevador_EixoSuperior');
+ const up=new THREE.Vector3(0,1,0);let fw=new THREE.Vector3(-1,0,0);
+ if(el){up.copy(EIXO.Z).applyQuaternion(el.getWorldQuaternion(new THREE.Quaternion()));fw.copy(EIXO.X).applyQuaternion(el.getWorldQuaternion(new THREE.Quaternion()));}
+ const subida=[eb.clone().addScaledVector(up,0.28),et.clone().addScaledVector(up,0.28)];
+ const desc=et.clone().addScaledVector(fw,0.55).addScaledVector(up,-0.3);
+ const fim=esquema?desc.clone().setY(desc.y-1.2):transb?transb.position.clone().add(new THREE.Vector3(transb.userData.carretaX,0,0)).setY(1.6+carga*1.9):desc.clone().setY(0.5);
+ return lin.map(y=>{
+  const z=-y;const rolos=inf.filter(p=>Math.abs(p.z-z)<0.6).sort((a,b)=>b.x-a.x).map(p=>new THREE.Vector3(p.x,p.y+0.17,z));
+  const pts=[new THREE.Vector3(CORTE_X+0.5,0.25,z),new THREE.Vector3(CORTE_X-0.2,0.12,z),new THREE.Vector3(lev.x,lev.y+0.18,z),...rolos];
+  if(trans)pts.push(trans.clone().setY(trans.y+0.17));
+  const iPic=pts.length;pts.push(pc.clone(),new THREE.Vector3(pc.x-0.7,pc.y-0.25,0),new THREE.Vector3(eb.x+0.4,eb.y+0.1,eb.z),...subida,desc,fim);
+  const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+pts[i].distanceTo(pts[i-1]));
+  return{pts,L,tot:L[L.length-1],iPic,Lpic:L[iPic]};
+ });
+}
+function noCaminho(c,s,out){let i=1;while(i<c.L.length-1&&c.L[i]<s)i++;const a=c.pts[i-1],b=c.pts[i];const t=Math.min(1,Math.max(0,(s-c.L[i-1])/Math.max(1e-4,c.L[i]-c.L[i-1])));out.copy(a).lerp(b,t);return b.clone().sub(a).normalize();}
+function soltarFolha(p,v){const f=lfs.find(f=>!f.vivo);if(!f)return;f.vivo=true;f.p=p.clone();f.v=v;f.t=0;f.r=Math.random()*6;}
+function atualizarFluxo(dt,vel,cortes){
+ const rotas=caminhos();const vf=2.6*Math.max(0.3,vel);
+ for(let c=0;c<cortes;c++){const p=parts.find(p=>!p.vivo);if(p){p.vivo=true;p.rota=Math.floor(Math.random()*rotas.length);p.s=0;p.j=(Math.random()-.5)*0.5;}}
+ const pos=new THREE.Vector3();
+ parts.forEach((p,i)=>{
+  if(!p.vivo){_m.makeScale(0,0,0);fluxo.setMatrixAt(i,_m);return;}
+  const r=rotas[p.rota%rotas.length];p.s+=vf*dt;if(p.s>=r.tot){p.vivo=false;carga=Math.min(1,carga+0.0025);_m.makeScale(0,0,0);fluxo.setMatrixAt(i,_m);return;}
+  const d=noCaminho(r,p.s,pos);const picado=p.s>r.Lpic;
+  if(picado&&!p.limpo&&p.s>r.Lpic+0.6){p.limpo=true;if(Math.random()<.6)soltarFolha(pos,new THREE.Vector3(0,3,0));}
+  pos.z+=picado?p.j*0.5:0;_q.setFromUnitVectors(new THREE.Vector3(1,0,0),d);_s.set(picado?0.28:1.1,1,1);_m.compose(pos,_q,_s);fluxo.setMatrixAt(i,_m);
+ });
+ fluxo.instanceMatrix.needsUpdate=true;
+ // palha sai pelo capuz do extrator primário e pelo secundário; pontas saem pelo despontador
+ const capuz=M.no('Extrator_Primario_Capuz'),sec=M.no('Extrator_Secundario'),dp=M.no('Despontador_DiscoCorte');
+ if(vel>0){
+  if(capuz&&Math.random()<vel*0.9){const q=capuz.getWorldQuaternion(new THREE.Quaternion());const boca=new THREE.Vector3(-0.7,0.59,0).applyQuaternion(q).add(capuz.getWorldPosition(new THREE.Vector3()));const v=new THREE.Vector3(-2.5,0.6,0).applyQuaternion(q);v.x+=Math.random()-.5;v.z+=Math.random()-.5;soltarFolha(boca,v);}
+  if(sec&&Math.random()<vel*0.45){const p=sec.getWorldPosition(new THREE.Vector3());p.y+=1.1;soltarFolha(p,new THREE.Vector3(Math.random()-.5,2.4,Math.random()-.5));}
+  if(dp&&Math.random()<vel*0.5){const p=dp.getWorldPosition(new THREE.Vector3());soltarFolha(p,new THREE.Vector3(0.5,0.8,2.2+Math.random()));}
+ }
+ lfs.forEach((f,i)=>{if(!f.vivo){_m.makeScale(0,0,0);folhas.setMatrixAt(i,_m);return;}
+  f.t+=dt;f.v.y-=3.2*dt;f.v.multiplyScalar(1-0.9*dt);f.p.addScaledVector(f.v,dt);if(Dir.delta)f.p.applyMatrix4(Dir.delta);else f.p.x-=vel*dt;
+  if(f.p.y<0.02){f.p.y=0.02;f.v.set(0,0,0);}if(f.t>4)f.vivo=false;
+  _e.set(f.t*3+f.r,f.t*2,f.r);_q.setFromEuler(_e);_m.compose(f.p,_q,_s.set(1,1,1));folhas.setMatrixAt(i,_m);});
+ folhas.instanceMatrix.needsUpdate=true;
+}
+
+// transbordo: trator + carreta ao lado, embaixo da ponta do elevador
+// trator 4x4 + carreta de transbordo (modelo próprio); a carreta anda sob a ponta do elevador
+function montarTransbordo(){
+ const g=new THREE.Group();g.userData={rodas:[],monte:null,boca:3.42,carretaX:-2.2};S.add(g);
+ new THREE.GLTFLoader().load('models/transbordo.json',gl=>{const r=gl.scene;
+  r.traverse(o=>{const u=o.userData||{};if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}
+   if(u.giro_eixo)g.userData.rodas.push({o,q0:o.quaternion.clone(),ax:EIXO[u.giro_eixo],v:u.giro_vel,a:0});
+   if(u.boca_y)g.userData.boca=u.boca_y;if(o.name==='Carreta')g.userData.carretaX=o.position.x;if(o.name==='Carreta_Monte'){g.userData.monte=o;o.scale.y=0.001;}});
+  g.add(r);R.compile(S,cam);},undefined,e=>console.error('transbordo',e));
+ return g;
+}
+transb=montarTransbordo();
+
+// ---------- modo Dirigir: talhão grande, máquina de esteiras com suspensão e contadores de produção ----------
+// Números: produtividade 77,9 t/ha (Conab, 2º lev. 2026/27), fileiras a 1,5 m, transbordo de 10 t.
+// Perdas e diesel seguem um modelo simplificado: faixa boa de 4,5 a 6,5 km/h.
+const Dir=(()=>{
+ const NR=CEL?24:40,LX=CEL?140:200,DX=0.2,NK=Math.round(LX/DX),N=NR*NK,ESP=1.5,ZMAX=(NR-1)*ESP;
+ const PROD=77.9,KG=PROD*1000/10000*ESP*DX,CAP=10000,VMAX=12,VRE=-4,BOM=[4.5,6.5];
+ const hv=(x,z)=>0.16*Math.sin(x*0.21+0.6)*Math.sin(z*0.17+1.1)+0.09*Math.sin(x*0.47+z*0.31)+0.05*Math.sin(x*1.13-z*0.77+2);
+ const hp=(x,z)=>hv(x,z)+0.05*Math.cos(z*2*Math.PI/ESP)+0.03*Math.sin(x*3.7+Math.sin(z*1.9)*2)*Math.sin(z*4.3+x*0.8); // sulcos e torrões
+ const mundo=new THREE.Group();mundo.visible=false;S.add(mundo);
+ const UP=new THREE.Vector3(0,1,0),P=new THREE.Vector3(),qy=new THREE.Quaternion(),qi=new THREE.Quaternion();
+ let feito=false,ativo=false,iC,iT,iP,ip=0,NP=CEL?2500:5000,X,Z,Y0,H,RT,est,dmin=Infinity,dmax=-1,po,pts;
+ let yaw=0,vel=0,alvo=0,ster=0,omega=0,acc=0,tc=0,tl=1.8,tz=0.95,trilhos=[],cortes=[0],ladoT=1;
+ const sus={y:[0,0,0,0],v:[0,0,0,0]},corpo={B:0,vB:0,th:0,vth:0,ph:0,vph:0};
+ const cnt={colhido:0,perda:0,diesel:0,carga:0,viagens:0,ritmo:0,ultCorte:9,ultDerruba:9,resta:N};
+ const tecla={},mvAnt=new THREE.Matrix4(),mvNova=new THREE.Matrix4(),delta=new THREE.Matrix4();
+ const nr=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+ // folhas da touceira: 5 tiras que sobem e caem
+ function tufo(){const pos=[],idx=[];const nL=5,seg=4;
+  for(let l=0;l<nL;l++){const a=l/nL*6.283+0.4,ca=Math.cos(a),sa=Math.sin(a),L=0.8+0.25*(l%2),base=pos.length/3;
+   for(let s=0;s<=seg;s++){const t=s/seg,r=t*L,y=t*L*0.75-t*t*L*0.55,w=0.045*(1-t*0.8);pos.push(ca*r-sa*w,y,sa*r+ca*w, ca*r+sa*w,y,sa*r-ca*w);
+    if(s<seg){const k=base+s*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g;}
+ function montar(){
+  feito=true;
+  const GW=LX+80,GD=ZMAX+80,xc=LX/2,zc=ZMAX/2;
+  const gg=new THREE.PlaneGeometry(GW,GD,Math.round(GW/1.2),Math.round(GD/1.2));gg.rotateX(-Math.PI/2);
+  const p=gg.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,hv(p.getX(i)+xc,p.getZ(i)+zc));gg.computeVertexNormals();
+  const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#8c5c37';g.fillRect(0,0,256,256);let s=5;const rn=()=>(s=s*16807%2147483647)/2147483647;
+  for(let i=0;i<1800;i++){g.fillStyle=`rgba(${60+rn()*70|0},${36+rn()*34|0},${20+rn()*18|0},${.25+rn()*.35})`;g.fillRect(rn()*256,rn()*256,2+rn()*6,1+rn()*3);}
+  g.fillStyle='rgba(66,38,20,.38)';g.fillRect(0,104,256,48);g.fillStyle='rgba(150,105,70,.25)';g.fillRect(0,0,256,26);g.fillRect(0,230,256,26);
+  const tx=new THREE.CanvasTexture(c);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.encoding=THREE.sRGBEncoding;tx.anisotropy=8;
+  const fr=v=>v-Math.floor(v);tx.repeat.set(GW/4,GD/ESP);tx.offset.set(0,0.5-fr(GD/3+zc/ESP));
+  const solo=new THREE.Mesh(gg,new THREE.MeshStandardMaterial({map:tx,roughness:1}));solo.position.set(xc,0,zc);solo.receiveShadow=true;mundo.add(solo);
+  // canavial: um colmo e uma touceira por instância (cada uma vale ~2,3 kg de cana)
+  const gC=new THREE.CylinderGeometry(0.017,0.023,1,5);gC.translate(0,0.5,0);
+  iC=new THREE.InstancedMesh(gC,new THREE.MeshStandardMaterial({color:0xa9a85a,roughness:.7}),N);
+  iT=new THREE.InstancedMesh(tufo(),new THREE.MeshStandardMaterial({color:0x3f7d22,roughness:.85,side:THREE.DoubleSide}),N);
+  iC.castShadow=true;iC.receiveShadow=iT.receiveShadow=true;
+  [iC,iT].forEach(m=>{m.frustumCulled=false;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);mundo.add(m);});
+  X=new Float32Array(N);Z=new Float32Array(N);Y0=new Float32Array(N);H=new Float32Array(N);RT=new Float32Array(N);est=new Uint8Array(N);
+  const cor=new THREE.Color();s=29;
+  for(let r=0;r<NR;r++)for(let k=0;k<NK;k++){const i=r*NK+k;X[i]=k*DX+(rn()-.5)*0.08;Z[i]=r*ESP+(rn()-.5)*0.14;Y0[i]=hv(X[i],Z[i]);H[i]=2.5+rn()*1.0;RT[i]=rn()*6.283;
+   cor.setRGB(0.78+rn()*0.22,0.78+rn()*0.2,0.72+rn()*0.2);iC.setColorAt(i,cor);const v=0.7+rn()*0.3;cor.setRGB(v*(0.85+rn()*0.15),v,v*(0.8+rn()*0.2));iT.setColorAt(i,cor);}
+  // palha que fica no chão depois do corte
+  iP=new THREE.InstancedMesh(new THREE.PlaneGeometry(0.55,0.06),new THREE.MeshStandardMaterial({color:0xb8a560,side:THREE.DoubleSide,roughness:1}),NP);
+  iP.frustumCulled=false;iP.receiveShadow=true;iP.instanceMatrix.setUsage(THREE.DynamicDrawUsage);_m.makeScale(0,0,0);for(let i=0;i<NP;i++)iP.setMatrixAt(i,_m);mundo.add(iP);
+  // poeira de terra e palha atrás das esteiras
+  const ND=600,ps=new Float32Array(ND*3),al=new Float32Array(ND),tm=new Float32Array(ND),gp=new THREE.BufferGeometry();
+  gp.setAttribute('position',new THREE.BufferAttribute(ps,3));gp.setAttribute('aA',new THREE.BufferAttribute(al,1));gp.setAttribute('aT',new THREE.BufferAttribute(tm,1));
+  const mp=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uE:{value:600},cor:{value:new THREE.Color(0.62,0.46,0.31)}},
+   vertexShader:'attribute float aA,aT;uniform float uE;varying float vA;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=aT*uE/max(.1,-mv.z);vA=aA;gl_Position=projectionMatrix*mv;}',
+   fragmentShader:'uniform vec3 cor;varying float vA;void main(){vec2 d=gl_PointCoord-.5;float r=dot(d,d)*4.;if(r>1.)discard;gl_FragColor=vec4(cor,vA*(1.-r));}'});
+  po=new THREE.Points(gp,mp);po.frustumCulled=false;mundo.add(po);
+  pts=Array.from({length:ND},()=>({vivo:false,p:new THREE.Vector3(),v:new THREE.Vector3(),t:0,T:1}));
+ }
+ function pose(i){const p=_p.set(X[i],Y0[i],Z[i]);const e=est[i];
+  if(e===1){_m.compose(p,_q.identity(),_s.set(1,0.1,1));iC.setMatrixAt(i,_m);_m.makeScale(0,0,0);iT.setMatrixAt(i,_m);return;}
+  const lean=e===2?1.35:0.08*Math.sin(RT[i]*3.1);_e.set(lean,RT[i],0,'YXZ');_q.setFromEuler(_e);if(e===2)p.y+=0.05;
+  _m.compose(p,_q,_s.set(1,H[i],1));iC.setMatrixAt(i,_m);
+  _v.set(0,H[i]*0.8,0).applyQuaternion(_q).add(p);const k=H[i]/3;_m.compose(_v,_q,_s.set(k,k,k));iT.setMatrixAt(i,_m);}
+ function marcar(i){pose(i);if(i<dmin)dmin=i;if(i>dmax)dmax=i;}
+ function enviar(){if(dmax<0)return;[iC,iT].forEach(m=>{m.instanceMatrix.updateRange.offset=dmin*16;m.instanceMatrix.updateRange.count=(dmax-dmin+1)*16;m.instanceMatrix.needsUpdate=true;});dmin=Infinity;dmax=-1;}
+ function tudo(){for(let i=0;i<N;i++)pose(i);[iC,iT].forEach(m=>{m.instanceMatrix.updateRange.count=-1;m.instanceMatrix.needsUpdate=true;});if(iC.instanceColor)iC.instanceColor.needsUpdate=iT.instanceColor.needsUpdate=true;}
+ function prepararMaquina(){
+  M.root.position.set(0,0,0);M.root.rotation.set(0,0,0);explodir(0);M.root.updateMatrixWorld(true);
+  const tr=M.exp.filter(e=>e.lateral&&/^Esteira_/.test(e.r.name));
+  if(tr.length){const bs=tr.map(e=>new THREE.Box3().setFromObject(e.r));const sz=bs[0].getSize(new THREE.Vector3()),cc=bs[0].getCenter(new THREE.Vector3());tl=sz.x/2;tc=cc.x;tz=bs.reduce((a,b)=>a+Math.abs(b.getCenter(_v).z),0)/bs.length;}
+  trilhos=tr.map(e=>({r:e.r,lado:Math.sign(e.c.z)||1}));
+  M.correntes.forEach(c=>{if(/^Esteira/.test(c.o.name))c.lado=Math.sign(new THREE.Box3().setFromObject(c.o).getCenter(_v).z)||1;});
+  cortes=st.versao===2?[0.75,-0.75]:[0];
+  const et=M.no('Elevador_EixoSuperior');ladoT=et?(Math.sign(et.getWorldPosition(_v).z)||1):1;
+ }
+ function reiniciar(){
+  est.fill(0);tudo();_m.makeScale(0,0,0);for(let i=0;i<NP;i++)iP.setMatrixAt(i,_m);iP.instanceMatrix.needsUpdate=true;ip=0;
+  Object.assign(cnt,{colhido:0,perda:0,diesel:0,carga:0,viagens:0,ritmo:0,ultCorte:9,ultDerruba:9,resta:N});carga=0;
+  const v2=st.versao===2;yaw=0;vel=alvo=ster=omega=acc=0;P.set(-12,0,ladoT>0?(v2?ZMAX-0.75:ZMAX):(v2?0.75:0));
+  for(let i=0;i<4;i++){sus.y[i]=hp(P.x,P.z);sus.v[i]=0;}Object.assign(corpo,{B:sus.y[0],vB:0,th:0,vth:0,ph:0,vph:0});
+  qy.setFromAxisAngle(UP,yaw);mvAnt.compose(P,qy,_s.set(1,1,1));pts.forEach(p=>p.vivo=false);
+ }
+ let arrast=false,mexeu=0,msgAnt='';const OFF=new THREE.Vector3(-13,8,3.5),sph=new THREE.Spherical(),sph0=new THREE.Spherical();
+ OC.addEventListener('start',()=>{arrast=true;});OC.addEventListener('end',()=>{arrast=false;mexeu=performance.now();});
+ function camAtras(){const k=vis.clientWidth<vis.clientHeight?1.7:1;OFF.set(-13*k,8*k,-ladoT*3.5*k);sph0.setFromVector3(OFF);OC.target.set(1.5,corpo.B+1.6,0);cam.position.copy(OC.target).add(OFF);voo=null;}
+ function entrar(){
+  if(!M)return;if(!feito){montar();prepararMaquina();reiniciar();}else prepararMaquina();
+  ativo=true;mundo.visible=true;selecionar(null,false);vis.classList.add('dirigindo');$('#hud').hidden=false;
+  qy.setFromAxisAngle(UP,yaw);mvAnt.compose(P,qy,_s.set(1,1,1));camAtras();
+ }
+ function sair(){
+  ativo=false;mundo.visible=false;vis.classList.remove('dirigindo');$('#hud').hidden=true;Object.keys(tecla).forEach(k=>tecla[k]=false);
+  if(M){M.root.position.set(0,0,0);M.root.rotation.set(0,0,0);}sol.position.set(14,22,10);cupula.quaternion.identity();Dir.delta=null;carga=0;
+  if(Som.motor)Som.motor.playbackRate.value=1;Som.procNivel(0);
+ }
+ // varre as touceiras dentro de um retângulo no referencial da máquina
+ function varrer(x0,x1,z0,z1,fn){
+  const c=Math.cos(yaw),s=Math.sin(yaw);let xa=Infinity,xb=-Infinity,za=Infinity,zb=-Infinity;
+  for(const[lx,lz]of[[x0,z0],[x0,z1],[x1,z0],[x1,z1]]){const fx=P.x+lx*c+lz*s,fz=P.z-lx*s+lz*c;xa=Math.min(xa,fx);xb=Math.max(xb,fx);za=Math.min(za,fz);zb=Math.max(zb,fz);}
+  const r0=Math.max(0,Math.ceil(za/ESP-0.2)),r1=Math.min(NR-1,Math.floor(zb/ESP+0.2)),k0=Math.max(0,Math.floor(xa/DX)-1),k1=Math.min(NK-1,Math.ceil(xb/DX)+1);
+  for(let r=r0;r<=r1;r++)for(let k=k0;k<=k1;k++){const i=r*NK+k;if(est[i])continue;const dx=X[i]-P.x,dz=Z[i]-P.z,lx=dx*c-dz*s,lz=dx*s+dz*c;
+   if(lx>=x0&&lx<=x1&&lz>=z0&&lz<=z1)fn(i,lx,lz);}
+ }
+ const perdaPct=k=>k<=BOM[1]?0.025+Math.max(0,BOM[0]-k)*0.004:Math.min(0.2,0.025+(k-BOM[1])*0.02);
+ function poeira(dt){
+  const nasc=Math.abs(vel)*dt*26,c=Math.cos(yaw),s=Math.sin(yaw),tras=vel>=0?tc-tl:tc+tl,sent=vel>=0?-1:1;
+  for(const lado of[-1,1]){let n=nasc+Math.random();while(n>=1){n--;const p=pts.find(p=>!p.vivo);if(!p)break;
+   const lx=tras+sent*0.2,lz=lado*tz+(Math.random()-.5)*0.6;p.p.set(P.x+lx*c+lz*s,0.15+hv(P.x,P.z),P.z-lx*s+lz*c);
+   const vx=sent*(0.4+Math.random()*0.8)*Math.min(1,Math.abs(vel)),vz=(Math.random()-.5)*0.8;p.v.set(vx*c+vz*s,0.6+Math.random()*1.1,-vx*s+vz*c);p.t=0;p.T=1.2+Math.random()*1.2;p.vivo=true;}}
+  const a=po.geometry.attributes;pts.forEach((p,i)=>{if(p.vivo){p.t+=dt;if(p.t>p.T)p.vivo=false;else{p.v.y-=1.1*dt;p.v.multiplyScalar(1-1.4*dt);p.p.addScaledVector(p.v,dt);}}
+   const k=p.t/p.T;a.position.setXYZ(i,p.p.x,p.p.y,p.p.z);a.aA.setX(i,p.vivo?0.42*(1-k):0);a.aT.setX(i,0.35+k*1.4);});
+  a.position.needsUpdate=a.aA.needsUpdate=a.aT.needsUpdate=true;
+  const db=R.getDrawingBufferSize(_v2);po.material.uniforms.uE.value=db.y/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)));
+ }
+ const _v2=new THREE.Vector2();
+ function palha(x,z){_e.set(-Math.PI/2,0,Math.random()*6.28);_q.setFromEuler(_e);_m.compose(_p.set(x,hv(x,z)+0.03,z),_q,_s.set(1,1,1));iP.setMatrixAt(ip,_m);ip=(ip+1)%NP;iP.instanceMatrix.needsUpdate=true;}
+ function passo(dt){
+  if(!ativo||!M)return 0;
+  // alavanca de velocidade (como o comando hidrostático da colhedora) e direção pelas esteiras
+  const t=tecla,fw=t.up,bk=t.down;
+  if(fw)alvo=Math.min(VMAX,alvo+3*dt);if(bk)alvo=Math.max(VRE,alvo-3*dt);if(t.para)alvo=0;
+  const vt=alvo/3.6,dv=vt-vel,subir=Math.abs(vt)>Math.abs(vel)&&vt*vel>=0,lim=subir?0.5:1.3;
+  acc=Math.max(-lim,Math.min(lim,dv*2));vel+=acc*dt;if(Math.abs(vel)<0.005&&vt===0)vel=0;
+  const si=(t.left?1:0)-(t.right?1:0);ster+=(si-ster)*Math.min(1,dt*3);
+  omega=ster*(Math.abs(vel)<0.25?0.3:0.42)*(vel<-0.05?-1:1);yaw+=omega*dt;
+  qy.setFromAxisAngle(UP,yaw);_v.set(1,0,0).applyQuaternion(qy);P.addScaledVector(_v,vel*dt);
+  P.x=Math.min(LX+30,Math.max(-30,P.x));P.z=Math.min(ZMAX+30,Math.max(-30,P.z));
+  // suspensão: cada ponta de esteira tem sua mola; a carroceria segue as quatro com mola mais mole
+  const c=Math.cos(yaw),s=Math.sin(yaw),pt=[[tc+tl,-tz],[tc-tl,-tz],[tc+tl,tz],[tc-tl,tz]];
+  for(let i=0;i<4;i++){const[lx,lz]=pt[i];const g=hp(P.x+lx*c+lz*s,P.z-lx*s+lz*c);const a=260*(g-sus.y[i])-16*sus.v[i];sus.v[i]+=a*dt;sus.y[i]+=sus.v[i]*dt;}
+  const[y0,y1,y2,y3]=sus.y,neg=(y0+y1)/2,pos=(y2+y3)/2,fr=(y0+y2)/2,tr=(y1+y3)/2;
+  const mola=(k,alvo,d)=>{const a=55*(alvo-corpo[k])-9*corpo[d];corpo[d]+=a*dt;corpo[k]+=corpo[d]*dt;};
+  mola('B',(neg+pos)/2,'vB');mola('th',Math.atan2(fr-tr,2*tl)+acc*0.012,'vth');mola('ph',Math.atan2(neg-pos,2*tz)+vel*omega*0.02,'vph');
+  M.root.position.y=corpo.B;M.root.rotation.set(corpo.ph,0,corpo.th);M.root.updateMatrixWorld(true);
+  trilhos.forEach(e=>{const yS=e.lado<0?neg:pos,base=corpo.B-e.lado*tz*corpo.ph+tc*corpo.th,d=Math.max(-0.1,Math.min(0.1,yS-base));
+   const par=e.r.parent;if(!par)return;const w=e.r.getWorldPosition(new THREE.Vector3());const a=par.worldToLocal(w.clone()),b=par.worldToLocal(w.setY(w.y+d));e.r.position.add(b.sub(a));});
+  // o mundo gira em volta da máquina (sombras e câmera ficam perto dela)
+  qi.copy(qy).invert();mundo.quaternion.copy(qi);mundo.position.copy(P).applyQuaternion(qi).negate();
+  sol.position.set(14,22,10).applyQuaternion(qi);cupula.quaternion.copy(qi);
+  mvNova.compose(P,qy,_s.set(1,1,1));delta.copy(mvNova).invert().multiply(mvAnt);mvAnt.copy(mvNova);Dir.delta=delta;
+  // corte: divisores juntam a fileira até 0,45 m do centro de cada linha; fora disso a cana é derrubada
+  const kmh=Math.abs(vel)*3.6,pl=perdaPct(kmh);let n=0,liq=0;const zk=st.versao===2?1.65:0.95;
+  varrer(CORTE_X-0.6,CORTE_X+0.25,-zk,zk,(i,lx,lz)=>{
+   if(cortes.some(z=>Math.abs(lz-z)<0.45)){est[i]=1;const m=KG*(1-pl);liq+=m;cnt.perda+=KG*pl;n++;palha(X[i]+(Math.random()-.5)*1.2,Z[i]+(Math.random()-.5)*1.2);}
+   else{est[i]=2;cnt.perda+=KG;cnt.ultDerruba=0;}cnt.resta--;marcar(i);});
+  for(const lado of[-1,1])varrer(tc-tl,tc+tl,lado*tz-0.35,lado*tz+0.35,i=>{est[i]=2;cnt.perda+=KG;cnt.ultDerruba=0;cnt.resta--;marcar(i);});
+  enviar();
+  cnt.colhido+=liq;cnt.carga+=liq;cnt.ultCorte=n?0:cnt.ultCorte+dt;cnt.ultDerruba+=dt;
+  const cortando=cnt.ultCorte<0.6;cnt.ritmo+=((liq/Math.max(dt,1e-3))*3.6-cnt.ritmo)*Math.min(1,dt/5);
+  cnt.diesel+=(14+(cortando?26:0)+3.2*kmh)*dt/3600;
+  if(cnt.carga>=CAP){cnt.carga-=CAP;cnt.viagens++;aviso='Transbordo cheio: 10 t seguem para o caminhão. Outro transbordo vazio encosta.';avisoT=4;Som.tocar('acerto',0.4);}
+  carga=cnt.carga/CAP;
+  poeira(dt);
+  // câmera atrás da máquina; volta sozinha depois de 2,5 s sem arrastar
+  OC.target.y+=(corpo.B+1.6-OC.target.y)*Math.min(1,dt*4);
+  if(!arrast&&performance.now()-mexeu>2500){const off=cam.position.clone().sub(OC.target);sph.setFromVector3(off);let d=sph0.theta-sph.theta;d=Math.atan2(Math.sin(d),Math.cos(d));
+   sph.theta+=d*Math.min(1,dt*1.2);sph.phi+=(sph0.phi-sph.phi)*Math.min(1,dt*0.8);cam.position.copy(OC.target).add(off.setFromSpherical(sph));}
+  if(Som.motor)Som.motor.playbackRate.value=0.85+0.3*Math.min(1,Math.abs(vel)/3.3)+(cortando?0.06:0);Som.procNivel(cortando?Math.min(1,cnt.ritmo/120):0);
+  avisoT-=dt;hudT-=dt;if(hudT<=0){hudT=0.1;hud(kmh,cortando);}
+  return n;
+ }
+ let aviso='',avisoT=0,hudT=0;
+ function hud(kmh,cortando){
+  const t=cnt.colhido/1000,tot=cnt.colhido+cnt.perda;
+  $('#hC').textContent=nr(t)+' t';$('#hR').textContent=Math.round(cnt.ritmo)+' t/h';
+  $('#hP').textContent=tot>100?nr(cnt.perda/tot*100)+'%':'–';$('#hD').textContent=t>0.05?nr(cnt.diesel/t)+' L/t':'–';
+  $('#hT').textContent=nr(cnt.carga/1000)+' de 10 t';$('#hTb').style.width=(cnt.carga/CAP*100)+'%';$('#hV').textContent=cnt.viagens?`(${cnt.viagens} cheio${cnt.viagens>1?'s':''})`:'';
+  $('#hK').textContent=nr(vel*3.6);$('#hAg').style.left=Math.min(100,kmh/VMAX*100)+'%';$('#hAlvo').style.left=Math.max(0,alvo)/VMAX*100+'%';
+  const dentro=P.x>-3&&P.x<LX+3&&P.z>-1.2&&P.z<ZMAX+1.2;const al=$('#hAl');
+  if(dentro&&Math.abs(Math.cos(yaw))>0.7){const cz=P.z-CORTE_X*s0();const rz=st.versao===2?(Math.round(cz/ESP-0.5)+0.5)*ESP:Math.round(cz/ESP)*ESP;
+   const lat=(rz-cz)*Math.cos(yaw);al.hidden=false;$('#hAlM').style.left=(50+Math.max(-1,Math.min(1,lat/0.75))*50)+'%';$('#hAlM').style.background=Math.abs(lat)<0.3?'#2c8a3c':'#dd4f35';}else al.hidden=true;
+  let m;
+  if(avisoT>0)m=aviso;
+  else if(cnt.resta<=0)m='Talhão colhido! Veja os números e tente fazer com menos perda.';
+  else if(!dentro)m=kmh<0.3?'Use W ou ↑ para andar até a ponta de uma fileira de cana.':'Leve a máquina até a ponta de uma fileira de cana.';
+  else if(cnt.ultDerruba<0.8)m='Cuidado: a máquina está derrubando cana fora da linha. Isso é perda.';
+  else if(kmh<0.3)m='Parada. A colhedora só rende andando.';
+  else if(vel<0)m='Ré.';
+  else if(!cortando)m='Fora da fileira: alinhe o corte com a linha de cana.';
+  else if(kmh<BOM[0])m='Devagar demais: pouca cana por hora e mais diesel por tonelada.';
+  else if(kmh<=BOM[1])m='Ritmo bom: corte limpo e o transbordo enchendo.';
+  else m='Rápido demais: o corte erra, mais cana fica no chão e entra terra na carga.';
+  if(m!==msgAnt){$('#hMsg').textContent=m;msgAnt=m;}
+ }
+ const s0=()=>Math.sin(yaw);
+ // teclado e botões de toque
+ const MAPA={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'para'};
+ const naTela=()=>{const r=vis.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;};
+ addEventListener('keydown',e=>{const k=MAPA[e.code];if(!ativo||!k||e.altKey||e.ctrlKey||e.metaKey||!naTela())return;if(e.target.closest?.('input,textarea,select,.tour'))return;e.preventDefault();tecla[k]=true;});
+ addEventListener('keyup',e=>{const k=MAPA[e.code];if(!k)return;if(ativo)e.preventDefault();tecla[k]=false;});
+ addEventListener('blur',()=>Object.keys(tecla).forEach(k=>tecla[k]=false));
+ document.querySelectorAll('.hud-pad button').forEach(b=>{const k=b.dataset.k;const sol=()=>{tecla[k]=false;b.classList.remove('on');};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);tecla[k]=true;b.classList.add('on');});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,sol));});
+ $('#hRec').onclick=()=>{if(feito){reiniciar();camAtras();Som.tocar('clique',0.5);}};
+ return{entrar,sair,passo,prepararMaquina,delta:null,get ativo(){return ativo;},get vel(){return vel;},velLado:l=>vel+l*omega*tz,altura:(x,z)=>{const c=Math.cos(yaw),s=Math.sin(yaw);return hv(P.x+x*c+z*s,P.z-x*s+z*c);}};
+})();
+
+// ---------- animação da máquina ----------
+function animarMaquina(dt,vel){
+ M.giros.forEach(g=>{g.a+=g.v*vel*dt;_q.setFromAxisAngle(g.ax,g.a);g.o.quaternion.copy(g.q0).multiply(_q);});
+ M.correntes.forEach(c=>{const kv=Dir.ativo&&c.lado?Dir.velLado(c.lado)/1.5:vel;c.off=(c.off+c.v*kv*dt)%c.tot;if(c.off<0)c.off+=c.tot;const n=c.ch.length;
+  c.ch.forEach((o,k)=>{let s=(c.L[k]+c.off)%c.tot;let i=0;while(i<n-1&&c.L[i+1]<=s)i++;const a=c.P[i],b=c.P[(i+1)%n];const t=(s-c.L[i])/Math.max(1e-4,c.L[i+1]-c.L[i]);
+   o.position.copy(a).lerp(b,t);_q.setFromUnitVectors(c.t0[k],c.tan(i));o.quaternion.copy(_q).multiply(c.q0[k]);});});
+ M.osc.forEach(o=>{let a=o.amp*0.35*Math.sin(st.t*2*Math.PI/o.per);if(o.nome==='Elevador_Giro')a=THREE.MathUtils.degToRad(-38)+a*0.3;if(st.expAt>0.01)a*=1-st.expAt;
+  _q.setFromAxisAngle(o.ax,a);o.o.quaternion.copy(o.q0).multiply(_q);});
+}
+function explodir(k){
+ M.exp.forEach(e=>{const off=e.dir.clone().multiplyScalar(e.m*k);const pai=e.r.parent;if(pai){pai.updateMatrixWorld();const inv=new THREE.Matrix3().setFromMatrix4(pai.matrixWorld).invert();off.applyMatrix3(inv);}e.r.position.copy(e.p0).add(off);});
+}
+
+// ---------- modos, seleção, rótulos ----------
+// ---------- Raio-X de planta técnica: casca vira vidro azul com fresnel e arestas; o miolo fica opaco e aceso ----------
+const matRX=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false,
+ uniforms:{cor:{value:new THREE.Color(0x5fd4ff)},base:{value:0.03},forca:{value:0.8},tempo:{value:0}},
+ vertexShader:'varying float vB;varying float vY;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);vB=1.-abs(dot(n,normalize(-mv.xyz)));vY=(modelMatrix*vec4(position,1.)).y;gl_Position=projectionMatrix*mv;}',
+ fragmentShader:'uniform vec3 cor;uniform float base,forca,tempo;varying float vB;varying float vY;void main(){float f=base+forca*pow(vB,2.2);float scan=1.-smoothstep(0.,.05,abs(fract(vY*.22-tempo*.18)-.5));gl_FragColor=vec4(cor*(f+scan*.22),1.);}'});
+const matAresta=new THREE.LineBasicMaterial({color:0x9fe6ff,transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending});
+const cacheArestas=new Map();
+const grade=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.ShaderMaterial({extensions:{derivatives:true},transparent:true,depthWrite:false,fog:false,
+ uniforms:{linha:{value:new THREE.Color(0x3d8bd5)}},
+ vertexShader:'varying vec2 vP;void main(){vP=(modelMatrix*vec4(position,1.)).xz;gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform vec3 linha;varying vec2 vP;float g(vec2 p,float e){vec2 q=abs(fract(p/e-.5)-.5)/fwidth(p/e);return 1.-min(min(q.x,q.y),1.);}void main(){float a=g(vP,1.)*.22+g(vP,5.)*.55;float r=length(vP);gl_FragColor=vec4(linha*a,a*(1.-smoothstep(18.,40.,r)));}'}));
+grade.rotation.x=-Math.PI/2;grade.position.y=0.01;grade.visible=false;S.add(grade);
+let rxLigado=false;
+function raioX(on){
+ if(!M||on===rxLigado&&M.rxFeito===on)return;rxLigado=on;M.rxFeito=on;
+ for(const id in M.meshes)M.meshes[id].forEach(o=>{const m=o.userData.matN||o.material;if(!m.userData.casca)return;
+  o.userData.matN=m;o.material=on?matRX:m;o.castShadow=!on;
+  if(on&&!o.userData.aresta){let g=cacheArestas.get(o.geometry.uuid);if(!g){g=new THREE.EdgesGeometry(o.geometry,28);cacheArestas.set(o.geometry.uuid,g);}const l=new THREE.LineSegments(g,matAresta);l.raycast=()=>{};o.add(l);o.userData.aresta=l;}
+  if(o.userData.aresta)o.userData.aresta.visible=on;});
+ for(const id in M.mats)M.mats[id].forEach(m=>{if(!m.userData.casca&&m.emissive){m.userData.em0??=m.emissive.clone();if(id!==st.sel)m.emissive.copy(on?new THREE.Color(0x0e3550):m.userData.em0);}});
+ fluxo.material.emissive.setHex(on?0xff7a00:0x2a2200);fluxo.material.emissiveIntensity=on?1.2:1;
+}
+function aplicarModo(){
+ if(!M)return;st.rx=st.modo==='rx';
+ ['mTrab','mExp','mRx','mDir'].forEach(b=>$('#'+b).setAttribute('aria-pressed',({mTrab:'trab',mExp:'exp',mRx:'rx',mDir:'dir'})[b]===st.modo));
+ $('#ctlExp').hidden=st.modo!=='exp';
+ transb.visible=st.modo==='trab'||st.modo==='dir';fluxo.visible=folhas.visible=st.modo!=='exp';campo.g.visible=st.modo==='trab';chao.visible=st.modo==='trab';grade.visible=st.modo==='rx';ambiente(st.modo);raioX(st.rx);
+ pintar();
+}
+// contorno da peça escolhida: casca invertida que pulsa
+const contornoMat=new THREE.ShaderMaterial({uniforms:{cor:{value:new THREE.Color(0xff8a00)},t:{value:0}},side:THREE.BackSide,transparent:true,depthWrite:false,
+ vertexShader:'uniform float t;void main(){vec3 p=position+normal*(0.028+0.012*sin(t*5.0));gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}',
+ fragmentShader:'uniform vec3 cor;uniform float t;void main(){gl_FragColor=vec4(cor,0.7+0.3*sin(t*5.0));}'});
+const CINZA=new THREE.Color(0x9aa3a0);let selMats=[];
+function pintar(){
+ if(!M)return;const isolar=!!st.sel;const fundo=st.modo==='exp'?0.07:0.18;selMats=[];
+ for(const id in M.mats)M.mats[id].forEach(m=>{const s=id===st.sel;m.userData.cor0??=m.color.clone();
+  if(s&&m.emissive){m.emissive.setHex(0xff7a00);selMats.push(m);}else if(m.emissive){m.emissive.setHex(st.rx&&!m.userData.casca?0x0e3550:0x000000);m.emissiveIntensity=1;}
+  const apagado=isolar&&!s,vidro=isolar&&s&&m.userData.casca;
+  m.color.copy(m.userData.cor0);if(apagado)m.color.lerp(CINZA,0.75);
+  m.transparent=apagado||vidro;m.opacity=apagado?fundo:vidro?0.3:1;m.depthWrite=!(apagado||vidro);});
+ for(const id in M.meshes)M.meshes[id].forEach(o=>{const s=id===st.sel;o.castShadow=!(isolar&&!s);
+  if(s&&!o.userData.contorno){const c=new THREE.Mesh(o.geometry,contornoMat);c.raycast=()=>{};c.renderOrder=2;o.add(c);o.userData.contorno=c;}
+  if(o.userData.contorno)o.userData.contorno.visible=s;});
+ transb.traverse(o=>{if(o.material){o.material.transparent=isolar;o.material.opacity=isolar?fundo:1;}});
+ document.querySelectorAll('.rot,.lista button').forEach(b=>b.classList.toggle('on',b.dataset.id===st.sel));
+}
+function montarRotulos(){
+ const ids=ORDEM.filter(id=>M.comps[id]);
+ $('#rotulos').innerHTML=ids.map(id=>`<button class="rot" data-id="${esc(id)}" hidden>${esc(nomeDe(id))}</button>`).join('');
+ $('#lista').innerHTML=ids.map(id=>`<button data-id="${esc(id)}">${esc(nomeDe(id))}</button>`).join('');
+}
+function centroComp(id){const b=new THREE.Box3();M.comps[id].forEach(o=>b.expandByObject(o));return b;}
+function posRotulos(){
+ const W=vis.clientWidth,H=vis.clientHeight;const mostrar=st.modo==='exp'&&st.expAt>0.3;const postos=[];
+ const els=[...document.querySelectorAll('.rot')].map(el=>{const id=el.dataset.id;if(!mostrar&&id!==st.sel){el.hidden=true;return null;}
+  const c=M.comps[id][0].getWorldPosition(new THREE.Vector3()).add(M.cc[id].off0);c.project(cam);
+  const ok=c.z<1&&Math.abs(c.x)<1.05&&Math.abs(c.y)<1.05;el.hidden=!ok;return ok?{el,x:(c.x+1)/2*W,y:(1-c.y)/2*H,sel:id===st.sel}:null;}).filter(Boolean);
+ els.sort((a,b)=>(b.sel-a.sel)||(a.y-b.y)).forEach(r=>{const w=r.el.offsetWidth+6,h=r.el.offsetHeight+4;let y=r.y,k=0;
+  while(k<8&&postos.some(p=>Math.abs(p.x-r.x)<(p.w+w)/2&&Math.abs(p.y-y)<(p.h+h)/2)){y+=h;k++;}
+  if(k>=8&&!r.sel){r.el.hidden=true;return;}postos.push({x:r.x,y,w,h});r.el.style.left=r.x+'px';r.el.style.top=Math.min(H-70,y)+'px';});
+}
+function selecionar(id,focar=true){
+ st.sel=id;pintar();const f=$('#ficha');
+ if(!id){f.innerHTML=`<span class="etq">Ficha da peça</span><h3>Escolha uma peça</h3><p>Toque em qualquer parte da máquina ou num nome abaixo. No modo Explodir, cada componente se afasta para você ver um por um.</p><div class="lista" id="lista"></div>`;montarListaDe();return;}
+ const c=C.componentes[id]||{};const i=ORDEM.indexOf(id);
+ const etapa=c.etapa?C.caminho.find(e=>e.etapa===c.etapa):null;
+ f.innerHTML=`<span class="etq">${etapa?`Etapa ${esc(c.etapa)} do caminho da cana`:'Parte da máquina'}</span>
+  <h3>${esc(nomeDe(id))}</h3>${c.resumo?`<p><b>${esc(c.resumo)}</b></p>`:''}
+  ${c.oQueFaz?`<h4>O que faz</h4><p>${esc(c.oQueFaz)}</p>`:''}
+  ${c.comoFunciona?`<h4>Como funciona</h4><p>${esc(c.comoFunciona)}</p>`:''}
+  ${(c.numeros||[]).length?`<h4>Em números</h4><div class="nums">${c.numeros.map(n=>`<div><b>${esc(n.valor)}</b><small>${esc(n.rotulo)}</small></div>`).join('')}</div>`:''}
+  ${c.curiosidade?`<p class="curio"><b>Curiosidade:</b> ${esc(c.curiosidade)}</p>`:''}
+  <div class="nav"><button data-n="-1">← Anterior</button><button data-n="1">Próxima →</button></div>
+  <div class="lista" id="lista"></div>`;
+ montarListaDe();
+ f.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{const ids=ORDEM.filter(x=>M.comps[x]);const k=(ids.indexOf(id)+ +b.dataset.n+ids.length)%ids.length;selecionar(ids[k]);});
+ if(focar)focarEm([id]);
+}
+function montarListaDe(){const ids=ORDEM.filter(id=>M&&M.comps[id]);$('#lista').innerHTML=ids.map(id=>`<button data-id="${esc(id)}" class="${id===st.sel?'on':''}">${esc(nomeDe(id))}</button>`).join('');}
+let voo=null;
+function focarEm(ids){
+ if(!M)return;const ex=st.modo==='exp';if(ex){explodir(st.exp);M.root.updateMatrixWorld(true);}const b=new THREE.Box3();ids.forEach(id=>M.comps[id]?.forEach(o=>b.expandByObject(o)));if(ex)explodir(st.expAt);if(b.isEmpty())return;
+ const c=b.getCenter(new THREE.Vector3()),r=Math.max(1.6,b.getSize(new THREE.Vector3()).length()*0.6);
+ const dir=cam.position.clone().sub(OC.target).normalize();dir.y=Math.min(Math.max(dir.y,0.25),0.55);dir.normalize();if(st.rx){dir.set(0.15,0.25,1).normalize();}
+ voo={t:0,p0:cam.position.clone(),a0:OC.target.clone(),p1:c.clone().addScaledVector(dir,r*1.8+3.5),a1:c};
+}
+function enquadrar(cs,dir,margem=0.9){const c=new THREE.Box3().setFromPoints(cs).getCenter(new THREE.Vector3());
+ const cm=cam.clone();cm.aspect=vis.clientWidth/vis.clientHeight;cm.updateProjectionMatrix();let lo=2,hi=150;
+ for(let k=0;k<24;k++){const d=(lo+hi)/2;cm.position.copy(c).addScaledVector(dir,d);cm.lookAt(c);cm.updateMatrixWorld();const ok=cs.every(p=>{const q=p.clone().project(cm);return q.z<1&&Math.abs(q.x)<margem&&Math.abs(q.y)<margem*0.86;});if(ok)hi=d;else lo=d;}
+ return{p:c.clone().addScaledVector(dir,hi),c};}
+function camInicial(){const d=st.versao===2?1.12:1;voo={t:0,p0:cam.position.clone(),a0:OC.target.clone(),p1:B(13.5*d,9.5*d,7),a1:B(-1.8,1,1.8)};}
+
+// clique em peça
+const ray=new THREE.Raycaster();let down=null;
+cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+cv.addEventListener('pointerup',e=>{if(!down||!M||st.modo==='dir'){down=null;return;}const d=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(d>6)return;
+ const r=cv.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},cam);
+ const hits=ray.intersectObject(M.root,true).filter(h=>h.object.userData.comp&&(!h.object.material.transparent||h.object.material.opacity>0.5));
+ if(st.rx){const mio=hits.filter(h=>!h.object.userData.matN?.userData.casca);if(mio.length)hits.splice(0,hits.length,...mio);}
+ selecionar(hits[0]?hits[0].object.userData.comp:null);$('#dica').hidden=true;});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&(b.closest('.lista')||b.classList.contains('rot')))selecionar(b.dataset.id);});
+
+// controles
+const modo=m=>{if(st.modo==='dir'&&m!=='dir')Dir.sair();st.modo=m;aplicarModo();if(m==='dir'){Dir.entrar();return;}if(m==='rx'){voo={t:0,p0:cam.position.clone(),a0:OC.target.clone(),p1:B(-0.5,-(st.versao===2?11:9),2.6),a1:B(0.2,0,1.6)};}else if(m==='exp'){const dir=new THREE.Vector3(0.62,0.42,-0.66).normalize();explodir(st.exp);M.root.updateMatrixWorld(true);const pts=[];for(const id in M.comps){const b=centroComp(id);for(let i=0;i<8;i++)pts.push(new THREE.Vector3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z));}explodir(st.expAt);const f=enquadrar(pts,dir,0.9);f.c.y-=1.2;f.p.y-=1.2;voo={t:0,p0:cam.position.clone(),a0:OC.target.clone(),p1:f.p,a1:f.c};}};
+$('#mDir').onclick=()=>modo('dir');$('#mTrab').onclick=()=>modo('trab');$('#mExp').onclick=()=>modo('exp');$('#mRx').onclick=()=>modo('rx');
+$('#exp').oninput=e=>st.exp=+e.target.value;$('#vel').oninput=e=>st.vel=+e.target.value;
+$('#play').onclick=()=>{st.play=!st.play;$('#play').textContent=st.play?'❚❚':'▶';$('#play').setAttribute('aria-label',st.play?'Pausar':'Continuar');};
+$('#reset').onclick=()=>{selecionar(null,false);camInicial();};
+$('#v1').onclick=()=>usarVersao(1);$('#v2').onclick=()=>usarVersao(2);
+
+// ---------- laço ----------
+function tamanho(){const w=vis.clientWidth,h=vis.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+const roVis=new ResizeObserver(tamanho);roVis.observe(vis);
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// uma tonelada de cana: ATR ~134 kg/t (SP 2026/27); 1 kg de açúcar ~1,05 kg de ATR; 1 L de etanol hidratado ~1,69 kg de ATR (Consecana)
+{const ATR=134,A_MAX=ATR/1.05;const mix=()=>{const p=+$('#mix').value/100,a=ATR*p/1.05,e=ATR*(1-p)/1.6913;
+ $('#mixPct').textContent=Math.round(p*100)+'%';$('#bA').style.width=(a/A_MAX*100)+'%';$('#bE').style.width=(e/(ATR/1.6913)*100)+'%';
+ $('#nA').textContent='~'+Math.round(a)+' kg';$('#nE').textContent='~'+Math.round(e)+' L';};$('#mix').oninput=mix;mix();}
+$('#verV2').onclick=()=>{if(!$('#v2').disabled)usarVersao(2);$('#vis').scrollIntoView({behavior:reduz?'auto':'smooth',block:'center'});};
+if(reduz){st.vel=0.35;$('#vel').value=0.35;}
+let ult=performance.now();
+function quadro(agora){
+ requestAnimationFrame(quadro);const dt=Math.min(0.05,(agora-ult)/1000);ult=agora;
+ if(M){
+  const alvo=st.modo==='exp'?st.exp:0;st.expAt+=(alvo-st.expAt)*Math.min(1,dt*4);
+  const dir=st.modo==='dir',v=dir?1:st.play?st.vel:0;st.t+=dt*v;
+  animarMaquina(dt,v);explodir(st.expAt);
+  if(dir)campo.emit+=Dir.passo(dt)*0.6;
+  if(campo.g.visible){const cortes=atualizarCampo(dt,v*1.5);campo.emit+=cortes;}
+  if(st.modo==='rx')campo.emit+=dt*v*7;let n=0;while(campo.emit>=1&&n<3){campo.emit-=1;n++;}
+  if(fluxo.visible)atualizarFluxo(dt,dir?(n?1:0.2):v,n);
+  if(transb.visible){const et=M.no('Elevador_EixoSuperior');if(et){const p=et.getWorldPosition(new THREE.Vector3());const alvoT=new THREE.Vector3(p.x-0.3-transb.userData.carretaX,0,p.z);transb.position.lerp(alvoT,Math.min(1,dt*1.5));if(dir)transb.position.y=Dir.altura(transb.position.x+transb.userData.carretaX*0.5,transb.position.z);}
+   if(!dir)carga=carga>=1?0:carga;const tu=transb.userData;if(tu.monte)tu.monte.scale.y=Math.max(0.001,carga);tu.rodas.forEach(w=>{w.a+=w.v*(dir?Dir.vel/1.5:v)*1.5*dt;_q.setFromAxisAngle(w.ax,w.a);w.o.quaternion.copy(w.q0).multiply(_q);});}
+  posRotulos();
+ }
+ if(voo&&reduz)voo.t=1;if(voo){voo.t=Math.min(1,voo.t+dt*1.4);const k=voo.t<.5?2*voo.t*voo.t:1-(-2*voo.t+2)**2/2;cam.position.lerpVectors(voo.p0,voo.p1,k);OC.target.lerpVectors(voo.a0,voo.a1,k);if(voo.t>=1)voo=null;}
+ const tt=agora/1000;contornoMat.uniforms.t.value=tt;if(!reduz){ceuMat.uniforms.tempo.value=tt;estudioMat.uniforms.uT.value=tt;}matRX.uniforms.tempo.value=tt;selMats.forEach(m=>m.emissiveIntensity=0.35+0.25*Math.sin(agora/1000*5));OC.update();R.render(S,cam);
+}
+
+// ---------- esquema lateral (SVG) ----------
+function montarEsquema(){
+ const svg=$('#esquema');if(!M)return;const W=800,H=360,pad=24;
+ // vista de lado: x do mundo -> horizontal (frente à direita), y -> vertical
+ const bb=M.caixa;const sx=(W-2*pad)/(bb.max.x-bb.min.x),sy=(H-2*pad-20)/(bb.max.y-0);const s=Math.min(sx,sy);
+ const X=x=>pad+(x-bb.min.x)*s,Y=y=>H-pad-y*s;
+ const cor={elevador:'#e8b45c',extrator_primario:'#e8b45c',extrator_secundario:'#e8b45c',cabine:'#9cc6dd',esteiras:'#3a3a3a',chassi:'#555',motor:'#e3a64b',tanques:'#d99a3e',acesso:'#c9a227'};
+ let h=`<rect x="0" y="${Y(0)}" width="${W}" height="${H-Y(0)}" fill="#8a5a36" opacity=".25"/>`;
+ const ids=ORDEM.filter(id=>M.comps[id]);
+ // pose de repouso: elevador para trás, sem explosão (o próximo quadro devolve a pose animada)
+ M.osc.forEach(o=>o.o.quaternion.copy(o.q0));explodir(0);M.root.updateMatrixWorld(true);
+ const rotas=caminhos(true);
+ const eb=M.no('Elevador_EixoInferior')?.getWorldPosition(new THREE.Vector3()),et=M.no('Elevador_EixoSuperior')?.getWorldPosition(new THREE.Vector3());
+ if(eb&&et)h+=`<line x1="${X(eb.x)}" y1="${Y(eb.y)}" x2="${X(et.x)}" y2="${Y(et.y)}" stroke="#e8b45c" stroke-opacity=".7" stroke-width="${(0.75*s).toFixed(1)}" stroke-linecap="round"/>`;
+ ids.slice().reverse().filter(id=>id!=='elevador').forEach(id=>{const b=centroComp(id);h+=`<rect x="${X(b.min.x).toFixed(1)}" y="${Y(b.max.y).toFixed(1)}" width="${((b.max.x-b.min.x)*s).toFixed(1)}" height="${((b.max.y-b.min.y)*s).toFixed(1)}" rx="6" fill="${cor[id]||'#b9c7b4'}" opacity=".55" stroke="#13241a" stroke-opacity=".35"/>`;});
+ const r=rotas[0];const d=r.pts.map((p,i)=>`${i?'L':'M'}${X(p.x).toFixed(1)} ${Y(p.y).toFixed(1)}`).join(' ');
+ h+=`<path d="${d}" fill="none" stroke="#f08c00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="fluxo" d="${d}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 14" style="animation:corre 1.2s linear infinite"/>`;
+ const cap=M.no('Extrator_Primario_Capuz'),sec=M.no('Extrator_Secundario');
+ [cap,sec].forEach(o=>{if(!o)return;const p=o.getWorldPosition(new THREE.Vector3());h+=`<path d="M${X(p.x)} ${Y(p.y+0.6)} q -30 -40 -10 -70" fill="none" stroke="#4f8a2c" stroke-width="4" stroke-dasharray="4 8" stroke-linecap="round"/>`;});
+ (C.caminho||[]).forEach(e=>{const id=e.componentes?.find(c=>M.comps[c]);if(!id)return;const b=centroComp(id);const c=b.getCenter(new THREE.Vector3());let cx=X(c.x),cy=Y(b.max.y)-14;
+  if(id==='elevador'&&eb&&et){cx=X((eb.x+et.x)/2);cy=Y((eb.y+et.y)/2)-0.8*s;}
+  h+=`<g><circle cx="${cx}" cy="${cy}" r="13" fill="#2c8a3c" stroke="#fff" stroke-width="2"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="600" fill="#fff">${esc(e.etapa)}</text></g>`;});
+ svg.innerHTML=`<style>@keyframes corre{to{stroke-dashoffset:-40}}</style>`+h;
+}
+
+// ---------- conteúdo: etapas, quiz, glossário, fatos, fontes ----------
+function montarConteudo(){
+ $('#etapas').innerHTML=(C.caminho||[]).map(e=>`<li><button data-etapa="${esc(e.etapa)}"><span class="n">${esc(e.etapa)}</span><span><b>${esc(e.titulo)}</b><span>${esc(e.texto)}</span></span><img src="img/etapa_${String(e.etapa).padStart(2,'0')}.webp" alt="" loading="lazy" width="96" height="96" onerror="this.remove()"></button></li>`).join('');
+ document.querySelectorAll('#etapas button').forEach(b=>b.onclick=()=>{
+  const e=C.caminho.find(x=>String(x.etapa)===b.dataset.etapa);document.querySelectorAll('#etapas button').forEach(x=>x.setAttribute('aria-current',x===b));
+  const ids=(e.componentes||[]).filter(id=>M?.comps[id]);if(!ids.length)return;
+  const interno=ids.some(id=>INTERNOS.has(id));if(interno&&st.modo!=='rx'){st.modo='rx';aplicarModo();}else if(!interno&&st.modo==='rx'){st.modo='trab';aplicarModo();}
+  selecionar(ids[0],false);focarEm(ids);vis.scrollIntoView({behavior:reduz?'auto':'smooth',block:'center'});});
+ $('#glos').innerHTML=(C.glossario||[]).map(g=>`<div><b>${esc(g.termo)}</b><p>${esc(g.definicao)}</p></div>`).join('');
+ $('#fatos').innerHTML=(C.fatos||[]).map(f=>`<li>${esc(f)}</li>`).join('');
+ // cadeia: antes, dentro e depois da porteira
+ const elos={};(C.cadeia||[]).forEach(s=>s.elos.forEach(e=>elos[e.id]={...e,seg:s.titulo}));
+ $('#cad').innerHTML=(C.cadeia||[]).map(s=>`<div class="seg ${esc(s.id)}"><img src="img/cad_${esc(s.id)}.webp" alt="" loading="lazy" width="800" height="400" onerror="this.remove()"><h3>${esc(s.titulo)}<small>${esc(s.sub)}</small></h3>${s.elos.map(e=>`<button data-elo="${esc(e.id)}" aria-pressed="false">${esc(e.nome)}${e.aqui?'<span class="aqui">você está aqui</span>':''}</button>`).join('')}</div>`).join('');
+ const mostrarElo=id=>{const e=elos[id];if(!e)return;document.querySelectorAll('#cad button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.elo===id));
+  $('#cadInfo').innerHTML=`${e.img?`<img src="${esc(e.img)}" alt="" width="720" height="480" onerror="this.remove()">`:''}<div class="cad-txt"><span class="peq">${esc(e.seg)}</span><h3>${esc(e.nome)}</h3><p>${esc(e.texto)}</p>${e.mais?`<p>${esc(e.mais)}</p>`:''}`+
+   `${e.numero?`<div class="cad-num"><b>${esc(e.numero.valor)}</b><span>${esc(e.numero.rotulo)}</span></div>`:''}${(e.quem||[]).length?`<h4>Quem trabalha aqui</h4><ul class="quem">${e.quem.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:''}</div>`;};
+ document.querySelectorAll('#cad button').forEach(b=>b.onclick=()=>{mostrarElo(b.dataset.elo);Som.tocar('clique',0.5);});
+ mostrarElo('colheita');
+ $('#volta').innerHTML=(C.volta||[]).map(v=>`<div><b>${esc(v.nome)}</b><p>${esc(v.texto)}</p></div>`).join('');
+ $('#fontes').innerHTML=(C.fontes||[]).map(f=>`<li>${/^https?:\/\//.test(f.url||'')?`<a href="${esc(f.url)}">${esc(f.titulo)}</a>`:esc(f.titulo)}</li>`).join('');
+ quiz(0);
+}
+const resp=[];
+function quiz(i){
+ const Q=C.quiz||[];const box=$('#qbox');if(!Q.length){box.innerHTML='<p>Quiz indisponível.</p>';return;}
+ if(i>=Q.length){const ok=resp.filter(Boolean).length;const md=ok>=Q.length*0.9?['ouro','Especialista em colheita']:ok>=Q.length*0.6?['prata','Operador de colhedora']:['bronze','Aprendiz do canavial'];Som.tocar('medalha',0.7);
+  box.innerHTML=`<div class="medalha"><img src="img/medalha_${md[0]}.webp" alt="" width="120" height="120" onerror="this.remove()"><div><span class="peq">Sua medalha</span><h3>${md[1]}</h3><p style="margin:4px 0 0">Você acertou ${ok} de ${Q.length}.</p></div></div><p style="margin:10px 0 0">${ok===Q.length?'Gabaritou! Agora você conhece a máquina por dentro.':ok>=Q.length*0.6?'Mandou bem. Reveja no modelo 3D as peças das perguntas que errou.':'Que tal passear pelo caminho da cana e tentar de novo?'}</p><div class="placar">${resp.map(r=>`<i class="${r?'ok':'x'}"></i>`).join('')}</div><button class="btn" id="qre" style="margin-top:14px">Jogar de novo</button>`;$('#qre').onclick=()=>{resp.length=0;quiz(0);};return;}
+ const q=Q[i];
+ box.innerHTML=`<span class="peq">Pergunta ${i+1} de ${Q.length}</span><p class="pg">${esc(q.pergunta)}</p><div class="ops">${q.opcoes.map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb"></p><div class="placar">${Q.map((_,k)=>`<i class="${resp[k]===true?'ok':resp[k]===false?'x':''}"></i>`).join('')}</div>`;
+ box.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>{if(box.dataset.feito==='1')return;box.dataset.feito='1';const k=+b.dataset.k,ok=k===q.correta;resp[i]=ok;Som.init();Som.tocar(ok?'acerto':'erro',0.6);
+  box.querySelectorAll('.ops button').forEach(x=>{if(+x.dataset.k===q.correta)x.classList.add('certa');else if(x===b)x.classList.add('errada');});
+  $('#fb').innerHTML=`<b>${ok?'Isso mesmo!':'Quase.'}</b> ${esc(q.explicacao)} ${q.componente&&M?.comps[q.componente]?`<button class="btn" id="qver" style="margin-top:8px">Ver no modelo</button>`:''} <button class="btn" id="qprox" style="margin-top:8px">Próxima</button>`;
+  $('#qprox').onclick=()=>{box.dataset.feito='0';quiz(i+1);};const v=$('#qver');if(v)v.onclick=()=>{selecionar(q.componente);vis.scrollIntoView({behavior:reduz?'auto':'smooth',block:'center'});};});
+}
+
+// ---------- som: efeitos por peça, troca de modo, motor em laço e narração ----------
+const Som={ctx:null,ligado:true,buf:{},motor:null,ganhoMotor:null,voz:null,
+ init(){if(this.ctx)return;try{this.ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
+  this.mestre=this.ctx.createGain();this.mestre.connect(this.ctx.destination);this.mestre.gain.value=this.ligado?1:0;},
+ async carregar(n){if(n in this.buf)return this.buf[n];this.buf[n]=null;
+  try{const r=await fetch('sons/'+n+'.mp3');if(!r.ok)return null;this.buf[n]=await this.ctx.decodeAudioData(await r.arrayBuffer());}catch(e){this.buf[n]=null;}return this.buf[n];},
+ async tocar(n,vol=0.8){if(!this.ctx)return null;const b=await this.carregar(n);if(!b)return null;const s=this.ctx.createBufferSource(),g=this.ctx.createGain();s.buffer=b;g.gain.value=vol;s.connect(g).connect(this.mestre);s.start();return s;},
+ async motorLigar(on){if(!this.ctx)return;if(on&&!this.motor){const b=await this.carregar('motor_loop');if(!b||this.motor)return;const s=this.ctx.createBufferSource(),g=this.ctx.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g).connect(this.mestre);s.start();this.motor=s;this.ganhoMotor=g;}
+  if(this.ganhoMotor)this.ganhoMotor.gain.setTargetAtTime(on?0.22:0,this.ctx.currentTime,0.4);},
+ async falar(n,fim){if(this.voz){try{this.voz.onended=null;this.voz.stop();}catch(e){}this.voz=null;}if(!this.ctx)return;const b=await this.carregar(n);if(!b){fim&&fim(false);return;}
+  const s=this.ctx.createBufferSource(),g=this.ctx.createGain();s.buffer=b;g.gain.value=1;s.connect(g).connect(this.mestre);s.onended=()=>{if(this.voz===s){this.voz=null;fim&&fim(true);}};s.start();this.voz=s;
+  if(this.ganhoMotor)this.ganhoMotor.gain.setTargetAtTime(0.07,this.ctx.currentTime,0.2);},
+ // cana picada e processada: volume e rotação sobem com as toneladas por hora
+ async procLigar(){if(!this.ctx||this.proc||this.procCarr)return;this.procCarr=true;const b=await this.carregar('processamento_loop');this.procCarr=false;if(!b||this.proc)return;const s=this.ctx.createBufferSource(),g=this.ctx.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g).connect(this.mestre);s.start();this.proc=s;this.ganhoProc=g;},
+ procNivel(k){if(!this.ctx)return;if(!this.proc){if(k>0.01)this.procLigar();return;}const t=this.ctx.currentTime;this.ganhoProc.gain.setTargetAtTime(k>0.01?0.08+k*0.42:0,t,0.25);this.proc.playbackRate.setTargetAtTime(0.7+k*0.6,t,0.3);},
+ calar(){if(this.voz){try{this.voz.onended=null;this.voz.stop();}catch(e){}this.voz=null;}},
+ alternar(){this.ligado=!this.ligado;try{localStorage.setItem('colhedora_som',this.ligado?'1':'0');}catch(e){}if(this.mestre)this.mestre.gain.setTargetAtTime(this.ligado?1:0,this.ctx.currentTime,0.05);pintarSom();}};
+try{Som.ligado=localStorage.getItem('colhedora_som')!=='0';}catch(e){}
+function pintarSom(){const b=$('#somBtn');b.setAttribute('aria-pressed',Som.ligado);b.setAttribute('aria-label',Som.ligado?'Desligar o som':'Ligar o som');b.innerHTML=Som.ligado?ICO_SOM:ICO_MUDO;}
+const ICO_SOM='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const ICO_MUDO='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+pintarSom();
+$('#somBtn').onclick=()=>{Som.init();Som.alternar();};
+// o navegador só libera áudio depois de um gesto: o primeiro toque acorda o som
+const acordar=()=>{Som.init();if(Som.ctx?.state==='suspended')Som.ctx.resume();Som.motorLigar(st.modo==='dir'||st.modo==='trab'&&st.play);};
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,acordar,{once:true,capture:true}));
+// ganchos: troca de modo, seleção, quiz
+
+['mTrab','mExp','mRx','mDir'].forEach((b,i)=>$('#'+b).addEventListener('click',()=>{Som.init();Som.tocar(['modo_trabalhar','modo_explodir','modo_raiox','modo_trabalhar'][i],0.7);Som.motorLigar(i===3||i===0&&st.play);}));
+$('#play').addEventListener('click',()=>Som.motorLigar(st.modo==='trab'&&st.play));
+document.addEventListener('click',e=>{const b=e.target.closest('.versao button,.lista button,.rot,.etapas button,.nav button');if(b)Som.tocar('clique',0.35);});
+const _sel=selecionar;selecionar=function(id,f){_sel(id,f);if(id&&Som.ctx&&passo<0)Som.tocar('comp_'+id,0.75);};
+
+// ---------- passeio guiado com o narrador ----------
+const PASSOS=[
+ {alvo:'#vis',img:'img/boas_vindas.webp',t:'Bem-vindo ao canavial',p:'Olá! Eu sou o narrador e vou te mostrar como uma colhedora de cana trabalha: ela corta, pica, limpa e entrega a cana, tudo em movimento.',acao:()=>{modo('trab');selecionar(null,false);camInicial();}},
+ {alvo:'#vis',t:'Gire e chegue perto',p:'Arraste para girar a cena e use a roda do mouse ou dois dedos para aproximar. Repare na cana entrando inteira pela frente e saindo picada lá no alto.'},
+ {alvo:'.modos',t:'Desmonte a máquina',p:'No modo Explodir, cada peça se afasta das outras e o chão some. Assim dá para ver uma por uma.',acao:()=>modo('exp')},
+ {alvo:'#ficha',t:'A ficha de cada peça',p:'Toque numa peça, como o picador. Ela acende, o resto apaga e aqui aparece o que ela faz, como funciona e alguns números.',acao:()=>selecionar('picador')},
+ {alvo:'.modos',t:'Veja por dentro',p:'O Raio-X deixa a carcaça transparente. Dá para ver os rolos puxando a cana e o picador cortando tudo em toletes.',acao:()=>{selecionar(null,false);modo('rx');}},
+ {alvo:'.versao',t:'Uma ou duas linhas',p:'Aqui você troca entre a máquina de uma linha e a de duas, que colhe duas fileiras de cana de uma vez.',acao:()=>modo('trab')},
+ {alvo:'#caminho',t:'O caminho da cana',p:'Mais abaixo está o caminho da cana em dez etapas. Toque numa delas e o modelo acende as peças daquela etapa.'},
+ {alvo:'#cadeia',t:'Um time maior',p:'A colhedora é só uma parte da história. Aqui você vê quem abastece o canavial, o que a usina faz com a cana e o que volta para o campo.'},
+ {alvo:'#quiz',t:'Hora do desafio',p:'No fim, tem um quiz de quinze perguntas. Acerte e ganhe sua medalha. Bom passeio!'}];
+let passo=-1;
+function irPasso(i){
+ document.querySelectorAll('.tour-alvo').forEach(e=>e.classList.remove('tour-alvo'));Som.calar();
+ if(i<0||i>=PASSOS.length){const aberto=passo>=0;passo=-1;$('#tour').hidden=true;if(aberto)$('#tourBtn').focus();try{localStorage.setItem('colhedora_tour','1');}catch(e){}return;}
+ passo=i;const p=PASSOS[i];$('#tour').hidden=false;$('#tourN').textContent=`Passo ${i+1} de ${PASSOS.length}`;$('#tourT').textContent=p.t;$('#tourP').textContent=p.p;
+ const im=$('#tourImg');im.hidden=!p.img;if(p.img){im.src=p.img;im.onerror=()=>{im.hidden=true;};}
+ $('#tourVolta').disabled=i===0;$('#tourProx').textContent=i===PASSOS.length-1?'Concluir':'Próximo';
+ const a=$(p.alvo);if(a){a.classList.add('tour-alvo');a.scrollIntoView({behavior:reduz?'auto':'smooth',block:'center'});}
+ $('#tourProx').focus({preventScroll:true});p.acao&&p.acao();Som.falar('onb_'+String(i+1).padStart(2,'0'));
+}
+try{if(!localStorage.getItem('colhedora_tour'))$('#tourBtn').classList.add('pulsa');}catch(e){}
+$('#tourBtn').onclick=()=>{Som.init();Som.ctx?.resume?.();irPasso(0);};
+$('#tourProx').onclick=()=>irPasso(passo+1);$('#tourVolta').onclick=()=>irPasso(passo-1);$('#tourSair').onclick=()=>irPasso(-1);
+addEventListener('keydown',e=>{if(passo<0)return;if(e.key==='Escape')irPasso(-1);if(e.key==='ArrowRight')irPasso(passo+1);if(e.key==='ArrowLeft')irPasso(passo-1);});
+
+// ---------- início ----------
+fetch(MODELOS[2],{method:'HEAD'}).then(r=>{if(!r.ok)$('#v2').disabled=true;}).catch(()=>{});
+fetch('data/conteudo.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{C=j;montarConteudo();if(M){montarRotulos();selecionar(st.sel,false);montarEsquema();}}).catch(e=>console.error('conteúdo',e));
+camInicial();voo.t=1;cam.position.copy(voo.p1);OC.target.copy(voo.a1);voo=null;
+usarVersao(1).then(()=>{montarEsquema();});
+requestAnimationFrame(quadro);
+}
+</script>

@@ -1,0 +1,1031 @@
+{
+ "componentes": {
+  "despontador": {
+   "nome": "Despontador (cortador de pontas)",
+   "resumo": "Corta a ponta da cana, onde há muita folha e pouco açúcar.",
+   "oQueFaz": "Fica no alto, na frente da cabine, e corta o ponteiro da cana antes de a máquina puxar o colmo. A ponta tem muita folha verde e quase nenhum açúcar, então é melhor deixá-la no campo.",
+   "comoFunciona": "Dois tambores com aletas giram e juntam as pontas das plantas. Logo abaixo, um disco com facas gira rápido e corta tudo na altura escolhida pelo operador. As pontas picadas são jogadas para o lado e caem sobre o solo.",
+   "numeros": [
+    {
+     "rotulo": "Altura do disco de corte",
+     "valor": "de cerca de 0,9 m até cerca de 3,9 m"
+    }
+   ],
+   "curiosidade": "As pontas e folhas que ficam no chão viram uma camada de palha que protege o solo do sol e da chuva forte.",
+   "etapa": 1
+  },
+  "divisores": {
+   "nome": "Divisores de linha",
+   "resumo": "Separam a linha que vai ser colhida das linhas vizinhas.",
+   "oQueFaz": "São as duas 'pontas' da frente da máquina. Eles entram no canavial, separam a linha que será colhida e levantam a cana que está deitada ou enroscada.",
+   "comoFunciona": "Cada divisor tem um tambor inclinado com uma espiral em volta, como um parafuso gigante. Quando a espiral gira, ela empurra a cana tombada para cima e para dentro da máquina. Embaixo, uma sapata desliza rente ao chão e a altura pode flutuar para acompanhar o terreno.",
+   "numeros": [
+    {
+     "rotulo": "Na versão de 2 linhas",
+     "valor": "dois divisores laterais e um central"
+    }
+   ],
+   "curiosidade": "Em canaviais com cana muito tombada pelo vento, os divisores são os primeiros a 'pentear' a plantação.",
+   "etapa": 2
+  },
+  "facas_laterais": {
+   "nome": "Facas laterais",
+   "resumo": "Cortam a palha e as folhas enroscadas entre uma linha e outra.",
+   "oQueFaz": "Ficam na base dos divisores. Elas cortam folhas e colmos que ligam a linha colhida às linhas do lado, para a máquina não arrancar cana que não deveria.",
+   "comoFunciona": "São discos de borda serrilhada, em pé, que giram e funcionam como uma tesoura que corta o que está enroscado. A altura delas pode ser ajustada.",
+   "numeros": [
+    {
+     "rotulo": "Na versão de 2 linhas",
+     "valor": "dois conjuntos laterais e um central"
+    }
+   ],
+   "curiosidade": "Sem as facas laterais, a máquina puxaria pedaços da linha vizinha e deixaria o canavial bagunçado para a próxima passada.",
+   "etapa": 2
+  },
+  "rolo_tombador": {
+   "nome": "Rolo tombador",
+   "resumo": "Inclina a cana para a frente, na posição certa para o corte.",
+   "oQueFaz": "É um rolo horizontal na frente da máquina. Ele empurra a cana em pé para a frente, deixando os colmos inclinados na posição certa para o corte de base.",
+   "comoFunciona": "O rolo tem aletas e gira enquanto a máquina avança. Ao encostar na cana, ele deita os colmos com cuidado, para que entrem 'de pé' na boca da máquina.",
+   "numeros": [
+    {
+     "rotulo": "Posição",
+     "valor": "logo atrás das pontas dos divisores"
+    }
+   ],
+   "curiosidade": "Inclinar a cana antes de cortar ajuda os rolos a puxarem os colmos inteiros, sem perder pedaços.",
+   "etapa": 3
+  },
+  "corte_base": {
+   "nome": "Corte de base",
+   "resumo": "Corta a cana rente ao chão, como uma serra dupla.",
+   "oQueFaz": "Corta o colmo bem perto do solo, onde fica a parte mais rica em açúcar. O corte precisa ser limpo para não machucar a soqueira, que é a parte que fica no chão e brota de novo.",
+   "comoFunciona": "Dois discos giram em sentidos opostos e cada um leva facas parafusadas na borda. Um sistema automático pode controlar a altura do corte para acompanhar o terreno: assim a máquina não corta alto demais (deixando açúcar no campo) nem baixo demais (levando terra para a usina e arrancando a soqueira).",
+   "numeros": [
+    {
+     "rotulo": "Discos",
+     "valor": "2"
+    },
+    {
+     "rotulo": "Facas por disco",
+     "valor": "5"
+    },
+    {
+     "rotulo": "Diâmetro do disco",
+     "valor": "cerca de 58 cm"
+    }
+   ],
+   "curiosidade": "Pesquisas da Unesp mostram que a qualidade do corte de base afeta até quantos anos o canavial vai durar.",
+   "etapa": 4
+  },
+  "rolo_levantador": {
+   "nome": "Rolo levantador",
+   "resumo": "Ergue os colmos recém-cortados para dentro da máquina.",
+   "oQueFaz": "Logo depois do corte, ele levanta a cana pela parte de baixo e a entrega para os rolos alimentadores.",
+   "comoFunciona": "É um rolo com aletas que gira de baixo para cima. Ele 'pega' os colmos cortados e os empurra para a entrada do trem de rolos.",
+   "numeros": [
+    {
+     "rotulo": "Na versão de 2 linhas",
+     "valor": "um rolo largo que atende as duas linhas"
+    }
+   ],
+   "curiosidade": "Ele trabalha junto ao chão, então suas aletas são feitas para aguentar terra e pedrinhas.",
+   "etapa": 5
+  },
+  "rolos_alimentadores": {
+   "nome": "Rolos alimentadores",
+   "resumo": "Uma esteira de rolos que puxa a cana até o picador.",
+   "oQueFaz": "Levam os colmos inteiros por um túnel inclinado até o picador. No caminho, ajudam a soltar terra e a deixar a cana alinhada.",
+   "comoFunciona": "Os rolos de baixo ficam fixos e os de cima 'flutuam': sobem e descem conforme a quantidade de cana que passa, com batentes de borracha. Eles giram em sentidos opostos, como duas mãos puxando uma corda. Se entra cana demais e a máquina corre risco de entupir (embuchar), o operador pode inverter os rolos.",
+   "numeros": [
+    {
+     "rotulo": "Rolos (1 linha)",
+     "valor": "5 inferiores fixos + 5 superiores flutuantes"
+    },
+    {
+     "rotulo": "Largura dos rolos",
+     "valor": "cerca de 0,9 m"
+    }
+   ],
+   "curiosidade": "Alguns sistemas ajustam sozinhos a velocidade dos rolos e do picador conforme a carga de cana, para economizar diesel e evitar entupimentos.",
+   "etapa": 6
+  },
+  "picador": {
+   "nome": "Picador",
+   "resumo": "Pica a cana em pedaços curtos chamados toletes.",
+   "oQueFaz": "Transforma o colmo inteiro em toletes (rebolos), pedaços curtos que cabem melhor nos caminhões e entram mais fácil no processo da usina.",
+   "comoFunciona": "Dois tambores giram muito rápido, um contra o outro, e cada um tem facas compridas. Quando as facas se cruzam, cortam a cana como uma guilhotina. A velocidade dos tambores define o tamanho do tolete, e o operador ajusta isso pela cabine.",
+   "numeros": [
+    {
+     "rotulo": "Tambores",
+     "valor": "2, com cerca de 38 cm de diâmetro"
+    },
+    {
+     "rotulo": "Facas por tambor",
+     "valor": "4 (em algumas máquinas, até 5)"
+    }
+   ],
+   "curiosidade": "Por causa do picador, esse tipo de máquina é chamado de 'colhedora de cana picada'.",
+   "etapa": 7
+  },
+  "extrator_primario": {
+   "nome": "Extrator primário",
+   "resumo": "Um ventilador grande que separa a palha dos toletes.",
+   "oQueFaz": "Logo depois do picador, os toletes caem numa câmara de limpeza. O extrator primário suga as folhas e a palha, que são leves, e as joga de volta no campo.",
+   "comoFunciona": "Um ventilador grande cria uma corrente de ar para cima. Os toletes, pesados, continuam caindo; as folhas, leves, sobem e saem pelo capuz, que gira para soltar a palha longe da cana. Se o ventilador girar rápido demais, ele também 'rouba' pedaços de cana: é preciso equilíbrio.",
+   "numeros": [
+    {
+     "rotulo": "Diâmetro do ventilador",
+     "valor": "cerca de 1,5 m"
+    },
+    {
+     "rotulo": "Pás",
+     "valor": "4"
+    }
+   ],
+   "curiosidade": "Um trabalho da Fatec mediu em campo: quando o ventilador do extrator primário gira rápido demais, mais pedaços de cana saem junto com a palha.",
+   "etapa": 8
+  },
+  "elevador": {
+   "nome": "Elevador",
+   "resumo": "Uma esteira inclinada que leva os toletes até o transbordo.",
+   "oQueFaz": "Carrega os toletes limpos da parte de baixo da máquina até o alto e os despeja no veículo de transbordo que anda ao lado.",
+   "comoFunciona": "Dentro do elevador corre uma corrente com taliscas (plaquinhas) que empurram os toletes para cima. A base do elevador gira para os lados, e assim ele descarrega para a direita ou para a esquerda. Na ponta, uma aba direciona a cana para dentro do veículo.",
+   "numeros": [
+    {
+     "rotulo": "Largura",
+     "valor": "cerca de 0,9 m"
+    },
+    {
+     "rotulo": "Giro para os lados",
+     "valor": "cerca de 170°"
+    }
+   ],
+   "curiosidade": "O elevador é a parte mais alta da máquina: com ele levantado, a colhedora passa de 6 m de altura.",
+   "etapa": 9
+  },
+  "extrator_secundario": {
+   "nome": "Extrator secundário",
+   "resumo": "A última limpeza, lá no alto do elevador.",
+   "oQueFaz": "Fica no topo do elevador e tira as folhas que escaparam da primeira limpeza, antes de os toletes caírem no transbordo.",
+   "comoFunciona": "É um ventilador menor que suga o ar através da cana que está caindo. As folhas que sobraram são aspiradas e lançadas para fora pelo capuz. Ele pode ser desligado quando a cana já está limpa, para economizar energia.",
+   "numeros": [
+    {
+     "rotulo": "Diâmetro do ventilador",
+     "valor": "cerca de 1,2 m"
+    },
+    {
+     "rotulo": "Pás",
+     "valor": "3"
+    }
+   ],
+   "curiosidade": "Folha e palha que chegam à usina são chamadas de impureza vegetal: quanto menos, melhor para fazer açúcar e etanol.",
+   "etapa": 10
+  },
+  "cabine": {
+   "nome": "Cabine do operador",
+   "resumo": "O 'cockpit' de onde o operador controla tudo.",
+   "oQueFaz": "Protege o operador do barulho, do calor e da poeira e reúne todos os comandos da máquina.",
+   "comoFunciona": "O operador dirige com volante ou joystick e acompanha um monitor que mostra a velocidade, a altura do corte, as pressões e possíveis falhas. Câmeras ajudam a ver partes que ficam escondidas. Muitas máquinas usam piloto automático por satélite para andar exatamente sobre a mesma trilha.",
+   "numeros": [
+    {
+     "rotulo": "Faróis de trabalho",
+     "valor": "vários faróis de LED para colher à noite"
+    }
+   ],
+   "curiosidade": "A colheita muitas vezes continua de madrugada, e por isso a cabine é cheia de faróis e tem ar-condicionado.",
+   "etapa": null
+  },
+  "motor": {
+   "nome": "Motor e arrefecimento",
+   "resumo": "O coração da máquina, que gera força para tudo funcionar.",
+   "oQueFaz": "Um motor a diesel move as bombas hidráulicas, que por sua vez fazem girar os discos, os rolos, os ventiladores e as esteiras.",
+   "comoFunciona": "O motor tem 6 cilindros em linha e trabalha numa rotação constante. O radiador fica atrás de uma tela, e o ventilador pode inverter o sentido sozinho de tempos em tempos para soprar para fora a palha que gruda na tela, sem precisar parar a máquina.",
+   "numeros": [
+    {
+     "rotulo": "Potência",
+     "valor": "cerca de 340 a 420 cv"
+    },
+    {
+     "rotulo": "Cilindrada",
+     "valor": "cerca de 9 a 13,6 litros"
+    },
+    {
+     "rotulo": "Cilindros",
+     "valor": "6 em linha"
+    }
+   ],
+   "curiosidade": "Quase tudo na colhedora é movido por óleo sob pressão (hidráulica): o motor é a 'usina de força' que alimenta esse sistema.",
+   "etapa": null
+  },
+  "tanques": {
+   "nome": "Tanques e bombas",
+   "resumo": "Guardam o diesel e o óleo que movimenta as partes da máquina.",
+   "oQueFaz": "Um tanque guarda o combustível do motor e outro guarda o óleo hidráulico, que é bombeado para os motores de cada componente.",
+   "comoFunciona": "As bombas pegam o óleo do tanque, empurram com muita pressão até os motores hidráulicos (do corte de base, dos rolos, do picador...) e o óleo volta para o tanque, onde esfria e é filtrado.",
+   "numeros": [
+    {
+     "rotulo": "Diesel",
+     "valor": "cerca de 600 litros"
+    },
+    {
+     "rotulo": "Óleo hidráulico",
+     "valor": "cerca de 500 litros"
+    }
+   ],
+   "curiosidade": "O tanque de diesel de uma colhedora cabe o mesmo que o de uns 12 carros de passeio juntos.",
+   "etapa": null
+  },
+  "esteiras": {
+   "nome": "Esteiras (rodado)",
+   "resumo": "Fazem a máquina andar sem afundar no solo.",
+   "oQueFaz": "Espalham o peso enorme da colhedora numa área grande, para ela não afundar e não apertar demais o solo do canavial.",
+   "comoFunciona": "Uma roda dentada (motriz) puxa uma corrente de sapatas de aço. A roda-guia na frente e os roletes embaixo mantêm a esteira esticada. Andar sempre pelas entrelinhas, sem pisar na soqueira, ajuda o canavial a rebrotar melhor.",
+   "numeros": [
+    {
+     "rotulo": "Bitola (1 linha)",
+     "valor": "cerca de 1,88 m"
+    },
+    {
+     "rotulo": "Bitola (2 linhas)",
+     "valor": "cerca de 2,75 a 3,0 m"
+    },
+    {
+     "rotulo": "Largura da sapata",
+     "valor": "de 406 mm até cerca de 559 mm"
+    },
+    {
+     "rotulo": "Velocidade de trabalho",
+     "valor": "até cerca de 12 km/h"
+    }
+   ],
+   "curiosidade": "Pesquisas da Embrapa mostram que controlar por onde as máquinas passam reduz a compactação na soqueira e pode aumentar a produtividade.",
+   "etapa": null
+  },
+  "chassi": {
+   "nome": "Chassi",
+   "resumo": "O 'esqueleto' de aço que segura todas as peças.",
+   "oQueFaz": "É a estrutura principal onde se prendem a frente de colheita, a cabine, o motor, os tanques e o elevador.",
+   "comoFunciona": "Vigas longas e travessas formam uma armação muito resistente. Cilindros hidráulicos levantam e abaixam toda a frente de colheita. Em alguns modelos, as partes do chassi são parafusadas, o que facilita trocar peças no campo.",
+   "numeros": [
+    {
+     "rotulo": "Comprimento total (1 linha)",
+     "valor": "cerca de 13,9 m"
+    },
+    {
+     "rotulo": "Largura (1 linha)",
+     "valor": "cerca de 3,0 m"
+    },
+    {
+     "rotulo": "Massa",
+     "valor": "de cerca de 18 a 35 toneladas"
+    }
+   ],
+   "curiosidade": "Uma colhedora pesa tanto quanto uns 15 a 25 carros juntos.",
+   "etapa": null
+  },
+  "acesso": {
+   "nome": "Escada, passarela e corrimãos",
+   "resumo": "O caminho seguro para subir na máquina.",
+   "oQueFaz": "Permite que o operador e o mecânico subam até a cabine e até o motor com segurança.",
+   "comoFunciona": "Degraus antiderrapantes, passarela no alto e corrimãos amarelos para segurar com as mãos. A regra é manter sempre três pontos de apoio: duas mãos e um pé ou dois pés e uma mão.",
+   "numeros": [
+    {
+     "rotulo": "Altura da cabine",
+     "valor": "o piso fica a cerca de 2 m do chão"
+    }
+   ],
+   "curiosidade": "Muitas máquinas têm alarme de ré e luz giratória (giroflex) para avisar quem está por perto.",
+   "etapa": null
+  }
+ },
+ "caminho": [
+  {
+   "etapa": 1,
+   "titulo": "Despontar",
+   "componentes": [
+    "despontador"
+   ],
+   "texto": "Lá no alto, o despontador corta as pontas da cana, que têm muita folha e pouco açúcar. As pontas picadas caem no chão e viram cobertura para o solo."
+  },
+  {
+   "etapa": 2,
+   "titulo": "Dividir e levantar",
+   "componentes": [
+    "divisores",
+    "facas_laterais"
+   ],
+   "texto": "Os divisores entram no canavial e separam a linha que será colhida. As espirais levantam a cana deitada e as facas laterais cortam o que está enroscado com a linha vizinha."
+  },
+  {
+   "etapa": 3,
+   "titulo": "Tombar",
+   "componentes": [
+    "rolo_tombador"
+   ],
+   "texto": "O rolo tombador empurra os colmos para a frente, deixando todos inclinados e prontos para o corte."
+  },
+  {
+   "etapa": 4,
+   "titulo": "Cortar na base",
+   "componentes": [
+    "corte_base"
+   ],
+   "texto": "Dois discos com facas cortam a cana rente ao chão. O corte bem feito preserva a soqueira, que vai brotar de novo na próxima safra."
+  },
+  {
+   "etapa": 5,
+   "titulo": "Levantar",
+   "componentes": [
+    "rolo_levantador"
+   ],
+   "texto": "O rolo levantador ergue os colmos recém-cortados e os entrega para a entrada do túnel de rolos."
+  },
+  {
+   "etapa": 6,
+   "titulo": "Alimentar",
+   "componentes": [
+    "rolos_alimentadores"
+   ],
+   "texto": "Pares de rolos, um embaixo e outro em cima, puxam a cana inteira pelo túnel inclinado. No caminho, parte da terra se solta e cai."
+  },
+  {
+   "etapa": 7,
+   "titulo": "Picar",
+   "componentes": [
+    "picador"
+   ],
+   "texto": "Os tambores do picador cortam os colmos em pedaços curtos, os toletes. É aqui que a cana inteira vira cana picada."
+  },
+  {
+   "etapa": 8,
+   "titulo": "Primeira limpeza",
+   "componentes": [
+    "extrator_primario"
+   ],
+   "texto": "Os toletes caem na câmara de limpeza. O ventilador do extrator primário suga as folhas leves e as joga de volta no campo."
+  },
+  {
+   "etapa": 9,
+   "titulo": "Elevar",
+   "componentes": [
+    "elevador"
+   ],
+   "texto": "A corrente com taliscas do elevador carrega os toletes até o alto, a mais de 4 metros de altura."
+  },
+  {
+   "etapa": 10,
+   "titulo": "Segunda limpeza e descarga",
+   "componentes": [
+    "extrator_secundario"
+   ],
+   "texto": "No topo, o extrator secundário tira as últimas folhas. Os toletes limpos caem no transbordo, que leva a cana até o caminhão rumo à usina."
+  }
+ ],
+ "quiz": [
+  {
+   "pergunta": "Por que a colhedora corta a ponta da cana antes de colher?",
+   "opcoes": [
+    "Porque a ponta é a parte mais doce",
+    "Porque a ponta tem muita folha e pouco açúcar",
+    "Para a cana ficar mais bonita",
+    "Porque a ponta é venenosa"
+   ],
+   "correta": 1,
+   "explicacao": "O ponteiro tem muita folha e quase nenhum açúcar. Deixá-lo no campo melhora a qualidade da carga e protege o solo.",
+   "componente": "despontador"
+  },
+  {
+   "pergunta": "Qual peça separa a linha de cana que será colhida das linhas vizinhas?",
+   "opcoes": [
+    "O picador",
+    "O elevador",
+    "Os divisores de linha",
+    "O extrator secundário"
+   ],
+   "correta": 2,
+   "explicacao": "Os divisores entram no canavial na frente da máquina e, com suas espirais, também levantam a cana deitada.",
+   "componente": "divisores"
+  },
+  {
+   "pergunta": "O que é a soqueira?",
+   "opcoes": [
+    "A parte da cana que fica no chão e brota de novo",
+    "Um tipo de facão",
+    "A ponta da cana",
+    "O tanque de diesel"
+   ],
+   "correta": 0,
+   "explicacao": "A soqueira fica no solo depois do corte e rebrota, formando a cana da próxima safra. Por isso o corte de base precisa ser cuidadoso.",
+   "componente": "corte_base"
+  },
+  {
+   "pergunta": "O que acontece se o corte de base ficar baixo demais?",
+   "opcoes": [
+    "A cana fica mais doce",
+    "A máquina leva terra para a usina e pode arrancar a soqueira",
+    "O motor desliga",
+    "Nada muda"
+   ],
+   "correta": 1,
+   "explicacao": "Cortar fundo demais arranca terra (impureza mineral) e machuca a soqueira. Por isso existe o controle automático de altura.",
+   "componente": "corte_base"
+  },
+  {
+   "pergunta": "Como se chamam os pedaços de cana que saem do picador?",
+   "opcoes": [
+    "Bagaço",
+    "Toletes",
+    "Ponteiros",
+    "Taliscas"
+   ],
+   "correta": 1,
+   "explicacao": "Toletes (ou rebolos) são os pedaços curtos que vão para a usina. Taliscas são as plaquinhas do elevador!",
+   "componente": "picador"
+  },
+  {
+   "pergunta": "Como o extrator primário separa a palha da cana?",
+   "opcoes": [
+    "Com ímãs",
+    "Com água",
+    "Com uma corrente de ar de um ventilador grande",
+    "Com uma peneira"
+   ],
+   "correta": 2,
+   "explicacao": "A folha é leve e sobe com o ar; o tolete é pesado e continua caindo até o elevador.",
+   "componente": "extrator_primario"
+  },
+  {
+   "pergunta": "Por que os rolos de cima do trem de rolos são 'flutuantes'?",
+   "opcoes": [
+    "Para boiar na chuva",
+    "Para subir e descer conforme a quantidade de cana que passa",
+    "Para ficarem mais leves",
+    "Para girar mais devagar"
+   ],
+   "correta": 1,
+   "explicacao": "Flutuando, os rolos se adaptam a pouca ou a muita cana e continuam puxando sem entupir.",
+   "componente": "rolos_alimentadores"
+  },
+  {
+   "pergunta": "Para que o ventilador do radiador inverte o sentido de vez em quando?",
+   "opcoes": [
+    "Para esfriar a cabine",
+    "Para soprar para fora a palha grudada na tela do radiador",
+    "Para fazer barulho",
+    "Para ajudar a máquina a andar"
+   ],
+   "correta": 1,
+   "explicacao": "A palha entope a tela do radiador. Soprando ao contrário, o ventilador limpa a tela sem parar a máquina.",
+   "componente": "motor"
+  },
+  {
+   "pergunta": "Por que a colhedora anda sobre esteiras e não sobre pneus comuns?",
+   "opcoes": [
+    "Porque esteiras são mais baratas",
+    "Para espalhar o peso e não afundar nem compactar tanto o solo",
+    "Para andar mais rápido na estrada",
+    "Porque é mais bonito"
+   ],
+   "correta": 1,
+   "explicacao": "A máquina pesa dezenas de toneladas. As esteiras distribuem esse peso numa área maior do chão.",
+   "componente": "esteiras"
+  },
+  {
+   "pergunta": "Para onde vai a cana depois que sai do elevador?",
+   "opcoes": [
+    "Direto para a geladeira",
+    "Para o transbordo, que leva até o caminhão",
+    "Volta para o picador",
+    "Fica no chão do campo"
+   ],
+   "correta": 1,
+   "explicacao": "O transbordo anda ao lado da colhedora, recebe os toletes e leva tudo até o caminhão que vai para a usina.",
+   "componente": "elevador"
+  },
+  {
+   "pergunta": "Por que a cana precisa chegar rápido à usina depois do corte?",
+   "opcoes": [
+    "Porque o motorista tem pressa",
+    "Porque o açúcar dela começa a se quebrar e ela perde peso",
+    "Porque a cana derrete no sol",
+    "Porque a usina fecha à noite"
+   ],
+   "correta": 1,
+   "explicacao": "Um estudo da Fatec de Jaboticabal mostrou que, depois de 24 horas, a quebra do açúcar acelera e a cana pode ter perdido quase 10% da massa. Por isso a usina mói a cana conforme ela chega."
+  },
+  {
+   "pergunta": "O que a usina faz com o bagaço?",
+   "opcoes": [
+    "Joga no rio",
+    "Queima nas caldeiras para gerar vapor e energia elétrica",
+    "Usa para deixar o açúcar branco",
+    "Devolve para o caminhão"
+   ],
+   "correta": 1,
+   "explicacao": "O bagaço é o combustível da usina. A energia que sobra vai para a rede elétrica."
+  },
+  {
+   "pergunta": "A vinhaça, que sobra quando a usina faz etanol, vai para onde?",
+   "opcoes": [
+    "Volta para o canavial como adubo líquido",
+    "Vira refrigerante",
+    "Vai para o tanque da colhedora",
+    "Fica guardada em barris para sempre"
+   ],
+   "correta": 0,
+   "explicacao": "A vinhaça tem potássio. Aplicada no canavial com cuidado, economiza adubo e fecha o ciclo da cana."
+  },
+  {
+   "pergunta": "A fábrica que faz colhedoras fica antes, dentro ou depois da porteira?",
+   "opcoes": [
+    "Antes da porteira: ela abastece o canavial",
+    "Dentro da porteira",
+    "Depois da porteira",
+    "Ela não faz parte da cadeia da cana"
+   ],
+   "correta": 0,
+   "explicacao": "Antes da porteira ficam quem fornece máquinas, mudas, adubo, crédito e treinamento. Dentro fica o canavial. Depois vêm a usina, o mercado e você."
+  },
+  {
+   "pergunta": "Por que em parte do Nordeste muita cana ainda é colhida à mão?",
+   "opcoes": [
+    "Porque lá a cana é mais mole",
+    "Porque muitos canaviais ficam em morros inclinados demais para a máquina",
+    "Porque lá não existe diesel",
+    "Porque a cana de lá não rebrota"
+   ],
+   "correta": 1,
+   "explicacao": "Na Zona da Mata de Pernambuco, a inclinação do terreno vai de 8% a 45%. A tecnologia certa depende do lugar: a máquina mais moderna nem sempre é a melhor escolha."
+  }
+ ],
+ "glossario": [
+  {
+   "termo": "Colmo",
+   "definicao": "O 'caule' da cana, a parte grossa onde fica guardado o caldo com açúcar."
+  },
+  {
+   "termo": "Soqueira",
+   "definicao": "A base da cana que fica no solo depois do corte e brota de novo para a próxima safra."
+  },
+  {
+   "termo": "Tolete (rebolo)",
+   "definicao": "Pedaço curto de cana cortado pelo picador da colhedora."
+  },
+  {
+   "termo": "Ponteiro",
+   "definicao": "A ponta da cana, cheia de folhas e com pouco açúcar, cortada pelo despontador."
+  },
+  {
+   "termo": "Palha (palhiço)",
+   "definicao": "Folhas secas e verdes que ficam sobre o solo depois da colheita mecanizada e o protegem."
+  },
+  {
+   "termo": "Impureza mineral",
+   "definicao": "Terra e pedras que vão junto com a cana para a usina. Desgasta as máquinas da indústria."
+  },
+  {
+   "termo": "Impureza vegetal",
+   "definicao": "Folhas, palha e ponteiros que vão junto com a cana para a usina."
+  },
+  {
+   "termo": "Transbordo",
+   "definicao": "Veículo que anda ao lado da colhedora, recebe a cana picada e a leva até o caminhão."
+  },
+  {
+   "termo": "Bitola",
+   "definicao": "A distância entre o centro de uma esteira (ou roda) e o centro da outra."
+  },
+  {
+   "termo": "Embuchamento",
+   "definicao": "Quando entra cana demais de uma vez e a máquina entope."
+  },
+  {
+   "termo": "Entrelinha",
+   "definicao": "O espaço entre duas linhas de cana, por onde as esteiras devem passar."
+  },
+  {
+   "termo": "TCH",
+   "definicao": "Toneladas de cana por hectare: mostra quanta cana uma área produz."
+  },
+  {
+   "termo": "ATR",
+   "definicao": "Açúcar Total Recuperável: quanto açúcar dá para aproveitar da cana. É usado para calcular o pagamento da cana."
+  },
+  {
+   "termo": "Colheita crua",
+   "definicao": "Colheita feita sem queimar o canavial antes, deixando a palha no campo."
+  },
+  {
+   "termo": "Porteira (antes, dentro e depois)",
+   "definicao": "Jeito de dividir o agronegócio: antes da porteira estão quem fornece máquinas e insumos, dentro está a produção no campo, depois estão a indústria, o comércio e o consumidor."
+  },
+  {
+   "termo": "CTT",
+   "definicao": "Corte, transbordo e transporte: o trabalho combinado de colhedora, transbordo e caminhão para levar a cana do campo até a usina."
+  },
+  {
+   "termo": "Usina",
+   "definicao": "Indústria que recebe a cana e produz açúcar, etanol e energia elétrica."
+  },
+  {
+   "termo": "Moenda",
+   "definicao": "Conjunto de rolos pesados da usina que espreme a cana para tirar o caldo."
+  },
+  {
+   "termo": "Caldo",
+   "definicao": "O líquido doce que sai da cana espremida. Vira açúcar ou etanol."
+  },
+  {
+   "termo": "Bagaço",
+   "definicao": "A fibra que sobra da cana moída. Cada tonelada de cana deixa de 240 a 280 kg de bagaço, que a usina queima para gerar energia."
+  },
+  {
+   "termo": "Vinhaça",
+   "definicao": "Líquido que sobra da produção de etanol. Volta ao canavial como adubo líquido."
+  },
+  {
+   "termo": "Torta de filtro",
+   "definicao": "Lodo que sai da limpeza do caldo, misturado com bagaço moído. É usado como adubo orgânico."
+  },
+  {
+   "termo": "Safra e entressafra",
+   "definicao": "Safra é a época de colher e moer. No Centro-Sul vai de abril a novembro. A entressafra é a pausa para consertar máquinas e replantar."
+  },
+  {
+   "termo": "Bioeletricidade",
+   "definicao": "Energia elétrica gerada a partir de biomassa, como o bagaço e a palha da cana."
+  }
+ ],
+ "fatos": [
+  "O Brasil é o maior produtor e exportador de açúcar do mundo.",
+  "Na safra 2026/27, a área de cana colhida no Brasil deve chegar a cerca de 9,1 milhões de hectares, um recorde segundo a Conab.",
+  "A região Sudeste concentra a maior parte dos canaviais do país.",
+  "Antigamente, muitos canaviais eram queimados antes da colheita manual. Em São Paulo, um acordo entre governo e usinas fez a colheita crua passar de cerca de 34% para mais de 70% da área em poucos anos.",
+  "A palha que fica no chão depois da colheita mecanizada protege o solo contra a erosão e ajuda a deixá-lo mais fértil.",
+  "Controlar o caminho das máquinas no canavial, sem pisar na soqueira, pode aumentar a produtividade da cana.",
+  "A colheita mecanizada pode acontecer de dia e de noite, com a ajuda de muitos faróis.",
+  "Na safra 2024/25, 92,4% da cana do Brasil foi colhida por máquinas. No Centro-Sul, foram 98,6% (Conab).",
+  "Em 2025, bagaço e palha de cana geraram 72,4% da bioeletricidade que chegou à rede elétrica brasileira (UNICA).",
+  "Na safra 2026/27, as usinas paulistas estão mandando uma parte maior da cana para o etanol e uma parte menor para o açúcar (Faesp, com dados da Conab)."
+ ],
+ "fontes": [
+  {
+   "titulo": "Folhetos técnicos de colhedoras de cana de 1 e 2 linhas (fabricantes, 2026)",
+   "url": ""
+  },
+  {
+   "titulo": "Agrolink: Colhedoras de cana-de-açúcar",
+   "url": "https://www.agrolink.com.br/culturas/cana-de-acucar/informacoes-da-cultura/colheita-e-pos-colheita/colhedoras-de-cana-de-acucar_438280.html"
+  },
+  {
+   "titulo": "Unesp/FCAV: Apostila de colheita mecanizada de cana-de-açúcar",
+   "url": "https://www.fcav.unesp.br/Home/departamentos/engenhariarural/rouversonpereiradasilva/apostila-colheita-mecanizada-de-cana-de-acucar.pdf"
+  },
+  {
+   "titulo": "Esalq/USP: Aula de colheita de cana (máquinas para cana)",
+   "url": "https://www.esalq.usp.br/departamentos/leb/aulas/leb432/8%20-%20Maq%20Cana%20I%20-%20Molina/Aula%208%20Colheita%20de%20Cana%202017.pdf"
+  },
+  {
+   "titulo": "Esalq/USP: Máquinas para produção de cana-de-açúcar (2023)",
+   "url": "https://edisciplinas.usp.br/pluginfile.php/8019772/mod_resource/content/1/Maquinas%20para%20producao%20de%20cana-de-acucar_2023.pdf"
+  },
+  {
+   "titulo": "Fatec/CPS: Perdas em decorrência da regulagem do extrator primário",
+   "url": "https://ric.cps.sp.gov.br/bitstream/123456789/34400/1/TCC%2002%20-%20AN%c3%81LISE%20DE%20PERDAS%20EM%20DECORR%c3%8aNCIA%20DA%20REGULAGEM%20DO%20EXTRATOR%20PRIM%c3%81RIO%20E%20OPERA%c3%87%c3%83O.pdf"
+  },
+  {
+   "titulo": "Revista Energia na Agricultura (Unesp): perdas na colheita mecanizada",
+   "url": "https://revistas.fca.unesp.br/index.php/energia/article/download/2359/PDF/9883"
+  },
+  {
+   "titulo": "UFSCar: impureza mineral na cana",
+   "url": "https://www.mta.ufscar.br/arquivos/publicacoes/piracicaba-i/juliana-zinsy-facco.pdf/@@download/file/Juliana Zinsy Facco.pdf"
+  },
+  {
+   "titulo": "Agência FAPESP: Redução de queimadas da cana já produz resultados",
+   "url": "https://agencia.fapesp.br/reducao-de-queimadas-da-cana-ja-produz-resultados/17870"
+  },
+  {
+   "titulo": "CNPEM: Colheita mecanizada de cana aumenta em SP e traz benefícios ambientais",
+   "url": "https://cnpem.br/en/colheita-mecanizada-de-cana-aumenta-em-sp-e-traz-beneficios-ambientais/"
+  },
+  {
+   "titulo": "Novacana: Safra marca o fim das queimadas em SP",
+   "url": "https://www.novacana.com/noticias/safra-fim-queimadas-sp-180313"
+  },
+  {
+   "titulo": "Embrapa / Pesquisa Agropecuária Brasileira: controle de tráfego em canaviais",
+   "url": "https://seer.sct.embrapa.br/index.php/pab/article/download/8221/6051"
+  },
+  {
+   "titulo": "Unicamp: controle de tráfego e espaçamento em cana",
+   "url": "https://www.prp.unicamp.br/pibic/congressos/xixcongresso/paineis/035499.pdf"
+  },
+  {
+   "titulo": "Revista Cultivar: Dimensionamento da frota de transbordos",
+   "url": "https://revistacultivar.com.br/noticias/dimensionamento-da-frota-de-transbordos-para-a-colheita-da-cana"
+  },
+  {
+   "titulo": "Agrolink: CTT da cana, da colheita à usina",
+   "url": "https://www.agrolink.com.br/noticias/ctt-da-cana--da-colheita-a-usina-com-eficiencia_506771.html"
+  },
+  {
+   "titulo": "Conab: produção de cana estimada para a safra 2026/27",
+   "url": "https://www.gov.br/conab/pt-br/comunicacao-institucional/sala-de-imprensa/midias-sociais/producao-de-cana-de-acucar-e-estimada-em-709-1-milhoes-de-toneladas-na-safra-2026-27"
+  },
+  {
+   "titulo": "Araújo, M. J. Fundamentos de agronegócios. 5. ed. São Paulo: Atlas, 2018",
+   "url": ""
+  },
+  {
+   "titulo": "Conab: 2º levantamento da safra de cana 2026/27 (705,2 milhões de t)",
+   "url": "https://agenciagov.ebc.com.br/noticias/202608/nova-estimativa-de-cana-de-acucar-traz-producao-de-705-2-milhoes-de-toneladas-na-safra-2026-27"
+  },
+  {
+   "titulo": "Agência FAPESP: qualidade dos derivados da cana se mantém 24 horas após a colheita (2025)",
+   "url": "https://agencia.fapesp.br/qualidade-de-derivados-da-cana-de-acucar-se-mantem-24-horas-apos-a-colheita/55585"
+  },
+  {
+   "titulo": "Novacana: como é feito o processamento da cana-de-açúcar",
+   "url": "https://www.novacana.com/noticias/como-e-feito-processamento-cana-de-acucar"
+  },
+  {
+   "titulo": "Novacana: guia da safra de cana-de-açúcar no Brasil (calendário)",
+   "url": "https://www.novacana.com/guias/safra-cana-de-acucar-brasil"
+  },
+  {
+   "titulo": "UNICA: boletim de bioeletricidade (2026)",
+   "url": "https://unicadata.com.br/arquivos/pdfs/2026/06/2506fc226ce6aa875596e62ab14ff8ee.pdf"
+  },
+  {
+   "titulo": "Movimento Econômico: mecanização da colheita de cana (Conab, 2025)",
+   "url": "https://movimentoeconomico.com.br/agronegocio/2025/04/19/safra-de-cana-recua-no-ne-mas-setor-avanca-em-mecanizacao-e-cooperativas/"
+  },
+  {
+   "titulo": "Agrolink: cana cresce, mas açúcar perde espaço na safra 2026/27 (ATR em SP)",
+   "url": "https://www.agrolink.com.br/noticias/cana-cresce--mas-acucar-perde-espaco-na-safra-2026-27_518391.html"
+  },
+  {
+   "titulo": "Consecana-PR: formação do preço da tonelada de cana (fatores de conversão do ATR)",
+   "url": "https://www.sistemafaep.org.br/wp-content/uploads/2022/01/MODULO-2-Anexo-II-Formacao-do-preco-tonelada-cana.pdf"
+  },
+  {
+   "titulo": "Embrapa: gerenciamento e tratamento de resíduos da agroindústria canavieira (2024)",
+   "url": "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1167011/1/PL-Gerenciamento-tratamento-2024.pdf"
+  },
+  {
+   "titulo": "Revista Cultivar: variedades da Ridesa (54% da cana colhida em 2024/25)",
+   "url": "https://revistacultivar.com.br/noticias/ufscar-apresenta-variedades-de-cana-com-foco-sustentavel"
+  },
+  {
+   "titulo": "Insper Agro: dependência de fertilizantes importados",
+   "url": "https://agro.insper.edu.br/en/agro-in-data/Articles/What-is-the-dependence-of-Brazilian-agriculture-on-fertilizer-imports"
+  },
+  {
+   "titulo": "UNICA: setor sucroenergético em números (2026)",
+   "url": "https://unicadata.com.br/arquivos/pdfs/2026/06/04814737154479f3137799c9e85fcb85.pdf"
+  },
+  {
+   "titulo": "Band Agro: exportação de açúcar em 2025 (Secex)",
+   "url": "https://www.band.com.br/agro/noticias/exportacao-de-acucar-em-2025-e-a-2-maior-da-historia-202601151621"
+  },
+  {
+   "titulo": "Agência Gov: E30 e B15 entram em vigor (agosto de 2025)",
+   "url": "https://agenciagov.ebc.com.br/noticias/202508/e30-e-b15-entram-em-vigor-em-todo-o-brasil"
+  },
+  {
+   "titulo": "Boletim Energético FGV: vinhaça por litro de etanol",
+   "url": "https://periodicos.fgv.br/bc/article/download/87168/81981/191771"
+  }
+ ],
+ "cadeia": [
+  {
+   "id": "antes",
+   "titulo": "Antes da porteira",
+   "sub": "quem abastece o canavial",
+   "elos": [
+    {
+     "id": "pesquisa",
+     "nome": "Pesquisa e mudas",
+     "texto": "Institutos e universidades criam variedades de cana que aguentam seca, pragas e o corte da máquina. As mudas saem de viveiros sem doenças.",
+     "mais": "Os pesquisadores cruzam plantas de cana e testam milhares de mudinhas até achar uma que produza bem naquele solo e naquele clima. Do primeiro cruzamento até chegar ao produtor, uma variedade leva mais de dez anos. Hoje muitas usinas plantam mudas pré-brotadas: pedaços pequenos de cana que brotam no viveiro e vão para o campo já com raiz.",
+     "quem": [
+      "Pesquisador",
+      "Técnico de laboratório",
+      "Viveirista"
+     ],
+     "numero": {
+      "valor": "54%",
+      "rotulo": "da cana colhida no Brasil em 2024/25 é de variedades criadas por universidades públicas da rede Ridesa (Revista Cultivar)"
+     },
+     "img": "img/elo_pesquisa.webp"
+    },
+    {
+     "id": "fabricas",
+     "nome": "Fábricas e oficinas",
+     "texto": "Fabricam colhedoras, tratores e transbordos e vendem as peças que se gastam rápido, como as facas do corte de base e do picador.",
+     "mais": "Uma colhedora tem milhares de peças. Algumas se gastam rápido porque cortam cana com terra o dia inteiro: as facas do corte de base são trocadas várias vezes durante a safra. Por isso, perto das regiões de cana, há oficinas, lojas de peças e soldadores que trabalham junto com as usinas.",
+     "quem": [
+      "Engenheiro mecânico",
+      "Soldador",
+      "Mecânico de máquinas agrícolas"
+     ],
+     "img": "img/elo_fabricas.webp"
+    },
+    {
+     "id": "insumos",
+     "nome": "Calcário, adubo e diesel",
+     "texto": "Antes de corrigir a terra, o produtor manda uma amostra para análise. Depois vêm o calcário e o adubo. As máquinas da colheita gastam muito diesel.",
+     "mais": "A análise de solo diz quanto calcário e quanto adubo cada talhão precisa. Adubo a mais é dinheiro jogado fora e pode poluir a água; adubo a menos derruba a produção. Parte do potássio volta ao canavial pela vinhaça, e isso economiza adubo comprado.",
+     "quem": [
+      "Agrônomo",
+      "Técnico agrícola",
+      "Laboratorista de solos"
+     ],
+     "numero": {
+      "valor": "~90%",
+      "rotulo": "dos adubos usados no Brasil vêm de outros países (2023). No potássio, são 98% (Insper Agro)"
+     },
+     "img": "img/elo_insumos.webp"
+    },
+    {
+     "id": "servicos",
+     "nome": "Crédito e treinamento",
+     "texto": "Uma colhedora custa caro, por isso quase sempre é comprada com empréstimo do banco. Escolas técnicas e as próprias usinas treinam operadores e mecânicos.",
+     "mais": "Quem compra uma colhedora costuma pagar em vários anos, com juros. O produtor também contrata seguro, frete e assistência técnica. E alguém precisa ensinar: operar uma colhedora exige treino, porque ela pode ser guiada por GPS e tem dezenas de comandos na cabine.",
+     "quem": [
+      "Instrutor",
+      "Gerente de crédito rural",
+      "Técnico de assistência"
+     ],
+     "img": "img/elo_servicos.webp"
+    }
+   ]
+  },
+  {
+   "id": "dentro",
+   "titulo": "Dentro da porteira",
+   "sub": "o canavial",
+   "elos": [
+    {
+     "id": "plantio",
+     "nome": "Preparo e plantio",
+     "texto": "A terra é preparada e a cana é plantada em linhas, com o espaço certo entre elas para as esteiras da colhedora passarem sem pisar na soqueira.",
+     "mais": "A cana não nasce de semente como o milho: planta-se um pedaço do colmo, a muda, que tem gemas. De cada gema sai um broto. Em muitas regiões planta-se a cana de ano e meio, que passa um verão inteiro crescendo antes do primeiro corte.",
+     "quem": [
+      "Tratorista",
+      "Técnico agrícola",
+      "Trabalhador de plantio"
+     ],
+     "numero": {
+      "valor": "1,5 m",
+      "rotulo": "entre uma fileira e outra: o espaço por onde passam as esteiras da colhedora"
+     },
+     "img": "img/elo_plantio.webp"
+    },
+    {
+     "id": "tratos",
+     "nome": "Cuidar da lavoura",
+     "texto": "A cana cresce por cerca de um ano até o corte; a primeira pode levar até um ano e meio. Nesse tempo a equipe controla o mato e as pragas e aduba o canavial.",
+     "mais": "Nos primeiros meses, o mato disputa água e luz com a cana. Pragas como a broca furam o colmo e roubam açúcar. Muitas usinas soltam pequenas vespas que atacam a broca, em vez de usar só veneno: é o controle biológico.",
+     "quem": [
+      "Técnico de campo",
+      "Monitor de pragas",
+      "Operador de pulverizador"
+     ],
+     "img": "img/elo_tratos.webp"
+    },
+    {
+     "id": "colheita",
+     "nome": "Colheita: corte, transbordo e transporte",
+     "texto": "Aqui entra a colhedora desta página. Ela trabalha junto com o transbordo e o caminhão, num sistema que o setor chama de CTT.",
+     "aqui": true,
+     "mais": "A colhedora corta, pica e limpa a cana enquanto anda. O transbordo anda ao lado recebendo os toletes e leva a carga até o caminhão na beira do talhão. Se um dos três para, os outros esperam, por isso a equipe conversa o tempo todo pelo rádio. Experimente no modo Dirigir lá em cima.",
+     "quem": [
+      "Operador de colhedora",
+      "Tratorista de transbordo",
+      "Motorista de caminhão"
+     ],
+     "numero": {
+      "valor": "77,9 t",
+      "rotulo": "de cana por hectare é a produtividade média prevista para o Brasil na safra 2026/27 (Conab)"
+     },
+     "img": "img/elo_colheita.webp"
+    },
+    {
+     "id": "rebrota",
+     "nome": "A soqueira rebrota",
+     "texto": "Depois do corte, a soqueira brota de novo e dá outra safra no ano seguinte. Depois de vários cortes, a produção cai e o canavial é reformado e plantado de novo.",
+     "mais": "A soqueira guarda as raízes vivas embaixo da terra e, com chuva, brota em poucas semanas. A palha deixada pela colhedora cobre o chão, segura a umidade e atrapalha o mato. Quando a produção cai muito, o produtor arranca a soqueira, planta outra cultura por alguns meses, como soja ou amendoim, e replanta a cana.",
+     "quem": [
+      "Técnico agrícola",
+      "Tratorista"
+     ],
+     "img": "img/elo_rebrota.webp"
+    }
+   ]
+  },
+  {
+   "id": "depois",
+   "titulo": "Depois da porteira",
+   "sub": "da usina até você",
+   "elos": [
+    {
+     "id": "moenda",
+     "nome": "Usina: moenda",
+     "texto": "A moenda espreme os toletes. Sai o caldo, que é doce, e sobra o bagaço, a fibra da cana. A usina não guarda cana: ela mói conforme os caminhões chegam.",
+     "mais": "Na entrada da usina, o caminhão é pesado e uma amostra da cana vai ao laboratório para medir o açúcar, o ATR. O produtor recebe pelo peso e pelo açúcar que entregou. Depois as moendas espremem a cana várias vezes seguidas, com água quente ajudando a tirar o caldo que sobrou.",
+     "quem": [
+      "Balanceiro",
+      "Analista de laboratório",
+      "Operador de moenda"
+     ],
+     "numero": {
+      "valor": "345",
+      "rotulo": "usinas em atividade no Brasil; 143 delas ficam em São Paulo (UNICA, 2026)"
+     },
+     "img": "img/elo_moenda.webp"
+    },
+    {
+     "id": "acucar",
+     "nome": "Açúcar",
+     "texto": "O caldo é limpo, fervido até engrossar e cristalizado. O Brasil é o maior produtor e exportador de açúcar do mundo.",
+     "mais": "O caldo recebe cal e é aquecido para as impurezas assentarem. Depois ferve até virar um xarope grosso. Nos cozedores, o açúcar forma cristais, e uma centrífuga separa os cristais do mel que sobra. Esse mel ainda vai para a fermentação e vira etanol.",
+     "quem": [
+      "Operador de cozimento",
+      "Químico",
+      "Estivador no porto"
+     ],
+     "numero": {
+      "valor": "33,8 mi t",
+      "rotulo": "de açúcar exportadas pelo Brasil em 2025, a segunda maior marca da história (Secex, via Band)"
+     },
+     "img": "img/elo_acucar.webp"
+    },
+    {
+     "id": "etanol",
+     "nome": "Etanol",
+     "texto": "Leveduras fermentam o caldo e formam um vinho que é destilado. Dele sai o etanol que abastece os carros flex e que é misturado na gasolina.",
+     "mais": "As leveduras comem o açúcar do caldo e soltam álcool e gás carbônico, como acontece no pão. O vinho que sai da fermentação vai para colunas de destilação, que separam o etanol da água. Desde agosto de 2025, a gasolina vendida no Brasil tem 30% de etanol.",
+     "quem": [
+      "Operador de destilaria",
+      "Químico",
+      "Motorista de caminhão-tanque"
+     ],
+     "numero": {
+      "valor": "10 a 15 L",
+      "rotulo": "de vinhaça sobram para cada litro de etanol. Ela volta ao canavial como adubo líquido (Boletim Energético FGV)"
+     },
+     "img": "img/elo_etanol.webp"
+    },
+    {
+     "id": "energia",
+     "nome": "Energia elétrica",
+     "texto": "O bagaço queima nas caldeiras, gera vapor e eletricidade para a própria usina. A sobra vai para a rede. Em 2025, bagaço e palha de cana geraram 72,4% da bioeletricidade entregue à rede no Brasil (UNICA).",
+     "mais": "O vapor das caldeiras gira turbinas que geram eletricidade e também movimenta as moendas. A safra do Centro-Sul cai no período seco, quando os reservatórios das hidrelétricas estão mais baixos, então essa energia chega na época em que o país mais precisa dela.",
+     "quem": [
+      "Operador de caldeira",
+      "Eletricista",
+      "Engenheiro eletricista"
+     ],
+     "numero": {
+      "valor": "72,4%",
+      "rotulo": "da bioeletricidade entregue à rede em 2025 veio do bagaço e da palha da cana (UNICA)"
+     },
+     "img": "img/elo_energia.webp"
+    },
+    {
+     "id": "consumo",
+     "nome": "Você",
+     "texto": "O açúcar do bolo, o etanol no tanque, a luz que acende. Quando alguém compra, o dinheiro volta pela cadeia e paga a cana, a máquina e o salário de quem trabalhou.",
+     "mais": "Quando alguém escolhe etanol no posto ou compra açúcar, o dinheiro volta pela cadeia: paga a usina, que paga a cana ao produtor, que paga a colhedora, o diesel e os salários. Se ninguém compra, a cadeia inteira sente.",
+     "quem": [
+      "Comerciante",
+      "Frentista",
+      "Você"
+     ],
+     "numero": {
+      "valor": "750 mil",
+      "rotulo": "empregos formais diretos no setor da cana. Com os indiretos, são cerca de 2,25 milhões de pessoas (UNICA, 2026)"
+     },
+     "img": "img/elo_consumo.webp"
+    }
+   ]
+  }
+ ],
+ "volta": [
+  {
+   "nome": "Palha e ponteiros",
+   "texto": "Ficam no chão do canavial e protegem o solo do sol e da chuva forte."
+  },
+  {
+   "nome": "Vinhaça",
+   "texto": "Líquido que sobra quando a usina faz etanol. Tem potássio e volta ao canavial como adubo líquido, seguindo regras ambientais."
+  },
+  {
+   "nome": "Torta de filtro",
+   "texto": "Lodo que sobra da limpeza do caldo, misturado com bagaço moído. Vira adubo orgânico, muito usado no plantio."
+  }
+ ]
+}
