@@ -55,6 +55,17 @@ A página tem um modelo 3D com quatro modos, um modo de direção com painel de 
   - os cartões “Cana não espera”, “Uma tonelada de cana vira…”, “Safra e entressafra” e “Máquina ou facão?”.
 - **Quiz** com 15 perguntas e medalhas, glossário com 25 termos, fatos e fontes.
 
+## Prints de tela
+
+| | |
+|---|---|
+| ![Tela inicial com a colhedora de cana em 3D trabalhando no canavial, ao lado do transbordo puxado pelo trator](docs/prints/01-inicio.webp) | ![Modo Explodir: cada peça da colhedora afastada e identificada pelo nome](docs/prints/02-explodir.webp) |
+| **Tela inicial:** a colhedora trabalhando ao lado do transbordo. | **Explodir:** cada peça se afasta e mostra o nome. |
+| ![Modo Raio-X: a estrutura da colhedora em azul, com a cana passando por dentro da máquina](docs/prints/03-raio-x.webp) | ![Modo Dirigir em tela cheia: placar da colheita e painel da cabine com alavancas e mostradores](docs/prints/04-dirigir.webp) |
+| **Raio-X:** a cana passando por dentro da máquina. | **Dirigir:** painel da cabine com alavancas, mostradores e placar da colheita. |
+| ![O caminho da cana: esquema lateral da colhedora e as etapas ilustradas, do despontador ao transbordo](docs/prints/05-caminho.webp) | ![A cadeia produtiva da cana dividida em antes, dentro e depois da porteira, com os elos ilustrados](docs/prints/06-cadeia.webp) |
+| **O caminho da cana:** esquema da máquina e as etapas, do pé ao caminhão. | **Cadeia produtiva:** os elos antes, dentro e depois da porteira. |
+
 ## Números da cana-de-açúcar no Brasil
 
 Os números abaixo aparecem na página e vêm de fontes públicas.
@@ -129,6 +140,7 @@ py -3 -m http.server 8791 --bind 127.0.0.1
 | `sons/` | efeitos, laços de motor e de processamento, narração |
 | `ferramentas/` | gerador de sons e narração e empacotador |
 | `docs/auditoria.md` | auditorias de texto, UI/UX e agronegócio |
+| `docs/prints/` | prints de tela usados neste README |
 
 ## Referências
 
