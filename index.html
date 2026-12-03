@@ -1,5 +1,12 @@
-<title>Colhedora de cana por dentro</title>
+<title>Colhedora de cana em 3D: como funciona e a cadeia produtiva da cana-de-açúcar (antes, dentro e depois da porteira)</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Modelo 3D interativo de uma colhedora de cana-de-açúcar para estudantes de 10 a 16 anos: como a máquina corta, pica e limpa a cana, a cadeia produtiva do canavial à usina e os termos do agronegócio antes, dentro e depois da porteira (Davis e Goldberg, 1957; Batalha, 1997; Araújo, 2018).">
+<meta name="keywords" content="colhedora de cana, colheitadeira de cana, cana-de-açúcar, modelo 3D, cadeia produtiva, agronegócio, antes da porteira, dentro da porteira, depois da porteira, agribusiness, Davis e Goldberg, Batalha, Araújo, Tejon, educação, ensino fundamental, ensino médio">
+<meta property="og:title" content="Colhedora de cana em 3D: como funciona e a cadeia produtiva da cana">
+<meta property="og:description" content="Gire, desmonte e dirija uma colhedora de cana em 3D. Entenda a colheita, a cadeia da cana-de-açúcar e o agronegócio antes, dentro e depois da porteira.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Colhedora de cana em 3D: como funciona e a cadeia produtiva da cana-de-açúcar","inLanguage":"pt-BR","learningResourceType":["simulação interativa","modelo 3D"],"educationalLevel":"Ensino fundamental II e ensino médio","typicalAgeRange":"10-16","isAccessibleForFree":true,"author":{"@type":"Person","name":"Kayque Rotondo"},"url":"https://kkyqr.itch.io/colhedora-cana","about":["colhedora de cana-de-açúcar","colheita mecanizada","cadeia produtiva da cana-de-açúcar","agronegócio","antes da porteira","dentro da porteira","depois da porteira"],"teaches":["como funciona uma colhedora de cana","o caminho da cana do campo à usina","os três segmentos do agronegócio: antes, dentro e depois da porteira"],"citation":["DAVIS, J. H.; GOLDBERG, R. A. A concept of agribusiness. Boston: Harvard University, 1957.","BATALHA, M. O. (coord.). Gestão agroindustrial. São Paulo: Atlas, 1997.","ARAÚJO, M. J. Fundamentos de agronegócios. 5. ed. São Paulo: Atlas, 2018."]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -154,6 +161,11 @@ footer a{color:var(--cana)}
 @media(max-width:700px){.cad-info{grid-template-columns:1fr}}
 .cad-info p{margin:4px 0 0}
 .volta{margin-top:18px}
+.autores{margin-top:14px;max-width:80ch;background:var(--painel);border:1px solid var(--linha);border-radius:18px;padding:12px 18px}
+.autores summary{cursor:pointer;font:600 18px Fredoka,sans-serif;color:var(--cana);min-height:32px;display:flex;align-items:center}
+.autores blockquote{margin:10px 0;padding:8px 14px;border-left:4px solid var(--lar);font-style:italic}
+.autores cite{display:block;margin-top:6px;font-style:normal;font-size:.85em;color:var(--mute)}
+.autores-lista{margin:8px 0 4px;padding-left:20px;display:grid;gap:6px}
 .volta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:10px}
 .volta-grid div{border:1px dashed var(--cana);border-radius:16px;padding:10px 14px}
 .volta-grid b{font:600 18px Fredoka,sans-serif;color:var(--cana)}.volta-grid p{margin:4px 0 0}
@@ -195,8 +207,8 @@ footer a{color:var(--cana)}
 <header class="band" style="padding-bottom:0">
  <div class="wrap topo">
   <div>
-   <h1>Colhedora de cana por dentro</h1>
-   <p>Gire e desmonte uma colhedora de cana em 3D. A cana entra inteira pela frente e sai picada no alto do elevador.</p>
+   <h1>Colhedora de cana em 3D</h1>
+   <p>Gire, desmonte e dirija uma colhedora de cana. Veja como ela corta, pica e limpa a cana e onde ela entra na cadeia da cana-de-açúcar: antes, dentro e depois da porteira.</p>
   </div>
   <div class="acoes">
    <button class="btn-tour" id="tourBtn">▶ Passeio com o narrador</button>
@@ -270,8 +282,19 @@ footer a{color:var(--cana)}
 
 <section class="band" id="cadeia">
  <div class="wrap">
-  <h2>A colhedora num time maior</h2>
+  <h2>A cadeia produtiva da cana: antes, dentro e depois da porteira</h2>
   <p class="peq" style="margin:8px 0 0;max-width:72ch">A colhedora é um elo de uma corrente que começa antes do canavial e termina na sua casa. Quem estuda agronegócio divide essa corrente em três partes, separadas pela porteira da fazenda. Toque num elo para saber o que ele faz.</p>
+  <details class="autores">
+   <summary>De onde vêm as palavras “agronegócio” e “porteira”?</summary>
+   <p>Em 1957, dois professores da Universidade Harvard, <b>John Davis e Ray Goldberg</b>, deram nome ao <i>agribusiness</i>, o agronegócio. Para eles, agronegócio é a soma de três partes: fabricar e distribuir o que a fazenda compra, produzir na fazenda e depois guardar, processar e distribuir o que sai dela. São as três partes que você vê aqui.</p>
+   <blockquote>“A soma total de todas as operações envolvidas na fabricação e distribuição de suprimentos agrícolas, nas operações de produção na fazenda e no armazenamento, processamento e distribuição dos produtos agrícolas e dos itens feitos a partir deles.”<cite>Davis e Goldberg, <i>A concept of agribusiness</i>, 1957 (tradução livre)</cite></blockquote>
+   <ul class="autores-lista">
+    <li><b>Davis e Goldberg (1957)</b> criaram o conceito de agribusiness e a divisão em três grandes setores.</li>
+    <li><b>José Luiz Tejon</b> espalhou no Brasil a imagem da porteira para explicar o agronegócio a quem não é do campo: a ciência e a tecnologia antes da porteira, o produtor dentro e a agroindústria e o comércio depois.</li>
+    <li><b>Mário Otávio Batalha (1997)</b>, em <i>Gestão agroindustrial</i>, é a principal referência acadêmica brasileira para estudar sistemas agroindustriais e cadeias produtivas.</li>
+    <li><b>Massilon J. Araújo</b>, em <i>Fundamentos de agronegócios</i>, apresenta os três elos com os nomes da porteira. É o livro mais usado em cursos e apostilas, e foi a base desta seção.</li>
+   </ul>
+  </details>
   <div class="cad" id="cad"></div>
   <div class="fluxos"><span class="ida">Cana e produtos vão para a frente →</span><span class="vem">← Dinheiro e informação voltam: quanto o mercado paga e o que ele quer</span></div>
   <div class="cad-info" id="cadInfo" aria-live="polite"></div>

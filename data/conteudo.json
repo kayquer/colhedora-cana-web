@@ -617,8 +617,12 @@
    "definicao": "Colheita feita sem queimar o canavial antes, deixando a palha no campo."
   },
   {
+   "termo": "Agronegócio (agribusiness)",
+   "definicao": "Tudo o que vai do fornecedor da fazenda até o consumidor: insumos, produção no campo, indústria e comércio. A palavra agribusiness foi criada por John Davis e Ray Goldberg, da Universidade Harvard, em 1957."
+  },
+  {
    "termo": "Porteira (antes, dentro e depois)",
-   "definicao": "Jeito de dividir o agronegócio: antes da porteira estão quem fornece máquinas e insumos, dentro está a produção no campo, depois estão a indústria, o comércio e o consumidor."
+   "definicao": "Jeito de dividir o agronegócio em três partes. Antes da porteira: quem fornece mudas, máquinas, adubo e crédito. Dentro: a fazenda, onde a cana cresce e é colhida. Depois: usina, transporte, comércio e você. A divisão vem de Davis e Goldberg (1957); a imagem da porteira ficou conhecida no Brasil com José Luiz Tejon e aparece em livros como os de Batalha (1997) e Araújo (2018)."
   },
   {
    "termo": "CTT",
@@ -797,6 +801,18 @@
   {
    "titulo": "Boletim Energético FGV: vinhaça por litro de etanol",
    "url": "https://periodicos.fgv.br/bc/article/download/87168/81981/191771"
+  },
+  {
+   "titulo": "Davis, J. H.; Goldberg, R. A. A concept of agribusiness. Boston: Harvard University, 1957 (resenha na Cambridge University Press)",
+   "url": "https://www.cambridge.org/core/product/E7A861C980874F8D2B0A9838DDD71462"
+  },
+  {
+   "titulo": "Batalha, M. O. (coord.). Gestão agroindustrial. São Paulo: Atlas, 1997",
+   "url": ""
+  },
+  {
+   "titulo": "Revista Coopercitrus n. 432 (out. 2022): entrevista com José Luiz Tejon sobre agronegócio antes e depois da porteira",
+   "url": "https://coopercitrus.com.br/wp-content/uploads/2022/11/revista_coopercitrus_432-outubro-2022_MOBILE.pdf"
   }
  ],
  "cadeia": [
