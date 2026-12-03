@@ -36,7 +36,8 @@ Davis e Goldberg definem agronegócio como “a soma total de todas as operaçõ
   - talhão de 40 fileiras pronto para a colheita;
   - máquina de esteiras com suspensão em cada ponta;
   - poeira e palha saindo de trás das esteiras;
-  - painel com cana colhida, ritmo (t/h), perdas, diesel por tonelada e carga do transbordo;
+  - painel de cabine com alavancas de velocidade e de direção e mostradores de velocidade, motor, pressão do corte de base, temperatura e diesel;
+  - placar com cana colhida, ritmo (t/h), perdas, diesel por tonelada e carga do transbordo;
   - som de moagem e processamento que acelera conforme o ritmo da colheita.
 - **Passeio guiado narrado**, com legendas.
 - **Cadeia produtiva da cana**, antes, dentro e depois da porteira:
@@ -61,15 +62,20 @@ Para estudantes de 10 a 16 anos, do ensino fundamental II ao ensino médio, em g
 
 ## Controles do modo Dirigir
 
-| Tecla | Ação |
-|---|---|
-| W ou ↑ | sobe a alavanca de velocidade |
-| S ou ↓ | baixa a alavanca, até a ré |
-| A/D ou ←/→ | vira, freando uma das esteiras |
-| Espaço | zera a alavanca |
-| Arrastar o mouse | olhar em volta; a câmera volta para trás da máquina sozinha |
+O modo Dirigir tem um painel de cabine com duas alavancas e cinco mostradores analógicos:
 
-Em telas de toque há botões na tela.
+- **alavanca de velocidade**, como o comando hidrostático da colhedora: fica onde é solta, com frente (F), neutro (N) e ré (R), e uma marca verde na faixa boa de 4,5 a 6,5 km/h;
+- **alavanca de direção**: vira freando uma das esteiras e volta ao centro quando solta;
+- **mostradores**: velocidade (km/h, com a faixa boa em verde), rotação do motor (rpm), pressão do corte de base (bar, sobe com o volume de cana cortada), temperatura da água e nível de diesel.
+
+| Comando | Ação |
+|---|---|
+| Arrastar a alavanca de velocidade, W/↑ ou S/↓ | muda a velocidade, até a ré |
+| Arrastar a alavanca de direção, A/← ou D/→ | vira para um lado |
+| Espaço | alavanca de velocidade no neutro |
+| Arrastar a cena | olhar em volta; a câmera volta para trás da máquina sozinha |
+
+As alavancas funcionam com o mouse e com o dedo, em telas de toque.
 
 ## Rodar localmente
 

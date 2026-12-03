@@ -65,20 +65,24 @@ h3{font-size:22px;font-weight:600}
 .hud-alinha{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.93);border-radius:12px;padding:6px 12px;text-align:center;font:700 12px Nunito,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 .hud-alinha span{display:block;position:relative;width:150px;height:12px;margin-top:4px;border-radius:9px;background:linear-gradient(90deg,#f0b9a6,#fff 38%,#a9dba0 44% 56%,#fff 62%,#f0b9a6)}
 .hud-alinha i{position:absolute;top:-3px;left:50%;width:6px;height:18px;margin-left:-3px;border-radius:3px;background:#2c8a3c;border:2px solid #13241a}
-.hud-vel{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);width:min(340px,calc(100% - 24px));text-align:center;background:rgba(255,255,255,.93);border-radius:18px;padding:8px 16px 10px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-.vel-num{font:700 15px Nunito,sans-serif}.vel-num b{font:600 40px/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums}
-.faixa{position:relative;height:12px;margin:8px 0 6px;border-radius:9px;background:linear-gradient(90deg,#f1c232 0 37.5%,#2f9e52 37.5% 54.2%,#dd4f35 54.2%)}
-.faixa .agulha{position:absolute;top:-6px;left:0;width:8px;height:24px;margin-left:-4px;border-radius:4px;background:#13241a;border:2px solid #fff;transition:left .1s linear}
-.faixa .alvo{position:absolute;top:-3px;left:0;width:3px;height:18px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px #13241a}
-.hud-vel p{margin:0;font:700 13px/1.3 Nunito,sans-serif;min-height:2.6em}
-.hud-pad{position:absolute;right:12px;bottom:72px;display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:6px;pointer-events:auto}
-.hud-pad button{border:0;border-radius:14px;background:rgba(255,255,255,.93);color:#13241a;font:700 18px Nunito,sans-serif;cursor:pointer;touch-action:none;user-select:none;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-.hud-pad button.on{background:#f08c00;color:#fff}
-.hud-pad [data-k=up]{grid-area:1/2}.hud-pad [data-k=left]{grid-area:2/1}.hud-pad [data-k=down]{grid-area:2/2}.hud-pad [data-k=right]{grid-area:2/3}
+.console{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);width:min(760px,calc(100% - 16px));pointer-events:auto;user-select:none;-webkit-user-select:none;color:#e8eee9}
+.console-msg{margin:0 auto 6px;width:fit-content;max-width:100%;background:rgba(255,255,255,.94);color:#13241a;border-radius:12px;padding:6px 14px;font:700 13px/1.3 Nunito,sans-serif;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.console-msg:empty{display:none}
+.console-corpo{display:flex;align-items:stretch;gap:8px;background:linear-gradient(#3a403c,#1d211e 60%,#151816);border:1px solid #0b0d0c;border-radius:20px 20px 14px 14px;padding:8px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 18px rgba(0,0,0,.35)}
+.mostradores{flex:1;display:flex;justify-content:center;align-items:flex-end;gap:6px;min-width:0}
+.mostrador{position:relative;flex:0 1 112px;min-width:0}
+.mostrador svg{display:block;width:100%;height:auto}
+.mostrador.peq{flex-basis:86px}
+.mostrador .ag{transition:transform .12s linear}
+.alavanca{flex:0 0 84px;display:flex;flex-direction:column;align-items:center;gap:2px;touch-action:none;cursor:grab}
+.alavanca:active{cursor:grabbing}
+.alavanca small{font:800 10px Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#b9c4bc}
+.alavanca svg{display:block;width:100%;height:auto;flex:1}
+.alavanca:focus-visible{outline:3px solid #f08c00;outline-offset:2px;border-radius:12px}
 .dirigindo #ctlVel,.dirigindo #play,.dirigindo .dica{display:none}
 @media(max-width:760px){.hud-painel{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;padding:8px 10px}.hud-painel b{font-size:15px}.hud-ajuda{display:none}
- .hud-vel{left:12px;right:168px;width:auto;transform:none;padding:6px 10px}.vel-num b{font-size:28px}.hud-vel p{font-size:12px}
- .hud-vel{bottom:116px}.hud-pad{bottom:116px;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px)}.hud-alinha{top:auto;bottom:222px;left:12px;transform:none}
+ .console{bottom:108px;width:calc(100% - 12px)}.console-corpo{gap:4px;padding:6px}.mostrador.peq{display:none}.alavanca{flex-basis:54px}.console-msg{font-size:12px;padding:5px 10px}
+ .hud-alinha{top:auto;bottom:262px;left:12px;transform:none}
  .hud-painel .btn{min-height:32px;font-size:13px}
  .vis.dirigindo{min-height:86svh}.modos button{padding:8px 9px;font-size:14px;white-space:nowrap}}
 .dica{position:absolute;left:12px;top:12px;background:rgba(19,36,26,.82);color:#fff;font:600 14px Nunito;border-radius:12px;padding:8px 12px;max-width:min(420px,80%)}
@@ -251,12 +255,24 @@ footer a{color:var(--cana)}
      <div><small>Perdas</small><b id="hP">0,0%</b></div>
      <div><small>Diesel por tonelada</small><b id="hD">–</b></div>
      <div class="hud-tb"><small>Transbordo <span id="hV"></span></small><span class="tb"><i id="hTb"></i></span><b id="hT">0,0 de 10 t</b></div>
-     <p class="hud-ajuda">W ou ↑ acelera, S ou ↓ reduz, A/D ou ←/→ vira, espaço para. Arraste para olhar em volta.</p>
+     <p class="hud-ajuda">Arraste as alavancas do painel ou use W/S (velocidade), A/D (direção) e espaço (neutro). Arraste a cena para olhar em volta.</p>
      <button class="btn" id="hRec">Recomeçar o talhão</button>
     </div>
     <div class="hud-alinha" id="hAl" hidden><small>Fileira de cana</small><span><i id="hAlM"></i></span></div>
-    <div class="hud-vel"><div class="vel-num"><b id="hK">0,0</b> km/h</div><div class="faixa" aria-hidden="true"><i class="alvo" id="hAlvo"></i><i class="agulha" id="hAg"></i></div><p id="hMsg" role="status"></p></div>
-    <div class="hud-pad"><button data-k="up" aria-label="Acelerar">▲</button><button data-k="left" aria-label="Virar à esquerda">◀</button><button data-k="down" aria-label="Reduzir">▼</button><button data-k="right" aria-label="Virar à direita">▶</button></div>
+    <div class="console" role="group" aria-label="Painel da colhedora">
+     <p class="console-msg" id="hMsg" role="status"></p>
+     <div class="console-corpo">
+      <div class="alavanca" id="alDir" tabindex="0" role="slider" aria-label="Alavanca de direção" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-valuetext="reto"><small>Direção</small><svg viewBox="0 0 80 110" aria-hidden="true"></svg></div>
+      <div class="mostradores">
+       <div class="mostrador peq" id="gTemp"></div>
+       <div class="mostrador" id="gRpm"></div>
+       <div class="mostrador" id="gVel"></div>
+       <div class="mostrador" id="gPres"></div>
+       <div class="mostrador peq" id="gComb"></div>
+      </div>
+      <div class="alavanca" id="alVel" tabindex="0" role="slider" aria-label="Alavanca de velocidade" aria-valuemin="-4" aria-valuemax="12" aria-valuenow="0" aria-valuetext="neutro"><small>Velocidade</small><svg viewBox="0 0 80 110" aria-hidden="true"></svg></div>
+     </div>
+    </div>
    </div>
    <div class="carga" id="carga"><div>Montando a colhedora…<span><i id="barraCarga"></i></span></div></div>
   </div>
@@ -764,7 +780,7 @@ const Dir=(()=>{
   if(fw)alvo=Math.min(VMAX,alvo+3*dt);if(bk)alvo=Math.max(VRE,alvo-3*dt);if(t.para)alvo=0;
   const vt=alvo/3.6,dv=vt-vel,subir=Math.abs(vt)>Math.abs(vel)&&vt*vel>=0,lim=subir?0.5:1.3;
   acc=Math.max(-lim,Math.min(lim,dv*2));vel+=acc*dt;if(Math.abs(vel)<0.005&&vt===0)vel=0;
-  const si=(t.left?1:0)-(t.right?1:0);ster+=(si-ster)*Math.min(1,dt*3);
+  const si=dirAna!==null?dirAna:(t.left?1:0)-(t.right?1:0);ster+=(si-ster)*Math.min(1,dt*3);
   omega=ster*(Math.abs(vel)<0.25?0.3:0.42)*(vel<-0.05?-1:1);yaw+=omega*dt;
   qy.setFromAxisAngle(UP,yaw);_v.set(1,0,0).applyQuaternion(qy);P.addScaledVector(_v,vel*dt);
   P.x=Math.min(LX+30,Math.max(-30,P.x));P.z=Math.min(ZMAX+30,Math.max(-30,P.z));
@@ -808,14 +824,14 @@ const Dir=(()=>{
   $('#hC').textContent=nr(t)+' t';$('#hR').textContent=Math.round(cnt.ritmo)+' t/h';
   $('#hP').textContent=tot>100?nr(cnt.perda/tot*100)+'%':'–';$('#hD').textContent=t>0.05?nr(cnt.diesel/t)+' L/t':'–';
   $('#hT').textContent=nr(cnt.carga/1000)+' de 10 t';$('#hTb').style.width=(cnt.carga/CAP*100)+'%';$('#hV').textContent=cnt.viagens?`(${cnt.viagens} cheio${cnt.viagens>1?'s':''})`:'';
-  $('#hK').textContent=nr(vel*3.6);$('#hAg').style.left=Math.min(100,kmh/VMAX*100)+'%';$('#hAlvo').style.left=Math.max(0,alvo)/VMAX*100+'%';
+  painel(kmh,cortando);
   const dentro=P.x>-3&&P.x<LX+3&&P.z>-1.2&&P.z<ZMAX+1.2;const al=$('#hAl');
   if(dentro&&Math.abs(Math.cos(yaw))>0.7){const cz=P.z-CORTE_X*s0();const rz=st.versao===2?(Math.round(cz/ESP-0.5)+0.5)*ESP:Math.round(cz/ESP)*ESP;
    const lat=(rz-cz)*Math.cos(yaw);al.hidden=false;$('#hAlM').style.left=(50+Math.max(-1,Math.min(1,lat/0.75))*50)+'%';$('#hAlM').style.background=Math.abs(lat)<0.3?'#2c8a3c':'#dd4f35';}else al.hidden=true;
   let m;
   if(avisoT>0)m=aviso;
   else if(cnt.resta<=0)m='Talhão colhido! Veja os números e tente fazer com menos perda.';
-  else if(!dentro)m=kmh<0.3?'Use W ou ↑ para andar até a ponta de uma fileira de cana.':'Leve a máquina até a ponta de uma fileira de cana.';
+  else if(!dentro)m=kmh<0.3?'Empurre a alavanca de velocidade (ou aperte W) para andar até a ponta de uma fileira de cana.':'Leve a máquina até a ponta de uma fileira de cana.';
   else if(cnt.ultDerruba<0.8)m='Cuidado: a máquina está derrubando cana fora da linha. Isso é perda.';
   else if(kmh<0.3)m='Parada. A colhedora só rende andando.';
   else if(vel<0)m='Ré.';
@@ -832,8 +848,75 @@ const Dir=(()=>{
  addEventListener('keydown',e=>{const k=MAPA[e.code];if(!ativo||!k||e.altKey||e.ctrlKey||e.metaKey||!naTela())return;if(e.target.closest?.('input,textarea,select,.tour'))return;e.preventDefault();tecla[k]=true;});
  addEventListener('keyup',e=>{const k=MAPA[e.code];if(!k)return;if(ativo)e.preventDefault();tecla[k]=false;});
  addEventListener('blur',()=>Object.keys(tecla).forEach(k=>tecla[k]=false));
- document.querySelectorAll('.hud-pad button').forEach(b=>{const k=b.dataset.k;const sol=()=>{tecla[k]=false;b.classList.remove('on');};
-  b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);tecla[k]=true;b.classList.add('on');});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,sol));});
+ // painel da cabine: mostradores analógicos e alavancas de direção e de velocidade
+ const NS='http://www.w3.org/2000/svg',A0=-120,A1=120;
+ const ang=(v,a,b)=>A0+(Math.min(b,Math.max(a,v))-a)/(b-a)*(A1-A0);
+ const pol=(r,g)=>{const t=(g-90)*Math.PI/180;return[60+r*Math.cos(t),60+r*Math.sin(t)];};
+ function arco(r,g0,g1){const[x0,y0]=pol(r,g0),[x1,y1]=pol(r,g1);return`M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${g1-g0>180?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;}
+ function mostrador(id,o){
+  const el=$('#'+id);if(!el)return null;const{min,max,passo,rot,faixas=[],nome,un,div=1}=o;let h='';
+  h+=`<circle cx="60" cy="60" r="57" fill="#2b302d" stroke="#0a0c0b" stroke-width="2"/><circle cx="60" cy="60" r="52" fill="#0c0f0d"/>`;
+  faixas.forEach(([a,b,c])=>h+=`<path d="${arco(45,ang(a,min,max),ang(b,min,max))}" stroke="${c}" stroke-width="6" fill="none"/>`);
+  for(let v=min;v<=max+1e-6;v+=passo/2){const maior=Math.abs(((v-min)/passo)-Math.round((v-min)/passo))<1e-6,g=ang(v,min,max),[x0,y0]=pol(maior?49:50,g),[x1,y1]=pol(maior?40:44,g);
+   h+=`<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="#e8eee9" stroke-width="${maior?2:1}"/>`;
+   if(maior&&rot!==false){const[tx,ty]=pol(31,g);h+=`<text x="${tx.toFixed(1)}" y="${(ty+3.5).toFixed(1)}" fill="#e8eee9" font-size="10" font-family="Nunito,sans-serif" font-weight="700" text-anchor="middle">${rot?rot(v):v/div}</text>`;}}
+  if(o.marcas)o.marcas.forEach(([v,t])=>{const[tx,ty]=pol(31,ang(v,min,max));h+=`<text x="${tx.toFixed(1)}" y="${(ty+4).toFixed(1)}" fill="#e8eee9" font-size="12" font-family="Fredoka,sans-serif" text-anchor="middle">${t}</text>`;});
+  h+=`<text x="60" y="${o.dig?84:88}" fill="#9fb0a4" font-size="7" font-family="Nunito,sans-serif" font-weight="800" text-anchor="middle">${nome}</text>`;
+  if(o.dig)h+=`<rect x="36" y="89" width="48" height="16" rx="3" fill="#1d2a1f" stroke="#3b4a3e"/><text class="dg" x="60" y="101" fill="#9be38f" font-size="11" font-family="Fredoka,sans-serif" text-anchor="middle">0</text>`;
+  h+=`<text x="60" y="${o.dig?116:100}" fill="#9fb0a4" font-size="7.5" font-family="Nunito,sans-serif" text-anchor="middle">${un||''}</text>`;
+  if(o.alvo)h+=`<g class="al"><path d="M60 11 L55 2 L65 2Z" fill="#f08c00"/></g>`;
+  h+=`<g class="ag" style="transform-origin:60px 60px"><path d="M58.5 66 L60 13 L61.5 66z" fill="#ff6a2a"/></g><circle cx="60" cy="60" r="6" fill="#2b302d" stroke="#0a0c0b"/>`;
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 120 120');svg.setAttribute('role','img');svg.innerHTML=h;el.appendChild(svg);
+  const ag=svg.querySelector('.ag'),al=svg.querySelector('.al'),dg=svg.querySelector('.dg');
+  return{por(v){ag.style.transform=`rotate(${ang(v,min,max)}deg)`;svg.setAttribute('aria-label',`${nome}: ${o.txt?o.txt(v):Math.round(v)} ${un||''}`);},
+   alvo(v){if(al)al.setAttribute('transform',`rotate(${ang(v,min,max)} 60 60)`);},dig(t){if(dg&&dg.textContent!==t)dg.textContent=t;}};
+ }
+ const G={
+  vel:mostrador('gVel',{min:0,max:12,passo:2,nome:'VELOCIDADE',un:'km/h',dig:true,alvo:true,faixas:[[0,BOM[0],'#f1c232'],[BOM[0],BOM[1],'#2f9e52'],[BOM[1],12,'#dd4f35']],txt:v=>nr(v)}),
+  rpm:mostrador('gRpm',{min:0,max:3000,passo:500,rot:v=>v/1000,nome:'MOTOR',un:'rpm × 1000',dig:true,faixas:[[1800,2300,'#2f9e52'],[2500,3000,'#dd4f35']]}),
+  pres:mostrador('gPres',{min:0,max:350,passo:50,rot:v=>v%100?'':v,nome:'CORTE DE BASE',un:'bar',dig:true,faixas:[[60,220,'#2f9e52'],[260,350,'#dd4f35']]}),
+  temp:mostrador('gTemp',{min:40,max:120,passo:20,rot:false,nome:'ÁGUA',un:'°C',marcas:[[44,'C'],[116,'H']],faixas:[[105,120,'#dd4f35']]}),
+  comb:mostrador('gComb',{min:0,max:1,passo:0.25,rot:false,nome:'DIESEL',un:'tanque',marcas:[[0.04,'E'],[0.96,'F']],faixas:[[0,0.12,'#dd4f35']],txt:v=>Math.round(v*100)+'%'})};
+ const TANQUE=600,mot={rpm:0,temp:72,pres:0};
+ function painel(kmh,cortando){
+  const parado=Math.abs(alvo)<0.05&&kmh<0.3,carga=cortando?Math.min(1,cnt.ritmo/150):0;
+  mot.rpm+=((parado?1150:2200-320*carga-(cnt.ultDerruba<0.8?60:0))-mot.rpm)*0.25;
+  mot.pres+=((cortando?40+cnt.ritmo*1.45:parado?0:35)-mot.pres)*0.3;
+  mot.temp+=((parado?80:86+8*carga)-mot.temp)*0.004;
+  const tr=(Math.random()-.5);
+  G.vel?.por(kmh);G.vel?.alvo(Math.max(0,alvo));G.vel?.dig(nr(vel*3.6));
+  G.rpm?.por(mot.rpm+tr*25);G.rpm?.dig(String(Math.round((mot.rpm+tr*25)/10)*10));
+  G.pres?.por(mot.pres+tr*4);G.pres?.dig(String(Math.round(mot.pres)));
+  G.temp?.por(mot.temp);G.comb?.por(Math.max(0,0.85-cnt.diesel/TANQUE));
+  alavancas();
+ }
+ // alavancas: a de velocidade fica onde é solta (comando hidrostático); a de direção volta ao centro
+ let dirAna=null;
+ const lv=$('#alVel svg'),ld=$('#alDir svg');
+ const yAl=a=>14+(VMAX-a)/(VMAX-VRE)*82;
+ lv.innerHTML=`<rect x="14" y="4" width="52" height="102" rx="10" fill="#262b28" stroke="#0a0c0b"/><rect x="36" y="12" width="8" height="86" rx="4" fill="#070908"/>`+
+  [[VMAX,'F'],[0,'N'],[VRE,'R']].map(([a,t])=>`<line x1="46" x2="54" y1="${yAl(a)}" y2="${yAl(a)}" stroke="#9fb0a4"/><text x="60" y="${yAl(a)+4}" fill="#e8eee9" font-size="11" font-family="Fredoka,sans-serif" text-anchor="middle">${t}</text>`).join('')+
+  `<rect x="18" y="${yAl(BOM[1])}" width="4" height="${yAl(BOM[0])-yAl(BOM[1])}" fill="#2f9e52"/>`+
+  `<g class="mc"><rect x="26" y="-9" width="28" height="18" rx="7" fill="#f08c00" stroke="#7a4300"/><rect x="29" y="-5" width="22" height="3" rx="1.5" fill="rgba(255,255,255,.45)"/></g>`;
+ ld.innerHTML=`<rect x="4" y="26" width="72" height="56" rx="12" fill="#262b28" stroke="#0a0c0b"/><rect x="12" y="50" width="56" height="8" rx="4" fill="#070908"/>`+
+  `<text x="14" y="42" fill="#e8eee9" font-size="11" font-family="Fredoka,sans-serif">E</text><text x="66" y="42" fill="#e8eee9" font-size="11" font-family="Fredoka,sans-serif" text-anchor="end">D</text>`+
+  `<line x1="40" x2="40" y1="34" y2="44" stroke="#9fb0a4"/>`+
+  `<g class="mc"><rect x="-10" y="40" width="20" height="28" rx="8" fill="#3a3f3c" stroke="#0a0c0b"/><rect x="-6" y="44" width="12" height="20" rx="5" fill="#f08c00"/></g>`;
+ const mcV=lv.querySelector('.mc'),mcD=ld.querySelector('.mc');
+ function alavancas(){
+  mcV.setAttribute('transform',`translate(0 ${yAl(alvo).toFixed(1)})`);mcD.setAttribute('transform',`translate(${(40-ster*26).toFixed(1)} 0)`);
+  const av=$('#alVel');av.setAttribute('aria-valuenow',Math.round(alvo));av.setAttribute('aria-valuetext',Math.abs(alvo)<0.05?'neutro':alvo>0?`frente, ${nr(alvo)} km/h`:`ré, ${nr(-alvo)} km/h`);
+  const ad=$('#alDir');ad.setAttribute('aria-valuenow',Math.round(-ster*100));ad.setAttribute('aria-valuetext',Math.abs(ster)<0.05?'reto':ster>0?'virando à esquerda':'virando à direita');
+ }
+ function pontoSvg(svg,e){const r=svg.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*80,y:(e.clientY-r.top)/r.height*110};}
+ function arrastar(box,svg,mover,soltar){
+  let seg=null;
+  box.addEventListener('pointerdown',e=>{e.preventDefault();seg=e.pointerId;try{box.setPointerCapture(e.pointerId);}catch(_){}mover(pontoSvg(svg,e));});
+  box.addEventListener('pointermove',e=>{if(seg===e.pointerId)mover(pontoSvg(svg,e));});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>box.addEventListener(ev,e=>{if(seg!==e.pointerId)return;seg=null;soltar&&soltar();}));
+ }
+ arrastar($('#alVel'),lv,p=>{let a=VMAX-(p.y-14)/82*(VMAX-VRE);a=Math.min(VMAX,Math.max(VRE,a));if(Math.abs(a)<0.5)a=0;alvo=a;alavancas();});
+ arrastar($('#alDir'),ld,p=>{dirAna=Math.max(-1,Math.min(1,-(p.x-40)/26));},()=>{dirAna=null;});
  $('#hRec').onclick=()=>{if(feito){reiniciar();camAtras();Som.tocar('clique',0.5);}};
  return{entrar,sair,passo,prepararMaquina,delta:null,get ativo(){return ativo;},get vel(){return vel;},velLado:l=>vel+l*omega*tz,altura:(x,z)=>{const c=Math.cos(yaw),s=Math.sin(yaw);return hv(P.x+x*c+z*s,P.z-x*s+z*c);}};
 })();
