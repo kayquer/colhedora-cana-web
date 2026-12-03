@@ -406,6 +406,7 @@ footer a{color:var(--cana)}
   <h3>De onde vêm as informações</h3>
   <p class="peq" style="margin:6px 0 0">Modelo 3D genérico, sem marca, com medidas típicas de folhetos técnicos de colhedoras de 1 e 2 linhas vendidas no Brasil e de materiais de pesquisa e imprensa do setor. Os números são aproximados e mudam de máquina para máquina.</p>
   <ul id="fontes"></ul>
+  <p class="peq">Também nesta série: <a href="https://kkyqr.itch.io/usina-cana">Da usina de cana e açúcar até você</a>, com o que acontece depois da porteira: açúcar, etanol, energia e a logística até a sua casa.</p>
  </div>
 </footer>
 
@@ -1134,9 +1135,10 @@ function montarConteudo(){
  // cadeia: antes, dentro e depois da porteira
  const elos={};(C.cadeia||[]).forEach(s=>s.elos.forEach(e=>elos[e.id]={...e,seg:s.titulo}));
  $('#cad').innerHTML=(C.cadeia||[]).map(s=>`<div class="seg ${esc(s.id)}"><img src="img/cad_${esc(s.id)}.webp" alt="" loading="lazy" width="800" height="400" onerror="this.remove()"><h3>${esc(s.titulo)}<small>${esc(s.sub)}</small></h3>${s.elos.map(e=>`<button data-elo="${esc(e.id)}" aria-pressed="false">${esc(e.nome)}${e.aqui?'<span class="aqui">você está aqui</span>':''}</button>`).join('')}</div>`).join('');
+ const USINA={moenda:'moenda',acucar:'acucar',etanol:'etanol',energia:'energia',consumo:'voce'};
  const mostrarElo=id=>{const e=elos[id];if(!e)return;document.querySelectorAll('#cad button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.elo===id));
   $('#cadInfo').innerHTML=`${e.img?`<img src="${esc(e.img)}" alt="" width="720" height="480" onerror="this.remove()">`:''}<div class="cad-txt"><span class="peq">${esc(e.seg)}</span><h3>${esc(e.nome)}</h3><p>${esc(e.texto)}</p>${e.mais?`<p>${esc(e.mais)}</p>`:''}`+
-   `${e.numero?`<div class="cad-num"><b>${esc(e.numero.valor)}</b><span>${esc(e.numero.rotulo)}</span></div>`:''}${(e.quem||[]).length?`<h4>Quem trabalha aqui</h4><ul class="quem">${e.quem.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:''}</div>`;};
+   `${e.numero?`<div class="cad-num"><b>${esc(e.numero.valor)}</b><span>${esc(e.numero.rotulo)}</span></div>`:''}${(e.quem||[]).length?`<h4>Quem trabalha aqui</h4><ul class="quem">${e.quem.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:''}${USINA[id]?`<p style="margin-top:12px"><a class="btn" href="https://kkyqr.itch.io/usina-cana?ver=${USINA[id]}" target="_blank" rel="noopener">Ver a usina por dentro →</a></p>`:''}</div>`;};
  document.querySelectorAll('#cad button').forEach(b=>b.onclick=()=>{mostrarElo(b.dataset.elo);Som.tocar('clique',0.5);});
  mostrarElo('colheita');
  $('#volta').innerHTML=(C.volta||[]).map(v=>`<div><b>${esc(v.nome)}</b><p>${esc(v.texto)}</p></div>`).join('');

@@ -4,7 +4,7 @@
 
 **Jogue no navegador, de graça:** https://kkyqr.itch.io/colhedora-cana · **Código:** https://github.com/kayquer/colhedora-cana-web · **Atualizado em:** 3 de dezembro de 2026
 
-A **Colhedora de cana em 3D** mostra uma colhedora genérica, sem marca. O aluno gira, desmonta e dirige a máquina e acompanha a cana do pé até o caminhão que leva à usina. Depois vê onde a colhedora entra na cadeia produtiva, do laboratório que cria a variedade de cana até o açúcar, o etanol e a energia que chegam à casa dele.
+A **Colhedora de cana em 3D** é a primeira página da série *Cana-de-açúcar em 3D*. A segunda, [Da usina de cana e açúcar até você](https://kkyqr.itch.io/usina-cana), mostra o que acontece depois da porteira. A Colhedora mostra uma colhedora genérica, sem marca. O aluno gira, desmonta e dirige a máquina e acompanha a cana do pé até o caminhão que leva à usina. Depois vê onde a colhedora entra na cadeia produtiva, do laboratório que cria a variedade de cana até o açúcar, o etanol e a energia que chegam à casa dele.
 
 ## Para que serve a colhedora de cana em 3D?
 
