@@ -73,6 +73,7 @@ O modo Dirigir tem um painel de cabine com duas alavancas e cinco mostradores an
 | Arrastar a alavanca de velocidade, W/↑ ou S/↓ | muda a velocidade, até a ré |
 | Arrastar a alavanca de direção, A/← ou D/→ | vira para um lado |
 | Espaço | alavanca de velocidade no neutro |
+| F ou botão ⛶ | tela cheia na visualização 3D, em qualquer modo (F ou Esc para sair) |
 | Arrastar a cena | olhar em volta; a câmera volta para trás da máquina sozinha |
 
 As alavancas funcionam com o mouse e com o dedo, em telas de toque.

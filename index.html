@@ -39,6 +39,9 @@ h3{font-size:22px;font-weight:600}
 .versao button:disabled{opacity:.45;cursor:not-allowed}
 .palco{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:stretch}
 .vis{position:relative;border-radius:22px;overflow:hidden;background:#cfe6f6;min-height:min(72svh,700px);border:1px solid var(--linha)}
+.vis:fullscreen,.vis.cheia{border-radius:0;border:0;min-height:0;width:100%;height:100%}
+.vis.cheia{position:fixed;inset:0;z-index:1000;height:100dvh}
+body.tem-cheia{overflow:hidden}
 .vis canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;filter:saturate(1.16) contrast(1.05)}
 .rotulos,.barra,.dica,.carga{z-index:2}
 .vis::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 45%,transparent 58%,rgba(10,20,15,.22) 100%)}
@@ -247,6 +250,7 @@ footer a{color:var(--cana)}
     <label class="ctl" id="ctlVel">Velocidade <input id="vel" type="range" min="0" max="2" step="0.05" value="1"></label>
     <button class="icone" id="play" aria-label="Pausar">❚❚</button>
     <button class="icone" id="reset" aria-label="Voltar a câmera">⟲</button>
+    <button class="icone" id="telaCheia" aria-label="Tela cheia" aria-pressed="false" title="Tela cheia (F)">⛶</button>
    </div>
    <div class="hud" id="hud" hidden>
     <div class="hud-painel" role="group" aria-label="Produção da colheita">
@@ -255,7 +259,7 @@ footer a{color:var(--cana)}
      <div><small>Perdas</small><b id="hP">0,0%</b></div>
      <div><small>Diesel por tonelada</small><b id="hD">–</b></div>
      <div class="hud-tb"><small>Transbordo <span id="hV"></span></small><span class="tb"><i id="hTb"></i></span><b id="hT">0,0 de 10 t</b></div>
-     <p class="hud-ajuda">Arraste as alavancas do painel ou use W/S (velocidade), A/D (direção) e espaço (neutro). Arraste a cena para olhar em volta.</p>
+     <p class="hud-ajuda">Arraste as alavancas do painel ou use W/S (velocidade), A/D (direção) e espaço (neutro). Arraste a cena para olhar em volta. F: tela cheia.</p>
      <button class="btn" id="hRec">Recomeçar o talhão</button>
     </div>
     <div class="hud-alinha" id="hAl" hidden><small>Fileira de cana</small><span><i id="hAlM"></i></span></div>
@@ -1044,6 +1048,21 @@ $('#mDir').onclick=()=>modo('dir');$('#mTrab').onclick=()=>modo('trab');$('#mExp
 $('#exp').oninput=e=>st.exp=+e.target.value;$('#vel').oninput=e=>st.vel=+e.target.value;
 $('#play').onclick=()=>{st.play=!st.play;$('#play').textContent=st.play?'❚❚':'▶';$('#play').setAttribute('aria-label',st.play?'Pausar':'Continuar');};
 $('#reset').onclick=()=>{selecionar(null,false);camInicial();};
+// tela cheia: API do navegador; onde ela falta ou é bloqueada (iPhone, quadro sem permissão), a visualização ocupa a janela
+const telaReal=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function marcarCheia(){const on=!!telaReal()||vis.classList.contains('cheia');$('#telaCheia').setAttribute('aria-pressed',on);$('#telaCheia').setAttribute('aria-label',on?'Sair da tela cheia':'Tela cheia');$('#telaCheia').textContent=on?'✕':'⛶';document.body.classList.toggle('tem-cheia',vis.classList.contains('cheia'));tamanho();}
+function alternarCheia(){
+ if(telaReal()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
+ if(vis.classList.contains('cheia')){vis.classList.remove('cheia');marcarCheia();return;}
+ const req=vis.requestFullscreen||vis.webkitRequestFullscreen;const falha=()=>{vis.classList.add('cheia');marcarCheia();};
+ if(!req||!(document.fullscreenEnabled||document.webkitFullscreenEnabled))return falha();
+ try{const p=req.call(vis);if(p&&p.catch)p.catch(falha);}catch(_){falha();}
+}
+$('#telaCheia').onclick=alternarCheia;
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,marcarCheia));
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.('input,textarea,select,[contenteditable]'))return;
+ if(e.code==='KeyF'){const r=vis.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){e.preventDefault();alternarCheia();}}
+ else if(e.key==='Escape'&&vis.classList.contains('cheia')){vis.classList.remove('cheia');marcarCheia();}});
 $('#v1').onclick=()=>usarVersao(1);$('#v2').onclick=()=>usarVersao(2);
 
 // ---------- laço ----------
